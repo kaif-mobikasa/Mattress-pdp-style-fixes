@@ -1,0 +1,46 @@
+.Media__Badge {
+    left: 0;
+    position: absolute;
+    top: 0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 25px;
+    height: 25px;
+    padding: 0 22px 0 10px;
+    color: #fff;
+    background: #3676c0;
+    border-bottom-right-radius: 24px;
+}
+.accent-text {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border-radius: 50%;
+    background: #fbaf1f;
+    padding: 10px;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    text-align: center;
+    font-weight: 500;
+    font-size: 1rem;
+}
+.bullet_points {
+    list-style: none;
+}
+.bullet-points-item {
+    position: relative;
+    padding-left: 25px;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+.bullet-points-item:before {
+    content: "\2713";
+    padding-right: 15px;
+    position: absolute;
+    left: 0;
+    font-weight: 600;
+}

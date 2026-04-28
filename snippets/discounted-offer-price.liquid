@@ -1,0 +1,41 @@
+{% comment %}
+Expected variables passed:
+- product_data (Product object)
+- section_settings (for text color etc.)
+
+This snippet uses global `settings.discount_percentage_1`
+{% endcomment %}
+
+{% assign queen_variant = null %}
+{% for variant in product_data.variants %}
+  {% if variant.title contains 'Queen' %}
+    {% assign queen_variant = variant %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% assign selected_variant = queen_variant | default: product_data.variants.first %}
+
+{% assign discount_offer = settings.discount_percentage_1 | plus: 0 %}
+{% assign original_price = selected_variant.price | divided_by: 100.0 %}
+{% assign discounted_price = original_price | times: discount_offer | divided_by: 100 %}
+{% assign final_offer_price = original_price | minus: discounted_price | round %}
+{% assign regular_price = original_price | round %}
+
+<div class="product-price">
+  <div class="variant-title" style="color:{{ section.settings.global_text_color }}">
+    {{ selected_variant.title | split: ' / ' | first }}
+  </div> -
+
+  <div class="price-sale">
+    <span class="sale-price" style="color:{{ section.settings.global_text_color }}">
+      ${{ final_offer_price | number_with_delimiter }}
+    </span>
+    <span class="original-price">
+      ${{ regular_price | number_with_delimiter }}
+    </span>
+    <span class="offer-discount">
+      {{ settings.discount_percentage_1 }}% OFF
+    </span>
+  </div>
+</div>

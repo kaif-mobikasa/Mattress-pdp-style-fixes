@@ -1,0 +1,12 @@
+{% comment %}
+  Accent Text Snippet
+  Renders text with accent styling and optional custom class
+  
+  Parameters:
+  - data: The text content to display
+  - custom_class: Optional CSS class to add custom styling
+  
+  Usage:
+  {% render 'accent-text', data: 'Your text here', custom_class: 'optional-class' %}
+{% endcomment %}
+<div class="accent-text {{ custom_class }}">{{ data }}</div>

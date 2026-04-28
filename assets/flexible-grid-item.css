@@ -1,0 +1,65 @@
+ .section-heading {
+    text-align: center;
+    margin: 0;
+ }
+ .section-subheading-wrapper {
+    margin: 10px auto;
+ }
+ .section-subheading-wrapper p {
+    text-align: center;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    color: inherit;
+ }
+ .disclaimer-wrapper {
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+ }
+ .disclaimer-wrapper p{
+    text-align: center;
+ }
+ .grid__item.mb-5 .grid__item__inner div.image-container-with-icon-image > img {
+   display: block;
+   margin: 0 auto 15px;
+   max-width: 100px;
+ }
+ .product-grid-item p {
+     text-align: left;
+ }
+ .product-grid-item .product-price {
+     display: flex;
+     align-items: center;
+     gap: 5px;
+ }
+ .product-grid-item .product-price span.offer-discount {
+     background: #DB4D29;
+     border-radius: 100px;
+     color: #ffffff;
+     padding: 4px 10px;
+     font-size: 12px;
+     font-weight: 700;
+     margin-left: 10px;
+ }
+ .product-grid-item .product-price span.original-price {
+     text-decoration: line-through;
+     margin-left: 5px;
+ }
+ .our-mattresses-collection-component .cs-collection-container.truemed-section-container img, .truemed-section-container h3.cs-text-left,  .our-mattresses-collection-component .cs-collection-container.truemed-section-container p{
+    margin: 0 0 15px 0;
+ }
+ @media(max-width:768px) {
+     .our-mattresses-collection-component .cs-collection-container.truemed-section-container .grid-uniform>.grid__item .grid__item__inner {
+         padding-top: 0;
+     }
+
+     .section-heading {
+         padding-bottom: 20px;
+     }
+     .our-mattresses-collection-component .cs-collection-container.truemed-section-container img{
+        width: 100%;
+     }
+     .our-mattresses-collection-component .cs-collection-container.truemed-section-container img, .truemed-section-container h3.cs-text-left,  .our-mattresses-collection-component .cs-collection-container.truemed-section-container p{
+        margin: 0 0 10px 0;
+     }
+ }

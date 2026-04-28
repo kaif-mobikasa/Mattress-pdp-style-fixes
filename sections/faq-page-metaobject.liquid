@@ -1,0 +1,149 @@
+{% assign has_faq_content = false %}
+{% for block in section.blocks %}
+  {% assign entry = block.settings.select_metaobject_entries %}
+  {% if entry != blank and entry.question != blank %}
+    {% assign has_faq_content = true %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% if has_faq_content %}
+{% style %}
+  .faq-metaobject-section .accordion-section-content .metafield-rich_text_field ul {
+    list-style: inherit;
+    padding: revert;
+  }
+  .faq-metaobject-section .faq-subheader {
+    text-align: center;
+  }
+{% endstyle %}
+
+<div class="container faq-metaobject-section">
+  <div class="faq-section">
+    {% if section.settings.heading != blank %}
+      <h2 class="pfeatures-title">{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p class="faq-subheader">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    {% for block in section.blocks %}
+      {% assign entry = block.settings.select_metaobject_entries %}
+      {% if entry != blank and entry.question != blank %}
+        <div class="accordion {% if section.settings.data_view_type == 'list' %}static-has-type-list{% else %}static-has-type-accordion static-style-icon static-has-icon-{{ section.settings.data_view_icon_position }}{% endif %}" {{ block.shopify_attributes }}>
+          <div class="accordion-section">
+            {% if section.settings.data_view_type == 'list' %}
+              <span class="accordion-section-title" style="color: {{ section.settings.accordion_heading_color }}">
+                {{ entry.question }}
+              </span>
+            {% else %}
+              <a
+                class="accordion-section-title {% if section.settings.data_view_type == 'accordion' and forloop.index == 1 %}active{% endif %}"
+                style="color: {{ section.settings.accordion_heading_color }}"
+                href="javascript:void()"
+                data-href="#accordion-metaobject-{{ block.id }}"
+              >
+                {{ entry.question }}
+              </a>
+            {% endif %}
+            <div
+              id="accordion-metaobject-{{ block.id }}"
+              class="accordion-section-content {% if section.settings.data_view_type == 'accordion' and forloop.index == 1 %}open{% endif %}"
+            >
+              {% if entry.answer != blank %}
+                {{ entry.answer | metafield_tag }}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {% if section.settings.show_view_more %}
+      <div class="flex flex-align-items-center flex-justify-content-center">
+        <a class="btn-white btn shadow" href="/apps/help-center">View More FAQ</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "FAQ Page Metaobject",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "color",
+      "id": "accordion_heading_color",
+      "label": "Accordion heading color"
+    },
+    {
+      "type": "select",
+      "id": "data_view_type",
+      "options": [
+        { "value": "list", "label": "List" },
+        { "value": "accordion", "label": "Accordion" }
+      ],
+      "default": "list",
+      "label": "Content type"
+    },
+    {
+      "type": "select",
+      "id": "data_view_icon_position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left",
+      "label": "Icon position"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_more",
+      "label": "Show View More FAQ button",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_entry",
+      "name": "FAQ Entry",
+      "settings": [
+        {
+          "type": "metaobject",
+          "id": "select_metaobject_entries",
+          "label": "Select a faq metaobject entry",
+          "metaobject_type": "faq_entry"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Page Metaobject",
+      "blocks": [
+        {
+          "type": "faq_entry"
+        },
+        {
+          "type": "faq_entry"
+        },
+        {
+          "type": "faq_entry"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

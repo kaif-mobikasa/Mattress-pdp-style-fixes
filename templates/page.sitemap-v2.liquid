@@ -1,0 +1,131 @@
+<main class="sitemap" aria-labelledby="sitemap-title">
+  <div class="page-width" style="max-width: 1100px; margin: 0 auto; padding: 40px 20px;">
+    <header style="margin-bottom: 28px;">
+      <h1 style="margin: 0 0 10px;">Sitemap</h1>
+      <p style="margin: 0; max-width: 70ch;">
+        Browse Bear products, guides, and support resources.
+      </p>
+    </header>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;">
+
+      <!-- Shop Mattresses -->
+      <section>
+        <h2 style="margin: 0 0 10px;">Shop Mattresses</h2>
+        <ul style="margin: 0; padding-left: 18px;">
+          <li><a href="{{ shop.url }}/collections/mattresses">All Mattresses</a></li>
+          {% for product in collections['mattresses'].products %}
+            <li><a href="{{ product.url }}">{{ product.title }}</a></li>
+          {% endfor %}
+          <li><a href="{{ shop.url }}/pages/compare">Compare Mattresses</a></li>
+          <li><a href="https://quiz.bearmattress.com/6480ee2f41b2a">Sleep Quiz</a></li>
+          <li><a href="{{ shop.url }}/pages/firmness-guide">Bear's Mattress Firmness Guide</a></li>
+        </ul>
+      </section>
+
+      <!-- Shop Bed Bases -->
+      <section>
+        <h2 style="margin: 0 0 10px;">Shop Bed Bases</h2>
+        <ul style="margin: 0; padding-left: 18px;">
+          <li><a href="{{ shop.url }}/collections/bed-bases">All Bed Bases</a></li>
+          {% for product in collections['bed-bases'].products %}
+            <li><a href="{{ product.url }}">{{ product.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <!-- Shop Accessories -->
+      <section>
+        <h2 style="margin: 0 0 10px;">Shop Accessories</h2>
+        <ul style="margin: 0; padding-left: 18px;">
+          <li><a href="{{ shop.url }}/collections/accessories">All Accessories</a></li>
+        {% for product in collections['accessories'].products %}
+          <li><a href="{{ product.url }}">{{ product.title }}</a></li>
+        {% endfor %}
+        </ul>
+      </section>
+
+      <!-- Deals & Programs -->
+      <section>
+        <h2 style="margin: 0 0 10px;">Deals</h2>
+        <ul style="margin: 0; padding-left: 18px;">
+          <!-- Not active -->
+            <!-- <li><a href="{{ shop.url }}/collections/special-deals">Special Deals</a></li> -->
+          <li><a href="/pages/presidents-day-sale">Presidents Day Sale</a></li>
+          <li><a href="/pages/memorial-day-sale">Memorial Day Sale</a></li>
+          <li><a href="/pages/july-4th-sale">July 4th Sale</a></li>
+          <li><a href="/pages/labor-day-sale">Labor Day Sale</a></li>
+          <li><a href="/pages/black-friday-sale">Black Friday Sale</a></li>
+          <li><a href="/pages/cyber-monday-sale">Cyber Monday Sale</a></li>
+          <li><a href="/pages/new-year-sale">New Year Sale</a></li>
+          <li><a href="{{ shop.url }}/pages/military-discount">Military Discount</a></li>
+          <li><a href="{{ shop.url }}/pages/first-responder-discount">First Responder Discount</a></li>
+          <li><a href="{{ shop.url }}/pages/teachers-discount">Teachers Discount</a></li>
+          <li><a href="{{ shop.url }}/pages/healthcare-discount">Healthcare Discount</a></li>
+          <li><a href="{{ shop.url }}/pages/share">Refer a Friend</a></li>
+        </ul>
+      </section>
+
+      <!-- Guides & Blog -->
+      <section>
+        <h2 style="margin: 0 0 10px;">Blog</h2>
+        <ul style="margin: 0; padding-left: 18px;">
+          <li><a href="{{ shop.url }}/blogs/news">Sleep &amp; Wellness Blog</a></li>
+        </ul>
+
+        {%- comment -%}
+          Optional: show a small list of recent blog posts for discoverability.
+          This is intentionally capped (curated, not a full dump).
+        {%- endcomment -%}
+        {%- assign blog_handle = 'news' -%}
+        {%- if blogs[blog_handle] and blogs[blog_handle].articles_count > 0 -%}
+          <h3 style="margin: 16px 0 8px; font-size: 1rem;">Recent posts</h3>
+          <ul style="margin: 0; padding-left: 18px;">
+            {%- for article in blogs[blog_handle].articles limit: 6 -%}
+              <li><a href="{{ article.url }}">{{ article.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </section>
+
+      <!-- Support -->
+      <section>
+        <h2 style="margin: 0 0 10px;">Support</h2>
+        <ul style="margin: 0; padding-left: 18px;">
+          <li><a href="https://help.bearmattress.com/hc/en-us" rel="nofollow">Help Center</a></li>
+          <li><a href="{{ shop.url }}/pages/contact">Contact</a></li>
+          <li><a href="{{ shop.url }}/pages/financing">Financing</a></li>
+          <li><a href="{{ shop.url }}/pages/hsa-fsa-platform">HSA/FSA Platform</a></li>
+          <li><a href="{{ shop.url }}/pages/shipping-information">Shipping Information</a></li>
+          <li><a href="{{ shop.url }}/pages/return-policy">Return Policy</a></li>
+          <li><a href="{{ shop.url }}/pages/warranty">Warranty</a></li>
+          <li><a href="{{ shop.url }}/pages/privacy">Privacy Policy</a></li>
+          <li><a href="{{ shop.url }}/pages/terms-of-use">Terms of Use</a></li>
+          <li><a href="{{ shop.url }}/pages/terms-and-conditions-of-sale">Terms and Conditions</a></li>
+          <li><a href="{{ shop.url }}/pages/cpra-privacy">CPRA Privacy</a></li>
+        </ul>
+      </section>
+
+      <!-- About -->
+      <section>
+        <h2 style="margin: 0 0 10px;">About Bear</h2>
+        <ul style="margin: 0; padding-left: 18px;">
+          <li><a href="{{ shop.url }}/">Homepage</a></li>
+          <li><a href="{{ shop.url }}/pages/why-bear">Why Trust Bear</a></li>
+          <li><a href="{{ shop.url }}/pages/athletes">Bear Athletes</a></li>
+          <li><a href="{{ shop.url }}/pages/our-story">Our Story</a></li>
+          <li><a href="{{ shop.url }}/pages/sleep-trial">Sleep Trial</a></li>
+          <li><a href="{{ shop.url }}/pages/reviews">Reviews</a></li>
+          <li><a href="{{ shop.url }}/pages/technology">Sleep Recovery Technology™</a></li>
+          <li><a href="{{ shop.url }}/pages/store-locator">Showrooms</a></li>
+          <li><a href="{{ shop.url }}/pages/press">Press</a></li>
+          <li><a href="{{ shop.url }}/pages/sustainability">Sustainability</a></li>
+          <li><a href="https://cdn.shopify.com/s/files/1/0661/5815/files/2025_ESG_3Zbrands.pdf?v=1767997530">3Z Brands ESG Report</a></li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+{% render 'sitemap-structured-data-v2' %}

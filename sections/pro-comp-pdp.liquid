@@ -1,0 +1,339 @@
+{{ 'mattress-comp-pdp.css' |  asset_url |  stylesheet_tag }}
+<div class="compare-table-container">
+<h1 class="cs-page-title" role="heading" aria-level="2" data-uw-rm-heading="level">{{ section.settings.titlehybrid }}</h1>
+{% if section.settings.deschybrid != blank %}
+  <p class="cs-page-description text-center">{{ section.settings.deschybrid }}</p>
+{% endif %}
+
+{% assign cs_product_handles = 'pro-hybrid-mattress,bear-pro-all-foam' | split: ',' %}
+{% assign cs_active_product_handles = '' %}
+{% for product_handle in cs_product_handles %}
+  {% assign cs_product = all_products[product_handle] %}
+  {% if cs_product != blank and cs_product.title != blank %}
+    {% if cs_active_product_handles == '' %}
+      {% assign cs_active_product_handles = product_handle %}
+    {% else %}
+      {% assign cs_active_product_handles = cs_active_product_handles | append: ',' | append: product_handle %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{% if cs_active_product_handles != '' %}
+  {% assign cs_active_product_handles = cs_active_product_handles | split: ',' %}
+{% else %}
+  {% assign cs_active_product_handles = '' | split: ',' %}
+{% endif %}
+{% assign cs_active_count = cs_active_product_handles.size %}
+
+<div class="cs-elite-compare">
+  {% if cs_active_count > 0 %}
+    <div class="cs-elite-compare-grid{% if cs_active_count == 1 %} cs-elite-compare-grid-single{% endif %}">
+      <div class="cs-elite-product-grid" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+        {% for product_handle in cs_active_product_handles %}
+          {% assign cs_product = all_products[product_handle] %}
+          <article class="cs-elite-product-card">
+            <h3>{{ cs_product.title }}</h3>
+            {% if cs_product.url != blank %}
+              <a href="{{ cs_product.url }}">
+                <img class="fcompare-image lazyload" data-src="{{ cs_product.metafields.product.image_compare }}" alt="{{ cs_product.title | escape }}">
+              </a>
+            {% endif %}
+            {% if cs_product.metafields.product.banner_text != blank %}
+              <a class="cs-compare-tag" href="{{ cs_product.url }}" style="background-color: {{ cs_product.metafields.product.banner_color }}">{{ cs_product.metafields.product.banner_text }}</a>
+            {% endif %}
+            {% if cs_product.metafields.product.specification != blank %}
+              <div class="cs-elite-spec">{{ cs_product.metafields.product.specification }}</div>
+            {% endif %}
+            {% if cs_product.metafields.product.affiliat_review != blank %}
+              <div class="cs-compare-affiliat">{{ cs_product.metafields.product.affiliat_review }}</div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+
+      {% assign row_has_data = false %}
+      {% for product_handle in cs_active_product_handles %}
+        {% assign cs_product = all_products[product_handle] %}
+        {% if cs_product.metafields.product.firmness_rating != blank %}
+          {% assign row_has_data = true %}
+        {% endif %}
+      {% endfor %}
+      {% if row_has_data %}
+        <section class="cs-elite-spec-group" style="--cs-label: 'Firmness Rating';">
+          <h4>Firmness Rating</h4>
+          <div class="cs-elite-spec-values" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+            {% for product_handle in cs_active_product_handles %}
+              {% assign cs_product = all_products[product_handle] %}
+              <div class="cs-elite-spec-cell">
+                {% if cs_product.metafields.product.firmness_rating != blank %}
+                  <a href="/pages/firmness-guide">{{ cs_product.metafields.product.firmness_rating }}</a>
+                {% else %}
+                  <span class="cs-elite-empty">-</span>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% assign row_has_data = false %}
+      {% for product_handle in cs_active_product_handles %}
+        {% assign cs_product = all_products[product_handle] %}
+        {% if cs_product.metafields.product.type != blank %}
+          {% assign row_has_data = true %}
+        {% endif %}
+      {% endfor %}
+      {% if row_has_data %}
+        <section class="cs-elite-spec-group" style="--cs-label: 'Type';">
+          <h4>Type</h4>
+          <div class="cs-elite-spec-values" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+            {% for product_handle in cs_active_product_handles %}
+              {% assign cs_product = all_products[product_handle] %}
+              <div class="cs-elite-spec-cell">{% if cs_product.metafields.product.type != blank %}{{ cs_product.metafields.product.type }}{% else %}<span class="cs-elite-empty">-</span>{% endif %}</div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% assign row_has_data = false %}
+      {% for product_handle in cs_active_product_handles %}
+        {% assign cs_product = all_products[product_handle] %}
+        {% if cs_product.metafields.product.handles != blank %}
+          {% assign row_has_data = true %}
+        {% endif %}
+      {% endfor %}
+      {% if row_has_data %}
+        <section class="cs-elite-spec-group" style="--cs-label: 'Handles';">
+          <h4>Handles</h4>
+          <div class="cs-elite-spec-values" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+            {% for product_handle in cs_active_product_handles %}
+              {% assign cs_product = all_products[product_handle] %}
+              <div class="cs-elite-spec-cell">{% if cs_product.metafields.product.handles != blank %}{{ cs_product.metafields.product.handles }}{% else %}<span class="cs-elite-empty">-</span>{% endif %}</div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% assign row_has_data = false %}
+      {% for product_handle in cs_active_product_handles %}
+        {% assign cs_product = all_products[product_handle] %}
+        {% if cs_product.metafields.product.feel_description != blank %}
+          {% assign row_has_data = true %}
+        {% endif %}
+      {% endfor %}
+      {% if row_has_data %}
+        <section class="cs-elite-spec-group" style="--cs-label: 'Feel';">
+          <h4>Feel</h4>
+          <div class="cs-elite-spec-values" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+            {% for product_handle in cs_active_product_handles %}
+              {% assign cs_product = all_products[product_handle] %}
+              <div class="cs-elite-spec-cell">{% if cs_product.metafields.product.feel_description != blank %}{{ cs_product.metafields.product.feel_description }}{% else %}<span class="cs-elite-empty">-</span>{% endif %}</div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% assign row_has_data = false %}
+      {% for product_handle in cs_active_product_handles %}
+        {% assign cs_product = all_products[product_handle] %}
+        {% if cs_product.metafields.product.best_for != blank %}
+          {% assign row_has_data = true %}
+        {% endif %}
+      {% endfor %}
+      {% if row_has_data %}
+        <section class="cs-elite-spec-group" style="--cs-label: 'Best For';">
+          <h4>Best For</h4>
+          <div class="cs-elite-spec-values" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+            {% for product_handle in cs_active_product_handles %}
+              {% assign cs_product = all_products[product_handle] %}
+              <div class="cs-elite-spec-cell">{% if cs_product.metafields.product.best_for != blank %}{{ cs_product.metafields.product.best_for }}{% else %}<span class="cs-elite-empty">-</span>{% endif %}</div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% assign row_has_data = false %}
+      {% for product_handle in cs_active_product_handles %}
+        {% assign cs_product = all_products[product_handle] %}
+        {% if cs_product.metafields.product.cooling_level != blank %}
+          {% assign row_has_data = true %}
+        {% endif %}
+      {% endfor %}
+      {% if row_has_data %}
+        <section class="cs-elite-spec-group" style="--cs-label: 'Cooling Technology';">
+          <h4>Cooling Technology</h4>
+          <div class="cs-elite-spec-values" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+            {% for product_handle in cs_active_product_handles %}
+              {% assign cs_product = all_products[product_handle] %}
+              <div class="cs-elite-spec-cell">{% if cs_product.metafields.product.cooling_level != blank %}{{ cs_product.metafields.product.cooling_level }}{% else %}<span class="cs-elite-empty">-</span>{% endif %}</div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% assign row_has_data = false %}
+      {% for product_handle in cs_active_product_handles %}
+        {% assign cs_product = all_products[product_handle] %}
+        {% if cs_product.metafields.product.layer_features != blank %}
+          {% assign row_has_data = true %}
+        {% endif %}
+      {% endfor %}
+      {% if row_has_data %}
+        <section class="cs-elite-spec-group" style="--cs-label: 'Features';">
+          <h4>Features</h4>
+          <div class="cs-elite-spec-values" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+            {% for product_handle in cs_active_product_handles %}
+              {% assign cs_product = all_products[product_handle] %}
+              <div class="cs-elite-spec-cell">{% if cs_product.metafields.product.layer_features != blank %}{{ cs_product.metafields.product.layer_features }}{% else %}<span class="cs-elite-empty">-</span>{% endif %}</div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% assign row_has_data = false %}
+      {% for product_handle in cs_active_product_handles %}
+        {% assign cs_product = all_products[product_handle] %}
+        {% if cs_product.metafields.product.edge_support != blank %}
+          {% assign row_has_data = true %}
+        {% endif %}
+      {% endfor %}
+      {% if row_has_data %}
+        <section class="cs-elite-spec-group" style="--cs-label: 'Edge Support';">
+          <h4>Edge Support</h4>
+          <div class="cs-elite-spec-values" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+            {% for product_handle in cs_active_product_handles %}
+              {% assign cs_product = all_products[product_handle] %}
+              <div class="cs-elite-spec-cell">{% if cs_product.metafields.product.edge_support != blank %}{{ cs_product.metafields.product.edge_support }}{% else %}<span class="cs-elite-empty">-</span>{% endif %}</div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% assign row_has_data = false %}
+      {% for product_handle in cs_active_product_handles %}
+        {% assign cs_product = all_products[product_handle] %}
+        {% if cs_product.metafields.product.eco_certification != blank %}
+          {% assign row_has_data = true %}
+        {% endif %}
+      {% endfor %}
+      {% if row_has_data %}
+        <section class="cs-elite-spec-group" style="--cs-label: 'Eco-Friendly';">
+          <h4>Eco-Friendly</h4>
+          <div class="cs-elite-spec-values" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+            {% for product_handle in cs_active_product_handles %}
+              {% assign cs_product = all_products[product_handle] %}
+              <div class="cs-elite-spec-cell">{% if cs_product.metafields.product.eco_certification != blank %}{{ cs_product.metafields.product.eco_certification }}{% else %}<span class="cs-elite-empty">-</span>{% endif %}</div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% assign row_has_data = false %}
+      {% for product_handle in cs_active_product_handles %}
+        {% assign cs_product = all_products[product_handle] %}
+        {% if cs_product.metafields.product.sleep_technology != blank %}
+          {% assign row_has_data = true %}
+        {% endif %}
+      {% endfor %}
+      {% if row_has_data %}
+        <section class="cs-elite-spec-group" style="--cs-label: 'Sleep Recovery Technology (SRT)';">
+          <h4>Sleep Recovery Technology&#8482; (SRT)</h4>
+          <div class="cs-elite-spec-values" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+            {% for product_handle in cs_active_product_handles %}
+              {% assign cs_product = all_products[product_handle] %}
+              <div class="cs-elite-spec-cell">{% if cs_product.metafields.product.sleep_technology != blank %}{{ cs_product.metafields.product.sleep_technology }}{% else %}<span class="cs-elite-empty">-</span>{% endif %}</div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% assign row_has_data = false %}
+      {% for product_handle in cs_active_product_handles %}
+        {% assign cs_product = all_products[product_handle] %}
+        {% if cs_product.metafields.product.cover_image != blank or cs_product.metafields.product.cover_text != blank %}
+          {% assign row_has_data = true %}
+        {% endif %}
+      {% endfor %}
+      {% if row_has_data %}
+        <section class="cs-elite-spec-group" style="--cs-label: 'Cover';">
+          <h4>Cover</h4>
+          <div class="cs-elite-spec-values" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+            {% for product_handle in cs_active_product_handles %}
+              {% assign cs_product = all_products[product_handle] %}
+              <div class="cs-elite-spec-cell">
+                {% if cs_product.metafields.product.cover_image != blank or cs_product.metafields.product.cover_text != blank %}
+                  <div class="cs-elite-cover-wrap">
+                    {% if cs_product.metafields.product.cover_image != blank %}
+                      <img class="foam-image" src="{{ cs_product.metafields.product.cover_image }}" alt="{{ cs_product.title | escape }} cover">
+                    {% endif %}
+                    {% if cs_product.metafields.product.cover_text != blank %}
+                      <span class="foam-text">{{ cs_product.metafields.product.cover_text }}</span>
+                    {% endif %}
+                  </div>
+                {% else %}
+                  <span class="cs-elite-empty">-</span>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% assign row_has_data = false %}
+      {% for product_handle in cs_active_product_handles %}
+        {% assign cs_product = all_products[product_handle] %}
+        {% if cs_product.metafields.product.verified_buyers != blank %}
+          {% assign row_has_data = true %}
+        {% endif %}
+      {% endfor %}
+      {% if row_has_data %}
+        <section class="cs-elite-spec-group" style="--cs-label: 'Verified Buyers';">
+          <h4>Verified Buyers</h4>
+          <div class="cs-elite-spec-values" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+            {% for product_handle in cs_active_product_handles %}
+              {% assign cs_product = all_products[product_handle] %}
+              <div class="cs-elite-spec-cell">{% if cs_product.metafields.product.verified_buyers != blank %}{{ cs_product.metafields.product.verified_buyers }}{% else %}<span class="cs-elite-empty">-</span>{% endif %}</div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      <section class="cs-elite-spec-group cs-elite-cta-group">
+        <div class="cs-elite-spec-values" style="grid-template-columns: repeat({{ cs_active_count }}, minmax(0, 1fr));">
+          {% for product_handle in cs_active_product_handles %}
+            {% assign cs_product = all_products[product_handle] %}
+            <div class="cs-elite-spec-cell">
+              {% if cs_product.url != blank %}
+                <a class="btn btn-blue shadow" href="{{ cs_product.url }}">SHOP {{ cs_product.title }} <span class="inline-loader"><i class="mdi mdi-loading mdi-spin"></i></span></a>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  {% endif %}
+</div>
+</div>
+
+{% schema %}
+  {
+    "name": "Pro Comparison Table",
+    "settings": [
+     
+		{
+			"type": "text",
+			"id": "titlehybrid",
+			"label": "Title"
+		},
+      {
+			"type": "text",
+			"id": "deschybrid",
+			"label": "Subtitle"
+		}
+    ],
+    "presets": [ 
+      {
+        "name": "Pro Comparison Table"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,412 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "text-color": "#0c324c",
+            "text-content": "ID.me Members <br>Get 40% Off"
+          }
+        },
+        "subheading": {
+          "type": "text",
+          "settings": {
+            "text-color": "#0c324c",
+            "text-content": "An exclusive discount on Bear products<br>as a thank you for your dedication to<br>your communities."
+          }
+        },
+        "CTA": {
+          "type": "id_me_button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "subheading",
+        "CTA"
+      ],
+      "settings": {
+        "toggle": true,
+        "desktop-image": "shopify://shop_images/idme-hero_9f8ae07e-7fb1-4fcb-8512-edd007dd60a0.jpg",
+        "mobile-image": "shopify://shop_images/idme-mobile-hero.jpg",
+        "flex-align": "fa--left-center",
+        "text-align": "ta--left"
+      }
+    },
+    "idme_intro": {
+      "type": "standard-content",
+      "blocks": {
+        "heading": {
+          "type": "standard_heading",
+          "settings": {
+            "heading_text": "How the ID.me discount works"
+          }
+        },
+        "body": {
+          "type": "standard_text",
+          "settings": {
+            "standard_text": "<p>ID.me is a simple and secure platform for verifying your identity online.<br/>At Bear, we use ID.me to offer exclusive discounts to members of the U.S. military community, first responders, educators, and Healthcare Workers.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "body"
+      ],
+      "custom_css": [
+        ".standard-content_text {padding: 0;}",
+        ".standard-content-section {padding: 2rem 1rem 0;}"
+      ],
+      "settings": {
+        "background_color": "",
+        "text_alignment": "center"
+      }
+    },
+    "steps": {
+      "type": "grid-collection",
+      "blocks": {
+        "checkout": {
+          "type": "content_item",
+          "settings": {
+            "item_heading": "Click the ID.me button at checkout",
+            "item_body": "<p>Shop on our site like normal, and once you get to the checkout step you’ll apply your ID.me extra discount with the ID.me button.</p>",
+            "item_image": "shopify://shop_images/idme-carticon.jpg",
+            "is_icon": true
+          }
+        },
+        "verify": {
+          "type": "content_item",
+          "settings": {
+            "item_heading": "Verify once with ID.me",
+            "item_body": "<p>Submit proof — your credentials are encrypted and secure. After this one-time check, you’re in for future use.</p>",
+            "item_image": "shopify://shop_images/idme-verifyicon.jpg",
+            "is_icon": true
+          }
+        },
+        "purchase": {
+          "type": "content_item",
+          "settings": {
+            "item_heading": "Make your purchase",
+            "item_body": "<p>Once verified, your ID.me discount will be applied to your entire cart and you can proceed with checkout like normal.</p>",
+            "item_image": "shopify://shop_images/idme-moneyicon.jpg",
+            "is_icon": true
+          }
+        }
+      },
+      "block_order": [
+        "checkout",
+        "verify",
+        "purchase"
+      ],
+      "custom_css": [
+        ".grid__item__inner {padding-top: 0;}"
+      ],
+      "settings": {
+        "grid_background_option": false,
+        "grid_background_color": "#e5e5e5",
+        "grid_styling_option": false,
+        "section_heading": "",
+        "large_heading": false,
+        "section_subheading": "",
+        "section_disclaimer": "",
+        "global_text_color": "#000000",
+        "product_title_position": "after",
+        "product_title_alignment": "text-center",
+        "item_text_alignemnt": "text-center",
+        "product_linkable": false,
+        "product_description_alignment": "text-center",
+        "price_option": false,
+        "price_option_alignment": "text-center",
+        "discount_price_option": false,
+        "discount_price_display": "inline",
+        "shop_button_option": false,
+        "shop_button_display": "inline"
+      }
+    },
+    "featured_products": {
+      "type": "grid-collection",
+      "blocks": {
+        "elite_mattress": {
+          "type": "product_item",
+          "settings": {
+            "item_product": "elite-hybrid-mattress",
+            "item_description": ""
+          }
+        },
+        "adjustable_bed": {
+          "type": "product_item",
+          "settings": {
+            "item_product": "star-hybrid-mattress",
+            "item_description": ""
+          }
+        },
+        "bear_pillow": {
+          "type": "product_item",
+          "settings": {
+            "item_product": "bear-original-mattress",
+            "item_description": ""
+          }
+        }
+      },
+      "block_order": [
+        "elite_mattress",
+        "adjustable_bed",
+        "bear_pillow"
+      ],
+      "custom_css": [
+        ".our-mattresses-collection-component .collection {padding: 1rem 0 4rem;}"
+      ],
+      "settings": {
+        "grid_background_option": false,
+        "grid_background_color": "#e5e5e5",
+        "grid_styling_option": false,
+        "section_heading": "40% Off Sitewide for Eligible ID.me Members",
+        "large_heading": false,
+        "section_subheading": "",
+        "section_disclaimer": "",
+        "global_text_color": "#000000",
+        "product_title_position": "after",
+        "product_title_alignment": "text-left",
+        "item_text_alignemnt": "text-center",
+        "product_linkable": true,
+        "product_description_alignment": "text-left",
+        "price_option": false,
+        "price_option_alignment": "text-left",
+        "discount_price_option": true,
+        "discount_price_display": "inline",
+        "shop_button_option": true,
+        "shop_button_display": "block"
+      }
+    },
+    "trustpoints": {
+      "type": "brand-trust-point-icon-grid",
+      "blocks": {
+        "trial": {
+          "type": "icon",
+          "settings": {
+            "trust_icon_image": "shopify://shop_images/trial.png",
+            "trust_icon_content": "120-Night Mattress Trial"
+          }
+        },
+        "shipping": {
+          "type": "icon",
+          "settings": {
+            "trust_icon_image": "shopify://shop_images/Shipping-Box.png",
+            "trust_icon_content": "Fast & Free Shipping"
+          }
+        },
+        "warranty": {
+          "type": "icon",
+          "settings": {
+            "trust_icon_image": "shopify://shop_images/warranty.png",
+            "trust_icon_content": "Limited Lifetime Warranty"
+          }
+        },
+        "assembly": {
+          "type": "icon",
+          "settings": {
+            "trust_icon_image": "shopify://shop_images/Factory-Direct.png",
+            "trust_icon_content": "Designed and Assembled in the USA"
+          }
+        }
+      },
+      "block_order": [
+        "trial",
+        "shipping",
+        "warranty",
+        "assembly"
+      ],
+      "settings": {
+        "title": ""
+      }
+    },
+    "staggered_content": {
+      "type": "rich-text-staggered-content",
+      "blocks": {
+        "brand_value_1": {
+          "type": "staggered_content",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/idme-recovery.jpg?v=1759851160",
+            "orientation": "row",
+            "topic_header": "Recovery & Performance",
+            "detail_description": "<p>Bear mattresses are designed with your active lifestyle in mind. Advanced materials like Celliant® technology and cooling foams help your body recover faster and wake up feeling refreshed.</p>"
+          }
+        },
+        "brand_value_2": {
+          "type": "staggered_content",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/idme-elite.jpg?v=1759851160",
+            "orientation": "row-reverse",
+            "topic_header": "Quality & Durability",
+            "detail_description": "<p>Bear mattresses are built with premium foams, durable coil systems, and reinforced edges so you won’t deal with sagging or loss of support after a few years. Every mattress is backed by a lifetime warranty, so you can rest easy knowing your comfort is protected for the long term.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "brand_value_1",
+        "brand_value_2"
+      ],
+      "settings": {}
+    },
+    "awards": {
+      "type": "pdp-simple-grid",
+      "blocks": {
+        "mens_health": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/2025-MensHealth-Natural_2x_c8510700-8924-400d-a97d-1896b4f6103f.png",
+            "title": "Best New Sustainable Mattress",
+            "description": "Men's Health"
+          }
+        },
+        "good_housekeeping": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/2026-GoodHousekeeping.png",
+            "title": "Best Bedding Award 2026",
+            "description": "Good Housekeeping"
+          }
+        },
+        "strategist": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Strategist2025_2x_311632d7-8f1b-425e-aac4-bc198b0ae9c0.png",
+            "title": "Best in Class 2025",
+            "description": "Strategist"
+          }
+        },
+        "ad": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/AD2025_2x_5bdc12a5-4899-4f56-a43a-3cd163998e99.png",
+            "title": "2025 Best Sleep Winner",
+            "description": "Architectural Digest"
+          }
+        },
+        "forbes": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/ForbesVetted2025_2x_a818b0bb-8c89-4a9e-b676-0fb7b087b2ff.png",
+            "title": "2025 Best Product Awards",
+            "description": "Forbes"
+          }
+        },
+        "oprah": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/2026-oprah_2x_0ec3f4a0-7fb8-4f72-a9b6-5a74083dd95e.png",
+            "title": "Sleep O-Wards 2026",
+            "description": "Oprah Daily"
+          }
+        }
+      },
+      "block_order": [
+        "mens_health",
+        "good_housekeeping",
+        "strategist",
+        "ad",
+        "forbes",
+        "oprah"
+      ],
+      "settings": {
+        "toggle": true,
+        "title": "Bear Sleep is Award Winning Sleep",
+        "bottom_line": "",
+        "background-color": "#ffffff",
+        "text-color": "#000000",
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small"
+      }
+    },
+    "idme_faq": {
+      "type": "rich-text-faq",
+      "blocks": {
+        "question_1": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Am I eligible for the ID.me discount?",
+            "faq_content": "<p>At Bear, we use ID.me to offer exclusive discounts to members of the U.S. military community, teachers and educators, nurses and medical providers, and first responders. See the links below for eligibility information and accepted documentation for verification.<ul><li><a href=\"https://help.id.me/hc/en-us/articles/360010305173-Who-qualifies-for-ID-me-military-discounts\">Military</a></li><li><a href=\"https://help.id.me/hc/en-us/articles/202674594-Who-qualifies-for-ID-me-teacher-discounts\">Educators</a></li><li><a href=\"https://help.id.me/hc/en-us/articles/360045444314-Who-qualifies-for-ID-me-medical-provider-discounts\">Medical Providers</a></li><li><a href=\"https://help.id.me/hc/en-us/articles/202293510-Who-qualifies-for-ID-me-first-responder-discounts\">First Responders</a></li></ol></p>"
+          }
+        },
+        "question_2": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How is my ID.me discount applied to my order?",
+            "faq_content": "<p>When you’re ready, navigate to your cart for checkout. Click the green “Verify with ID.me” button and follow the prompts for verification. Once your eligibility is confirmed, the discount will be automatically applied to your order.</p>"
+          }
+        },
+        "question_3": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Can I combine my ID.me discount with other offers?",
+            "faq_content": "<p>Unfortunately, your ID.me discount cannot be combined with any other promotional codes.</p>"
+          }
+        },
+        "question_4": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "What information and documentation is required for verification?",
+            "faq_content": "<p>The information required for verification depends on your military status. It may include your military status, service credentials, and confirmation of your legal identity. You may be asked to verify your .mil email address or upload <a href=\"https://help.id.me/hc/en-us/articles/202211570-Military-documents\">acceptable documentation</a> as proof.</p>"
+          }
+        },
+        "question_5": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How long does verification take?",
+            "faq_content": "<p>It depends on the verification method you choose. Verification may take just a few moments. However, if you’re new to ID.me and a manual review of your document is required, it may take longer.</p><p>Once ID.me has reviewed your documentation, you’ll receive an email letting you know if your status is verified. If verification is unsuccessful, the email will provide guidance for further action.</p>"
+          }
+        },
+        "question_6": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Is my information secure?",
+            "faq_content": "<p>ID.me complies with strict security criteria to protect user data and does not collect or retain data subject to the Health Insurance Portability and Accountability Act (HIPAA). <a href=\"https://help.id.me/hc/en-us/articles/6927568975767-ID-me-data-collection-and-HIPAA\">Click here</a> for more information on ID.me’s security policies.</p>"
+          }
+        },
+        "question_7": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Where can I find more information on ID.me or troubleshoot issues with the verification process?",
+            "faq_content": "<p>The <a href=\"https://help.id.me/hc/en-us\">ID.me Help Center</a> is a comprehensive resource for shoppers with military, first responder, educator, or medical personnel identification. For questions about Bear products or your Bear order, please Contact Us directly via chat, phone, or email.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7"
+      ],
+      "settings": {
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "idme_intro",
+    "steps",
+    "featured_products",
+    "trustpoints",
+    "staggered_content",
+    "awards",
+    "idme_faq"
+  ]
+}

@@ -1,0 +1,26 @@
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const discount = params.get('discount');
+  if (discount && discount.includes('IDME')) {
+    sessionStorage.setItem('idme_verified', 'true');
+    window.location.replace('/pages/idme-verified');
+  } else {
+    window.location.replace('/');
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Verified Redirect",
+  "settings": [
+
+  ],
+  "presets": [
+{
+"name": "Verified Redirect"
+}
+]
+}
+{% endschema %}

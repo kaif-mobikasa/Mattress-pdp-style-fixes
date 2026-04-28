@@ -1,0 +1,507 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "Product-BuyBox",
+      "blocks": {
+        "trynow_try_before_you_buy_trynow_cta_button_bzeAqq": {
+          "type": "shopify://apps/trynow-try-before-you-buy/blocks/trynow-cta-button/4c8ee11a-0e2d-4d12-800e-b312601aebc7",
+          "settings": {
+            "button_title": "Try Before You Buy",
+            "cta_button_custom_css": "",
+            "button_classes": "",
+            "button_margin": "0px 0px 5px 0px",
+            "description": "Try at home for [trial_period] days",
+            "description_font_size": 12,
+            "view_collection_text": "View TryNow collection",
+            "collection": "",
+            "add_to_cart_container_selector": "",
+            "gated_toggle_font_size": 12,
+            "gated_toggle_size": 0.7,
+            "autoposition": false
+          }
+        }
+      },
+      "block_order": [
+        "trynow_try_before_you_buy_trynow_cta_button_bzeAqq"
+      ],
+      "custom_css": [],
+      "settings": {
+        "background_color": "#1e64dc",
+        "text_color": "#ffffff",
+        "discount_text": "30% OFF – CODE: SUMMER"
+      }
+    },
+    "tnp_pdp_icon_grid_E6raAQ": {
+      "type": "Tnp-pdp-icon-grid",
+      "blocks": {
+        "text_wbzVQC": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Moon_Light.png",
+            "icon_alt": "",
+            "icon-svg": "",
+            "icon-size": "large",
+            "text": "120-Night Sleep Trial"
+          }
+        },
+        "text_aGGBKj": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Ribbon_Light.png",
+            "icon_alt": "",
+            "icon-svg": "",
+            "icon-size": "large",
+            "text": "Limited Lifetime Warranty"
+          }
+        },
+        "text_DT3pYd": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Leaf_Light.png",
+            "icon_alt": "",
+            "icon-svg": "",
+            "icon-size": "large",
+            "text": "Sustainably-Sourced Materials"
+          }
+        },
+        "text_wMf9pJ": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Truck_Light_53671358-15e7-4184-9463-2c671a049f67.png",
+            "icon_alt": "",
+            "icon-svg": "",
+            "icon-size": "large",
+            "text": "Fast & Free Shipping"
+          }
+        }
+      },
+      "block_order": [
+        "text_wbzVQC",
+        "text_aGGBKj",
+        "text_DT3pYd",
+        "text_wMf9pJ"
+      ],
+      "settings": {
+        "toggle": true,
+        "background-color": "",
+        "text-color": "",
+        "highlighted_text": ""
+      }
+    },
+    "natural_schema_modal_kMxe6y": {
+      "type": "natural-schema-modal",
+      "settings": {}
+    },
+    "tnp_section_publications_A9fNrh": {
+      "type": "Tnp-section-publications",
+      "blocks": {
+        "text_bC4aJX": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "DreamFactoryPadding.png?v=1687979838",
+            "svg_main_width": "115",
+            "svg_main_height": "",
+            "message": "Ships Directly from our U.S. Factory",
+            "svg_main_alt": "Mattress Factory"
+          }
+        },
+        "text_LLCUmw": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "EcoInstitut_PDPSized_2x_5552ba9d-0ec6-461b-9a31-92b58fc067f9.png?v=1707332016",
+            "svg_main_width": "115",
+            "svg_main_height": "",
+            "message": "eco-INSTITUT Certified",
+            "svg_main_alt": "Eco-Institut badge for tested product ID 0120-34225-001"
+          }
+        },
+        "text_4AMNtC": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "Green-Icon-Greenguard_Gold.png?v=1619028542",
+            "svg_main_width": "115",
+            "svg_main_height": "",
+            "message": "GREENGUARD Gold Certified",
+            "svg_main_alt": "GREENGUARD Gold Badge"
+          }
+        },
+        "text_TLRQMT": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "Icons_Final_Cotton.svg",
+            "svg_main_width": "115",
+            "svg_main_height": "",
+            "message": "Made with Organic Cotton",
+            "svg_main_alt": "Made with Organic Cotton cover"
+          }
+        },
+        "text_TUayXD": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "Green-Icon-No-Fiberglass.png?v=1622655880",
+            "svg_main_width": "115",
+            "svg_main_height": "",
+            "message": "EcoFlex™  Fiberglass-Free",
+            "svg_main_alt": "No Fiberglass"
+          }
+        }
+      },
+      "block_order": [
+        "text_bC4aJX",
+        "text_LLCUmw",
+        "text_4AMNtC",
+        "text_TLRQMT",
+        "text_TUayXD"
+      ],
+      "settings": {
+        "toggle": true,
+        "title": "Non-Toxic, Vegan Materials and Certified Clean",
+        "text-color": "",
+        "background-color": ""
+      }
+    },
+    "tnp_pdp_imageblockcontent_afUTCw": {
+      "type": "Tnp-pdp-imageblockcontent",
+      "settings": {
+        "featured_bm_image": "shopify://shop_images/pdp-Nautral-FoamLayers-HiResFeaturesImage_b22dea81-c903-4a48-807f-c675245d6b16.jpg",
+        "tab_image": "shopify://shop_images/pdp-Natural-FoamLayers-HiResSideCutout-tablet.jpg",
+        "mob_image": "shopify://shop_images/pdp-Natural-FoamLayers-HiResSideCutout-mobile.jpg",
+        "textarea_measurement_bm": "<ol>\n    <li>Quilting with Organic Cotton: <span class=\"caption\">\nMade from organic cotton to provide a breathable feel with a subtle stretch and soft touch across the surface of the mattress, offering a restorative and rejuvenating night's sleep.\n        </span>\n    </li>\n\n    <li>Natural Latex Comfort Layer:\n        <span class=\"caption\">100% natural, sustainably sourced, non-toxic latex delivers unique cushioning with a medium-firm feel, that relaxes muscles and relieves tension, lifting away the pressures of the day while you sleep.\n       <span>\n    </span></span>\n</li>\n\n    <li>Responsive Comfort Layer:\n        <span class=\"caption\">This comfort layer adapts to all body types and sleep positions, reducing motion transfer while also offering additional airflow and pressure relief.\n        </span>\n    </li>\n\n    <li>Individually Encased Zoned Coils:\n        <span class=\"caption\">Individually Encased Coils provide well-distributed support, with higher gauged coils strategically placed in the center to enhance lumbar support. This design delivers superior pressure relief, motion isolation, and breathability for a first-class sleeping experience.</span>\n    </li>\n\n<li>\nReinforced Edge Coils:\n<span class=\"caption\">\nExtra strong edge coils for enhanced edge support along the perimeter of the mattress. Guarantees the strength and overall integrity of your mattress, providing robust support even when lying close to the sides.\n</span>\n</li>\n\n    <li>Shock Absorbing Base Layer:\n        <span class=\"caption\">DuraDense provides base support and durability to the entire mattress.        </span>\n    </li>\n</ol>",
+        "bottom_text": "",
+        "bottom_link": ""
+      }
+    },
+    "tnp_staggered_content_aq3z4f": {
+      "type": "Tnp-staggered-content",
+      "blocks": {
+        "text_fwbnk4": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Natural-Enviro-MattressSidetable.jpg?v=1715364985",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Wellness First",
+            "detail_description_text_color": "",
+            "detail_description": "We understand that you are putting your trust in us to keep you and your family sleeping on a clean, safe mattress. That is why we put all of our mattresses through rigorous testing to ensure they are GREENGUARD Gold Certified to meet low emission standards. Our Bear Natural mattress is built with natural Latex, a sustainable plant product and wrapped in a soft organic cotton  cover.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_CA3PWE": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Natural-Environment-MadeBedCloseup-2500x1875.jpg?v=1715364985",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Lumbar Zoned Coils",
+            "detail_description_text_color": "",
+            "detail_description": "The Bear Natural’s coil system features support zones that align with the body's natural contours, ensuring optimal comfort and support for a restorative night's sleep. Higher-gauged coils specifically target lumbar support, while reinforced perimeter coils span the entire mattress, enhancing edge support to prevent saggy sides.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_VXxDRm": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/BearNatural-Silho-CoverDetailStaggeredContent.jpg?v=1715364996",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Quality Craftsmanship",
+            "detail_description_text_color": "",
+            "detail_description": "At Bear we take bedtime personally, crafting every bed on demand just for you. By thoughtfully researching, engineering and customizing every mattress at our very own factory in Phoenix, Arizona, we create your best sleep experience ever. Each Bear mattress uses only the highest quality materials to support modern wellness.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_fwbnk4",
+        "text_CA3PWE",
+        "text_VXxDRm"
+      ],
+      "settings": {
+        "background-color": "",
+        "staggered_heading_tnp": "",
+        "staggered_firmness_section": false
+      }
+    },
+    "tnp_simple_grid_t6ywYU": {
+      "type": "Tnp-simple-grid",
+      "blocks": {
+        "text_TdADNM": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Camp-Town-inverted.png",
+            "title": "\"The rooms were beautifully designed, well appointed, and the beds were so comfortable!\"",
+            "description": "Camptown Google Review, August 2023"
+          }
+        },
+        "text_zjzJW4": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Hotel_Genevieve.png",
+            "title": "\"...the most comfortable beds providing great rest ...\"",
+            "description": "Hotel Genevieve Trip Advisor Review, May 2023"
+          }
+        },
+        "text_AbCjnj": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Reel_Em_Inn_Rockport.png",
+            "title": "\"Brand new comfortable beds\"",
+            "description": "Reel 'em Inn Rockport Yelp Review, Sept 2023"
+          }
+        }
+      },
+      "block_order": [
+        "text_TdADNM",
+        "text_zjzJW4",
+        "text_AbCjnj"
+      ],
+      "custom_css": [
+        ".simplegrid-item__image {margin-bottom: 20px;}"
+      ],
+      "settings": {
+        "title": "Transforming Hotel Stays with Unrivaled Comfort",
+        "toggle": true,
+        "background-color": "#ffffff",
+        "text-color": "#3c3c3f",
+        "padding-top": "pt--medium",
+        "padding-bottom": "pb--medium"
+      }
+    },
+    "review_section_8CJ7WW": {
+      "type": "review-section",
+      "name": "Review Section",
+      "settings": {}
+    },
+    "tnp_pdp_accordion_gLDCkp": {
+      "type": "Tnp-pdp-accordion",
+      "blocks": {
+        "measurementgrid_hNj4TA": {
+          "type": "measurementgrid",
+          "settings": {
+            "title_heading": "Measurements",
+            "title_subheading": "<span class=\"fine-print dark\">W x L x H</span>",
+            "size_name_1": "Twin",
+            "block_dimension_1": "38\" x 75\" x 13\"",
+            "weight_dimension_1": "60 lbs.",
+            "size_name_2": "Twin XL",
+            "block_dimension_2": "38\" x 80\" x 13\"",
+            "weight_dimension_2": "60 lbs.",
+            "size_name_3": "Full",
+            "block_dimension_3": "54\" x 75\" x 13\"",
+            "weight_dimension_3": "80 lbs.",
+            "size_name_4": "Queen",
+            "block_dimension_4": "60\" x 80\" x 13\"",
+            "weight_dimension_4": "110 lbs.",
+            "size_name_5": "King",
+            "block_dimension_5": "76\" x 80\" x 13\"",
+            "weight_dimension_5": "140 lbs.",
+            "size_name_6": "Cal King",
+            "block_dimension_6": "72\" x 84\" x 13\"",
+            "weight_dimension_6": "140 lbs.",
+            "size_name_7": "Split King",
+            "block_dimension_7": "76\" x 80\" x 13\" <br> <span class=\"fine-print dark\">(Two Twin XL mattresses side by side) <span></span></span>",
+            "weight_dimension_7": "120 lbs.",
+            "size_name_8": "",
+            "block_dimension_8": "",
+            "weight_dimension_8": ""
+          }
+        },
+        "detailtopic_x3xf3r": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Materials & Certifications",
+            "certification_subhead": "",
+            "certification_content": "<p>The Bear Natural mattress uses <strong>100% organic cotton in the cover</strong></p>\n\n<p>The Bear Natural mattress is <strong>GREENGUARD Gold Certified</strong></p>\n\n<p>Simply put, GREENGUARD Certification ensures that a product has met some of the world's most rigorous and comprehensive standards for low emissions of volatile organic compounds (VOCs) into indoor air.</p>\n\n<p>The GREENGUARD Gold Certifications requirements comply with the State of California’s Department of Public Health Services Standard Practice for Specification Section 01350 (California Section 01350) for testing chemical emissions from building products used in schools and other environments. As such, GREENGUARD Gold Certified products can be used to earn valuable credits in the CHPS Best Practices Manual for K-12 schools, the US Green Building Council's LEED® Green Building Rating Systems, the Green Guide for Healthcare, the NAHB Green Building Guidelines, Green Globes, Regreen and many other building codes, standards and specifications.</p>\n\n<p>Bear Natural's layers are CertiPUR-US® certified.</p>\n\n<ul>\n<li>Made without ozone depleters</li>\n<li>Made without Polybrominated Diphenyl Ethers (PBDE) flame retardants</li>\n<li>Made without mercury lead and other heavy metals</li>\n<li>Made without formaldehyde</li>\n<li>Made without phthalates regulated by the Consumer Product Safety Commission (CPSC)</li>\n<li>Contains low Volatile Organic Compound (VOC) emissions for indoor air quality (less than 0.5 parts per million)</li>\n</ul>"
+          }
+        },
+        "detailtopic_MbDGF3": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Warranty",
+            "certification_subhead": "",
+            "certification_content": "<p>The Bear Natural comes with a Limited Lifetime Warranty.</p>\n<a href=\"\">Read More</a>"
+          }
+        },
+        "detailtopic_nyzWih": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Shipping Info",
+            "certification_subhead": "",
+            "certification_content": "<p>Fast, Free Shipping | Ships within 3-7 Days.</p>\n\n<p>Ships FREE via FedEx. Delivery times may vary depending on its final destination. The mattress is compressed, vacuum sealed and rolled into a box that is 45” x 20.5” x 20.5\". <strong>We recommend that two people set up the mattress.</strong></p>\n<p class=\"fine-print dark\">NOTE: Additional fees may apply for shipping to Alaska or Hawaii.</p>"
+          }
+        },
+        "detailtopic_88QnkA": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Return Policy",
+            "certification_subhead": "",
+            "certification_content": "<p>You have 120 nights from the time of delivery to request a return of your mattress. Returns are free of charge.</p><a href=\"/pages/return-policy\" target=\"_blank\">Read More</a>"
+          }
+        },
+        "detailtopic_VfnR74": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Where is this Made?",
+            "certification_subhead": "",
+            "certification_content": "<p>Made in America using foreign and domestic components.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "measurementgrid_hNj4TA",
+        "detailtopic_x3xf3r",
+        "detailtopic_MbDGF3",
+        "detailtopic_nyzWih",
+        "detailtopic_88QnkA",
+        "detailtopic_VfnR74"
+      ],
+      "custom_css": [
+        ".pdp-accordion {background: #eff7f9;}"
+      ],
+      "settings": {
+        "show_accordion": true,
+        "heading-text-color": "",
+        "text-color": "",
+        "accordion_heading_color": "",
+        "accordion_subheading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right"
+      }
+    },
+    "tnp_life_style_grid_habcMB": {
+      "type": "Tnp-life-style-grid",
+      "blocks": {
+        "text_4Vbtdg": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Icons_Final_Moon_Light_b2849374-527b-4451-aa71-5896d98f73a0.png",
+            "main_image_alt": "Night time",
+            "title": "120-Night Sleep Trial",
+            "text": "Try it for 120 nights in your own home. Not a good fit? We’ll pick it up with no hassle."
+          }
+        },
+        "text_Ua7kh3": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Ribbon_Light_7e8e728e-d224-4c3f-a13d-2e6bb05d4759.png",
+            "main_image_alt": "Warranty ribbon",
+            "title": "Limited Lifetime Warranty",
+            "text": "We believe in our products and we back that up with an industry best, Limited Lifetime Warranty."
+          }
+        },
+        "text_nHiUpi": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Truck_Light.png",
+            "main_image_alt": "Shipping truck",
+            "title": "Free Shipping & Returns",
+            "text": "Shipping and returns are always free. We always try to donate returned mattresses to charity."
+          }
+        }
+      },
+      "block_order": [
+        "text_4Vbtdg",
+        "text_Ua7kh3",
+        "text_nHiUpi"
+      ],
+      "settings": {
+        "background-color": "#ffffff",
+        "text-color": "",
+        "header": "Love it or Your Money Back",
+        "desktop_background_image": "shopify://shop_images/TLG-0119-Woman-Tablet-desktop.jpg",
+        "mobile_background_image": "shopify://shop_images/TLG-0119-Woman-Tablet-mobile.jpg",
+        "highlighted_text": ""
+      }
+    },
+    "tnp_faq_component_ALRmhU": {
+      "type": "Tnp-faq-component",
+      "blocks": {
+        "faqsection_pYMyrU": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How will the Bear Natural Mattress feel? Soft or firm?",
+            "faq_content": "The Bear Natural mattress was designed with a medium-firm feel."
+          }
+        },
+        "faqsection_DjUaPY": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Does the Bear Natural mattress work with adjustable bases?",
+            "faq_content": "Yes! The Bear Natural should work with any adjustable base."
+          }
+        },
+        "faqsection_F7t9Fe": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Do Bear Natural mattresses contain fiberglass?",
+            "faq_content": "No, every Bear Natural mattress is made without the use of fiberglass. Bear Natural mattresses are designed with a fire safe and fiberglass free solution, instead of spraying on fire retardant chemical sprays, we ensure all Bear mattresses are made with fire resistant fabric quilted into the mattress panels. The fabric used is made from a blend of non-woven hydrated silica, rayon, polyester, and cotton. <a href=\"https://www.bearmattress.com/blogs/news/fiberglass-free-mattresses-a-deep-dive\">Read more in our Fiberglass-Free Mattresses: A Deep Dive</a>"
+          }
+        },
+        "faqsection_yMTE4x": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "I’m allergic to latex. Is that a problem?",
+            "faq_content": "The majority of latex allergies are due to direct contact or inhalation of airborne latex particles. All of the latex used in the Bear Natural mattress is encased. Although skin-to-latex does not occur during normal use, we suggest you consult your allergist prior to purchase if you are uncertain."
+          }
+        }
+      },
+      "block_order": [
+        "faqsection_pYMyrU",
+        "faqsection_DjUaPY",
+        "faqsection_F7t9Fe",
+        "faqsection_yMTE4x"
+      ],
+      "settings": {
+        "accordion_heading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "tnp_pdp_icon_grid_E6raAQ",
+    "natural_schema_modal_kMxe6y",
+    "tnp_section_publications_A9fNrh",
+    "tnp_pdp_imageblockcontent_afUTCw",
+    "tnp_staggered_content_aq3z4f",
+    "tnp_simple_grid_t6ywYU",
+    "tnp_pdp_accordion_gLDCkp",
+    "review_section_8CJ7WW",
+    "tnp_life_style_grid_habcMB",
+    "tnp_faq_component_ALRmhU"
+  ]
+}

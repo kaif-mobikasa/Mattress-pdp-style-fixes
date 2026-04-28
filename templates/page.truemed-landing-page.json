@@ -1,0 +1,360 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "text-color": "#0c324c",
+            "text-content": "Qualify to Save ~30% When You Pay with HSA/FSA"
+          }
+        },
+        "subheading": {
+          "type": "text",
+          "settings": {
+            "text-color": "#0c324c",
+            "text-content": "Learn More About Eligible Products and Pre-Tax Spending Benefits"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "subheading"
+      ],
+      "settings": {
+        "toggle": true,
+        "desktop-image": "shopify://shop_images/Truemed-Hero-Desktop.jpg",
+        "mobile-image": "shopify://shop_images/Truemed-Hero-Mobile.jpg",
+        "flex-align": "fa--left-center",
+        "text-align": "ta--left"
+      }
+    },
+    "content_cards": {
+      "type": "grid-collection",
+      "blocks": {
+        "checkout": {
+          "type": "content_item",
+          "settings": {
+            "item_heading": "Choose Truemed as Your Payment Method at Checkout",
+            "item_body": "<p>Ensure you are not signed into Shop Pay. If you are, log out and continue as a guest.</p>",
+            "item_image": "shopify://shop_images/truemed-payment-method.png"
+          }
+        },
+        "health_assessment": {
+          "type": "content_item",
+          "settings": {
+            "item_heading": "Complete the Health Assessment",
+            "item_body": "<p>Take a quick, private health survey. A licensed provider will review your answers to determine eligibility. If you qualify, Truemed will send you a Letter of Medical Necessity.</p>",
+            "item_image": "shopify://shop_images/truemed-assessment.png"
+          }
+        },
+        "purchase": {
+          "type": "content_item",
+          "settings": {
+            "item_heading": "Make Your Purchase",
+            "item_body": "<p>Pay with your HSA/FSA card or a credit card. If you use a regular credit card, Truemed will send reimbursement instructions. </p>",
+            "item_image": "shopify://shop_images/truemed-purchase.png"
+          }
+        }
+      },
+      "block_order": [
+        "checkout",
+        "health_assessment",
+        "purchase"
+      ],
+      "custom_css": [
+        ".our-mattresses-collection-component .collection {padding: 2rem 0;}"
+      ],
+      "settings": {
+        "grid_background_option": true,
+        "grid_background_color": "#19314b",
+        "grid_styling_option": false,
+        "section_heading": "How to Check Out at Bear with HSA/FSA Funds",
+        "global_text_color": "#ffffff",
+        "product_title_position": "before",
+        "product_title_alignment": "text-left",
+        "product_linkable": false,
+        "product_description_alignment": "text-left",
+        "price_option": false,
+        "price_option_alignment": "text-left",
+        "discount_price_option": false,
+        "discount_price_display": "block",
+        "shop_button_option": false,
+        "shop_button_display": "block"
+      }
+    },
+    "program_how_to": {
+      "type": "standard-content",
+      "blocks": {
+        "heading": {
+          "type": "standard_heading",
+          "settings": {
+            "heading_text": "Pre-Tax Purchasing Power:"
+          }
+        },
+        "subheading": {
+          "type": "standard_text",
+          "settings": {
+            "standard_text": "<h4><strong>How Using HSA/FSA Funds May Help You Save on Quality Sleep</strong></h4><p>At Bear, we believe that quality sleep is the ultimate form of self-care and recovery. Through our collaboration with Truemed, eligible customers can use Health Savings Account (HSA) or Flexible Spending Account (FSA) funds on select Bear products! This means you may be eligible to purchase your mattress, adjustable base, or other sleep accessories with pre-tax dollars, resulting in net savings.<br/><br/>HSA/FSA accounts enable individuals to spend pre-tax dollars on products and services that may treat, mitigate, or prevent a diagnosed medical condition. Rather than pay taxes on income and then spend it on health items, qualified customers can use pre-tax funds to invest in root cause interventions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "subheading"
+      ],
+      "custom_css": [
+        ".standard-content-section {padding: 6rem 0 2rem; margin: 0 auto; max-width: 956px;}",
+        ".standard-content-section h1 {padding: 0 16px;}",
+        ".standard-content-section div {padding: 0 16px;}"
+      ],
+      "settings": {
+        "background_color": "",
+        "text_alignment": "text-left"
+      }
+    },
+    "how_to_images": {
+      "type": "content-grid",
+      "blocks": {
+        "image_1": {
+          "type": "griddata",
+          "settings": {
+            "grid_title": "",
+            "grid_description": "",
+            "grid_image": "shopify://shop_images/bear-bank-account-spending.png",
+            "grid_image_ipad": "shopify://shop_images/bear-bank-account-spending.png",
+            "grid_image_mobile": "shopify://shop_images/bear-bank-account-spending.png",
+            "grid_image_alt": "",
+            "grid_video": "",
+            "grid_button_text": "",
+            "grid_button_link": ""
+          }
+        },
+        "image_2": {
+          "type": "griddata",
+          "settings": {
+            "grid_title": "",
+            "grid_description": "",
+            "grid_image": "shopify://shop_images/bear-hsa-fsa-spending.png",
+            "grid_image_ipad": "shopify://shop_images/bear-hsa-fsa-spending.png",
+            "grid_image_mobile": "shopify://shop_images/bear-hsa-fsa-spending.png",
+            "grid_image_alt": "",
+            "grid_video": "",
+            "grid_button_text": "",
+            "grid_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_1",
+        "image_2"
+      ],
+      "custom_css": [
+        ".cs-content-grid-item img {object-fit: contain;}",
+        ".cs-content-grid-item-inner {background-color: #ffffff;}",
+        ".content-grid-wrapper {padding: 2rem 0 4rem;}",
+        ".grid--one-half .cs-content-grid-item {margin: 0;}",
+        ".disclaimer-text {text-align: center;}"
+      ],
+      "settings": {
+        "section_title": "",
+        "section_title_color": "#000000",
+        "section_background_color": "#ffffff",
+        "grid_color": "#ffffff",
+        "grid_button_text_color": "#000000",
+        "grid_button_text_color_hover": "#ffffff",
+        "grid_button_background_color": "#ffffff",
+        "grid_overlay_option": false,
+        "show_disclaimer": true,
+        "disclaimer_text": "<p>*On average, 30% of gross income is paid to state and federal tax. Individual tax rates vary. To see your estimated savings, check out the <a href=\"http://truemed.com/savings-estimator\" target=\"_blank\">TrueSavings Estimator</a>.</p>"
+      }
+    },
+    "truemed_intro": {
+      "type": "standard-content",
+      "blocks": {
+        "logo_img": {
+          "type": "standard_img",
+          "settings": {
+            "img_src": "shopify://shop_images/Truemed_Logo_Glyph_Black.png"
+          }
+        },
+        "heading": {
+          "type": "standard_heading",
+          "settings": {
+            "heading_text": "What Is Truemed?"
+          }
+        },
+        "subheading": {
+          "type": "standard_text",
+          "settings": {
+            "standard_text": "<p>Truemed makes it easy to invest in your health and spend pre-tax dollars on qualifying healthcare interventions. Our Truemed partnership provides a seamless platform to request a Letter of Medical Necessity from a licensed provider, and if eligible, use your HSA/FSA funds right on our website. It’s fast, secure, and helps shoppers save on the products and services they need to stay fit and feel their best. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "logo_img",
+        "heading",
+        "subheading"
+      ],
+      "settings": {
+        "background_color": "",
+        "text_alignment": "center",
+        "image_alignment": "center"
+      }
+    },
+    "featured_products": {
+      "type": "grid-collection",
+      "blocks": {
+        "elite_mattress": {
+          "type": "product_item",
+          "settings": {
+            "item_product": "elite-hybrid-mattress",
+            "item_description": ""
+          }
+        },
+        "star_mattress": {
+          "type": "product_item",
+          "settings": {
+            "item_product": "adjustable-flex-bed",
+            "item_description": "Fully customizable positioning to allow for a range of comfortable sleeping positions"
+          }
+        },
+        "bear_pillow": {
+          "type": "product_item",
+          "settings": {
+            "item_product": "cooling-gel-grid-pillow",
+            "item_description": "Cool-to-the-touch cover, soothing gel grid, and curve-hugging memory foam core"
+          }
+        }
+      },
+      "block_order": [
+        "elite_mattress",
+        "star_mattress",
+        "bear_pillow"
+      ],
+      "custom_css": [
+        ".our-mattresses-collection-component .collection {padding: 1rem 0 4rem;}"
+      ],
+      "settings": {
+        "grid_background_option": false,
+        "grid_background_color": "#e5e5e5",
+        "grid_styling_option": false,
+        "section_heading": "Popular Eligible Products",
+        "global_text_color": "#000000",
+        "product_title_position": "after",
+        "product_title_alignment": "text-left",
+        "product_linkable": true,
+        "product_description_alignment": "text-left",
+        "price_option": true,
+        "price_option_alignment": "text-left",
+        "discount_price_option": true,
+        "discount_price_display": "inline",
+        "shop_button_option": true,
+        "shop_button_display": "block"
+      }
+    },
+    "faq": {
+      "type": "pdp-faq",
+      "blocks": {
+        "question_1": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How does using my HSA/FSA account save me money?",
+            "faq_content": "When you use your Health Savings Account (HSA) or Flexible Spending Account (FSA), you’re paying with pre-tax dollars. That means you can lower your taxable income and effectively <em>save money on eligible healthcare-related purchases like mattresses that qualify</em>."
+          }
+        },
+        "question_2": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "What are FSA and HSA accounts?",
+            "faq_content": "FSA (Flexible Spending Account) and HSA (Health Savings Account) are special accounts that let you set aside pre-tax money for qualified medical expenses. The main difference is that FSAs are usually set up by your employer with “use it or lose it” funds each year, while HSAs are tied to high-deductible health plans and roll over year after year."
+          }
+        },
+        "question_3": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Can I use my HSA/FSA at BioBoost?",
+            "faq_content": "Yes, in most cases you can use your HSA or FSA card at checkout if the product qualifies. If you’re unsure whether a mattress is eligible, you may want to check with your HSA/FSA provider."
+          }
+        },
+        "question_4": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Can I use my regular credit card at checkout?",
+            "faq_content": "Absolutely. We accept all major credit cards as well as other standard payment methods. You can choose the option that works best for you at checkout."
+          }
+        },
+        "question_5": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "What is a Letter of Medical Necessity, and how is this compliant?",
+            "faq_content": "A Letter of Medical Necessity (LMN) is a document from your healthcare provider stating that a specific product (like a mattress) is required for your medical condition. Some HSA/FSA administrators may ask for this documentation to approve your purchase. Having an LMN helps ensure your expense is fully compliant with IRS guidelines."
+          }
+        },
+        "faqsection_QxRxyH": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Are there fees associated with using Truemed's services?",
+            "faq_content": "There is no cost to you, as long as you are shopping with a Truemed partner merchant."
+          }
+        },
+        "faqsection_X4GQRp": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "When should I use my FSA/HSA dollars?",
+            "faq_content": "You can use your HSA/FSA dollars all year long. However, FSA dollars expire at the end of the year and unused money may not rollover into the next year. Make sure to spend the rest of your FSA dollars before December 31st — use it, so you don’t lose it!"
+          }
+        },
+        "faqsection_4UBPme": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How long does it take for me to receive my Letter of Medical Necessity?",
+            "faq_content": "Generally it takes 2-5 hours. In some cases, Truemed’s provider team will require additional time to issue a letter of medical necessity based on the needs associated with an individual qualification survey. If you aren’t seeing your letter in your inbox, check spam, then reach out to us at support@truemed.com for help."
+          }
+        },
+        "faqsection_n8FEeP": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "I don’t have an HSA/FSA. Can I still benefit from Truemed? ",
+            "faq_content": "Unfortunately, Truemed’s services are for individuals who have HSA or FSA accounts (or plan to fund one during open enrollment). We encourage you to ask your employer about information on your HSA or FSA!"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "faqsection_QxRxyH",
+        "faqsection_X4GQRp",
+        "faqsection_4UBPme",
+        "faqsection_n8FEeP"
+      ],
+      "settings": {
+        "accordion_heading_color": "#0c324c",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "content_cards",
+    "program_how_to",
+    "how_to_images",
+    "truemed_intro",
+    "featured_products",
+    "faq"
+  ]
+}

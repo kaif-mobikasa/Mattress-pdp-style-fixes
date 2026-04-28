@@ -1,0 +1,122 @@
+{% comment %}
+  Free Product/Gift Snippet
+  
+  Purpose: Display a free gift product that is automatically added with the main product
+  
+  Features:
+  - Skeleton loader for better UX
+  - Modal popup on title click
+  - Automatic variant switching based on main product
+  - All radio buttons created for variant switching functionality
+  
+  Dependencies:
+  - Metafield: product.metafields.custom.free_gift
+  - JavaScript: bear-mattress.js (switchFreeGiftVariant function)
+  - CSS: free-product.css
+{% endcomment %}
+
+{% liquid
+  assign free_gift_handle = product.metafields.custom.free_gift
+  assign free_gift_product = all_products[free_gift_handle]
+  assign free_gift_theme_condition = settings.enable_free_gift
+  assign free_gift_product_condition = product.metafields.custom.display_free_gift
+  assign free_gift_description = settings.free_gift_description
+
+  assign first_available_variant = null
+  for variant in free_gift_product.variants
+    if variant.available
+      assign first_available_variant = variant
+      break
+    endif
+  endfor
+%}
+{{ 'free-product.css' | asset_url | stylesheet_tag }}
+{% if free_gift_product and free_gift_theme_condition and free_gift_product_condition %}
+  <div id="free-product-container">
+    <!-- Skeleton Loader: Shows while page loads -->
+    <div class="skeleton-loader" aria-hidden="true">
+      <h3 class="skeleton skeleton-heading"></h3>
+      <div class="skeleton-item">
+        <div class="skeleton skeleton-image"></div>
+        <div class="skeleton-content">
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-text"></div>
+          <div class="skeleton skeleton-radio"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Free Gift Content: Hidden initially, shown after page load -->
+    <div id="free-product-details" style="display: none;">
+      <h3 class="free-gift-container-heading">Free Accessories Included</h3>
+      
+      <div class="free-gift-details">
+        <h2>
+          <a 
+            href="javascript:void(0);" 
+            class="free-gift-title"
+            role="button"
+            aria-label="View {{ free_gift_product.title }} details"
+            data-prod-img="{{ free_gift_product.featured_image | img_url: '400x' }}" 
+            data-prod-desc="{{ free_gift_description | strip_html | escape }}" 
+            data-html="{{ free_gift_product.title | escape }}" 
+            data-fheading="Free Gift Included" 
+            data-fdescription="{{ free_gift_description | strip_html | escape }}" 
+            data-subfdescription="This complimentary gift is included with your purchase at no additional cost."
+            data-prod-list="">
+            {{ free_gift_product.title }}
+          </a>
+        </h2>
+        
+        <div class="free-gift-item">
+          <div class="free-gift-product-image">
+            <img 
+              src="{{ free_gift_product.featured_image | img_url: 'medium' }}" 
+              alt="{{ free_gift_product.title | escape }}" 
+              class="free-gift-image" 
+              loading="lazy"
+              width="400"
+              height="400">
+          </div>
+          <div class="free-gift-prod-content-container">
+          <div class="free-gift-product-content">
+            <div id="free-gift-variants-data" style="display: none;" aria-hidden="true">
+              {% for variant in free_gift_product.variants %}
+                <span 
+                  data-variant-id="{{ variant.id }}" 
+                  data-variant-title="{{ variant.title | escape }}" 
+                  data-variant-price="{{ variant.compare_at_price | money_without_trailing_zeros }}"
+                  data-variant-available="{{ variant.available }}">
+                </span>
+              {% endfor %}
+            </div>
+
+            {% if first_available_variant %}
+              <div class="free-gift-variant" role="status" aria-live="polite">
+                <span id="free-gift-variant-title">{{ first_available_variant.title }}</span>
+                <span class="free-text">FREE</span>
+                <span id="free-gift-variant-price">{{ first_available_variant.compare_at_price | money_without_trailing_zeros }}</span>
+              </div>
+              
+              <label class="free-gift-radio-label">
+                <input 
+                  type="radio" 
+                  name="add_free_gift" 
+                  id="free_gift_radio_input" 
+                  value="{{ first_available_variant.id }}"
+                  class="free-gift-radio"
+                  data-gift-description="{{ free_gift_description | strip_html | strip_newlines | escape }}"
+                  checked
+                  aria-label="Free gift included">
+              </label>
+            {% endif %}
+          </div>
+          {% if free_gift_description != blank %}
+          <div class="free-gift-prod-description" data-free-gift-description="{{ free_gift_description | strip_html | strip_newlines | escape }}">{{ free_gift_description }}</div>
+          {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}

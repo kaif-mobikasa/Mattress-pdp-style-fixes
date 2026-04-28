@@ -1,0 +1,121 @@
+<div class="price-block">
+               <span class="cs-price-loader">
+                <i class="mdi mdi-loading mdi-spin"></i>
+              </span>
+               <div class="price-block-inner cs-price-loading">
+              {% assign currencyISO = product.selected_or_first_available_variant.price | money_with_currency | slice: -3, 3 %}
+              
+              {% assign variant_position = 0 %}
+              {% assign specific_variant = product.metafields.product.pdp_specific_variant %}
+
+              {% if specific_variant %}
+              {% assign variant_position = specific_variant %}
+              {% endif %}
+
+              {% assign cs_price = product.variants[variant_position].price | money_without_currency | replace: ',', '' | replace: '.00', '' | plus: 0 %}
+              {% assign cs_compare_price = product.variants[variant_position].compare_at_price | money_without_currency | replace: ',', '' | replace: '.00', '' | plus: 0 %}
+              {% assign elDiscount = cs_compare_price | minus: cs_price %}
+              {% assign elDiscountText = 'off' %}
+
+              {% assign cs_has_discount = false %}
+
+              {% assign sale_products = settings.sale_products %}
+
+              {% if sale_products contains product.handle %}
+              	{% assign cs_has_discount = false %}
+              {% else %}
+              	{% assign cs_has_discount = true %}
+              {% endif %}
+
+              {% if settings.percentage_enable == true and cs_has_discount == true %}
+              
+                {% if cs_price >= settings.discount_min_value_1 %}
+
+              	  {% if cs_price >= settings.discount_min_value_1 and cs_price <= settings.discount_max_value_1 %}
+
+                  	{% assign discountValue = settings.discount_percentage_1 | plus: 0 %}
+
+                  {% elsif cs_price >= settings.discount_min_value_2 and cs_price <= settings.discount_max_value_2 %}
+
+                  	{% assign discountValue = settings.discount_percentage_2 | plus: 0 %}
+
+                  {% elsif cs_price >= settings.discount_min_value_3 %}
+
+					{% assign discountValue = settings.discount_percentage_3 | plus: 0 %}
+                  {% endif %}
+              	{% endif %}
+
+                {% assign elDiscount = cs_price | times: discountValue | divided_by: 100 %}
+                {% assign elDiscountText = 'off with code' %}
+
+                {% assign cs_compare_price = cs_price %}
+                {% assign cs_price = cs_price | minus: elDiscount %}
+
+              {% endif %}
+
+              {% if settings.tier_enable == true and cs_has_discount == true %}
+
+                {% if cs_price >= settings.min_value_1 %}
+
+                  {% if cs_price >= settings.min_value_1 and cs_price <= settings.max_value_1 %}
+
+                      {% assign elDiscount = settings.coupon_amount_1 %}
+
+                  {% elsif cs_price >= settings.min_value_2 and cs_price <= settings.max_value_2 %}
+
+                      {% assign elDiscount = settings.coupon_amount_2 %}
+
+                  {% elsif cs_price >= settings.min_value_3 %}
+
+                    {% assign elDiscount = settings.coupon_amount_3 %}
+                    {% assign elDiscountText = 'off with code' %}
+                  {% endif %}
+
+                  {% assign cs_compare_price = cs_price %}
+                  {% assign cs_price = cs_price | minus: elDiscount %}
+                {% endif %}
+              {% endif %}
+
+              <div class="price-info">
+                
+                  <div class="price-head">Pay Now</div>
+                
+
+                <div class="title-after-price">
+                  <div class="discount-price">
+                    <span class="currency-symbol">$</span>
+                    <span id="discount-price">{{ cs_price }}</span>
+                    <span class="last">{{ currencyISO }}</span>
+                  </div>
+
+                  <div class="total-price {% if cs_compare_price > 0 %}{% else %}_hide{% endif %}">
+                    <span class="was hidden">WAS</span>
+                    <span class="currency-symbol">$</span>
+                    <span id="total-price">{{ cs_compare_price }}</span>
+					<span class="total-discount-text" data-uw-rm-sr=""> ${{elDiscount | ceil}} {{elDiscountText}}</span>
+                    <span class="total-discount-text-new" data-uw-rm-sr=""></span>
+                  </div>
+                </div>
+                    <a class="price-details-link" href="javascript:void(0)">Price Details</a>
+              </div>
+
+              <div class="finance-info" style=" {% if currencyISO == 'CAD' %}display: none;{% endif %} ">
+                <div class="price-head">As low as</div>
+
+                <div class="affirm-block">
+                  <div class="product-finance">
+                    <div class="affirm-as-low-as" data-page-type="product" data-amount="{{ product.selected_or_first_available_variant.price }}" data-affirm-type="logo" data-learnmore-show="false">&nbsp;</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+            <style>
+            .price-block-inner {
+    background-color: #f8fafa;
+    padding-top: 1rem;
+}
+.price-block {
+    margin-top: 1rem;
+}
+            </style>

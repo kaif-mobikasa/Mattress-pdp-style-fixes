@@ -1,0 +1,121 @@
+{% if template.suffix contains 'accessories' %}
+{% assign faq_data = product.metafields.custom.accessory_product_details.value.faq_section.value %}
+{% elsif template.suffix contains 'bed-frame' %}
+{% assign faq_data = product.metafields.custom.bed_frame_product_details.value.faq_section.value %}
+{% elsif template.suffix contains 'mattress' %}
+{% assign faq_data = product.metafields.custom.mattress_product_details.value.faq_section.value %}
+{% endif %}
+
+{% unless faq_data == blank %}  
+  {% style %}
+    .accordion-section-content .metafield-rich_text_field ul{
+    list-style: inherit;
+    padding: revert;
+    }
+    .faq-subheader{
+      text-align: center;
+    }
+  {% endstyle %}
+  {% endunless %}
+
+
+<div class="container">
+  <div class="faq-section">
+    {% if faq_data.header != blank %}
+    <h2 class="pfeatures-title">{{ faq_data.header }}</h2>
+    {% endif %}
+    {% if faq_data.subheader != blank %}
+    <p class="faq-subheader">{{ faq_data.subheader }}</p>
+    {% endif %}
+
+    {% for entry in faq_data.entries.value %}
+      {% if  entry.question != blank %}
+      <div class="accordion {% if section.settings.data_view_type == 'list' %}static-has-type-list{% else %}static-has-type-accordion static-style-icon static-has-icon-{{settings.data_view_icon_position}}{% endif %}">
+        <div class="accordion-section">
+          {% if section.settings.data_view_type == 'list' %}
+            <span class="accordion-section-title" style="color: {{section.settings.accordion_heading_color}}">
+              {{- entry.question -}}
+            </span>
+          {% else %}
+            <a
+              class="accordion-section-title {% if section.settings.data_view_type == 'accordion' and forloop.index == 1 %}active{% endif %}"
+              style="color: {{section.settings.accordion_heading_color}}"
+              href="javascript:void()"
+              data-href="#accordion-{{forloop.index}}"
+            >
+              {{- entry.question -}}
+            </a>
+          {% endif %}
+
+          <div
+            id="accordion-{{forloop.index}}"
+            class="accordion-section-content {% if section.settings.data_view_type == 'accordion' and forloop.index == 1 %}open{% endif %}"
+          >
+            {{ entry.answer | metafield_tag }}
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    {% endfor %}
+
+    <div class="flex flex-align-items-center flex-justify-content-center">
+      <a class="btn-white btn shadow" href="/apps/help-center">View More FAQ</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "FAQ section PDP",
+  "settings": [
+    {
+      "type": "color",
+      "id": "accordion_heading_color",
+      "label": "Accordion heading color"
+    },
+    {
+      "type": "select",
+      "id": "data_view_type",
+      "options": [
+        { "value": "list", "label": "List" },
+        { "value": "accordion", "label": "Accordion" }
+      ],
+      "default": "list",
+      "label": "Content type"
+    },
+    {
+      "type": "select",
+      "id": "data_view_icon_position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left",
+      "label": "Icon position"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faqsection",
+      "name": "Faq section",
+      "settings": [
+        {
+          "id": "faq_heading",
+          "type": "text",
+          "label": "FAQ heading"
+        },
+        {
+          "id": "faq_content",
+          "type": "textarea",
+          "label": "FAQ content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ section PDP"
+    }
+  ]
+}
+{% endschema %}

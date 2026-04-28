@@ -1,0 +1,366 @@
+{%- comment -%}
+  Structured data for /pages/sitemap
+  Mirrors the DOM sections in page.sitemap template:
+  - Shop Mattresses (All Mattresses + collection products + Compare/Quiz/Firmness)
+  - Shop Bed Bases (All Bed Bases + collection products)
+  - Shop Accessories (All Accessories + collection products)
+  - Deals (curated sale/program pages)
+  - Blog (blog hub + optional recent posts)
+  - Support (curated support links)
+  - About Bear (curated brand links)
+
+  Outputs a single JSON-LD @graph with:
+  - Organization, WebSite, WebPage
+  - BreadcrumbList
+  - One ItemList per sitemap section
+{%- endcomment -%}
+
+{%- assign org_name = shop.name | default: "Bear Mattress" -%}
+{%- assign base_url = shop.url | default: "https://www.bearmattress.com" -%}
+{%- assign page_url = canonical_url | default: request.origin | append: request.path -%}
+
+{%- comment -%} Utility: safe JSON string {%- endcomment -%}
+{%- capture json_ld -%}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ base_url }}/#organization",
+      "name": {{ org_name | json }},
+      "url": "{{ base_url }}/"
+      {%- if settings.logo != blank -%}
+      ,
+      "logo": {
+        "@type": "ImageObject",
+        "url": {{ settings.logo | image_url: width: 600 | prepend: "https:" | json }}
+      }
+      {%- endif -%}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ base_url }}/#website",
+      "url": "{{ base_url }}/",
+      "name": {{ org_name | json }},
+      "publisher": { "@id": "{{ base_url }}/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "{{ page_url }}#webpage",
+      "url": "{{ page_url }}",
+      "name": "Sitemap",
+      "isPartOf": { "@id": "{{ base_url }}/#website" },
+      "about": { "@id": "{{ base_url }}/#organization" },
+      "breadcrumb": { "@id": "{{ page_url }}#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ page_url }}#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{ base_url }}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sitemap",
+          "item": "{{ page_url }}"
+        }
+      ]
+    }
+
+    {%- comment -%}
+      SECTION: Shop Mattresses
+    {%- endcomment -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#shop-mattresses",
+      "name": "Shop Mattresses",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- assign pos = 0 -%}
+
+        {%- assign pos = pos | plus: 1 -%}
+        {
+          "@type": "ListItem",
+          "position": {{ pos }},
+          "name": "All Mattresses",
+          "url": "{{ base_url }}/collections/mattresses"
+        }
+
+        {%- if collections['mattresses'] and collections['mattresses'].products_count > 0 -%}
+          {%- for product in collections['mattresses'].products -%}
+            {%- assign pos = pos | plus: 1 -%}
+            ,
+            {
+              "@type": "ListItem",
+              "position": {{ pos }},
+              "name": {{ product.title | json }},
+              "url": "{{ base_url }}{{ product.url }}"
+            }
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- assign pos = pos | plus: 1 -%}
+        ,
+        {
+          "@type": "ListItem",
+          "position": {{ pos }},
+          "name": "Compare Mattresses",
+          "url": "{{ base_url }}/pages/compare"
+        }
+
+        {%- assign pos = pos | plus: 1 -%}
+        ,
+        {
+          "@type": "ListItem",
+          "position": {{ pos }},
+          "name": "Sleep Quiz",
+          "url": "https://quiz.bearmattress.com/6480ee2f41b2a"
+        }
+
+        {%- assign pos = pos | plus: 1 -%}
+        ,
+        {
+          "@type": "ListItem",
+          "position": {{ pos }},
+          "name": "Bear's Mattress Firmness Guide",
+          "url": "{{ base_url }}/pages/firmness-guide"
+        }
+      ]
+    }
+
+    {%- comment -%}
+      SECTION: Shop Bed Bases
+    {%- endcomment -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#shop-bed-bases",
+      "name": "Shop Bed Bases",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- assign pos = 0 -%}
+
+        {%- assign pos = pos | plus: 1 -%}
+        {
+          "@type": "ListItem",
+          "position": {{ pos }},
+          "name": "All Bed Bases",
+          "url": "{{ base_url }}/collections/bed-bases"
+        }
+
+        {%- if collections['bed-bases'] and collections['bed-bases'].products_count > 0 -%}
+          {%- for product in collections['bed-bases'].products -%}
+            {%- assign pos = pos | plus: 1 -%}
+            ,
+            {
+              "@type": "ListItem",
+              "position": {{ pos }},
+              "name": {{ product.title | json }},
+              "url": "{{ base_url }}{{ product.url }}"
+            }
+          {%- endfor -%}
+        {%- endif -%}
+      ]
+    }
+
+    {%- comment -%}
+      SECTION: Shop Accessories
+    {%- endcomment -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#shop-accessories",
+      "name": "Shop Accessories",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- assign pos = 0 -%}
+
+        {%- assign pos = pos | plus: 1 -%}
+        {
+          "@type": "ListItem",
+          "position": {{ pos }},
+          "name": "All Accessories",
+          "url": "{{ base_url }}/collections/accessories"
+        }
+
+        {%- if collections['accessories'] and collections['accessories'].products_count > 0 -%}
+          {%- for product in collections['accessories'].products -%}
+            {%- assign pos = pos | plus: 1 -%}
+            ,
+            {
+              "@type": "ListItem",
+              "position": {{ pos }},
+              "name": {{ product.title | json }},
+              "url": "{{ base_url }}{{ product.url }}"
+            }
+          {%- endfor -%}
+        {%- endif -%}
+      ]
+    }
+
+    {%- comment -%}
+      SECTION: Deals
+      Mirrors the curated list in your template (sale landing pages + discount pages + referral).
+    {%- endcomment -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#deals",
+      "name": "Deals",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- assign deals = "" -%}
+        {%- capture deals -%}
+        [
+          {"name":"Presidents Day Sale","url":"{{ base_url }}/pages/presidents-day-sale"},
+          {"name":"Memorial Day Sale","url":"{{ base_url }}/pages/memorial-day-sale"},
+          {"name":"July 4th Sale","url":"{{ base_url }}/pages/july-4th-sale"},
+          {"name":"Labor Day Sale","url":"{{ base_url }}/pages/labor-day-sale"},
+          {"name":"Black Friday Sale","url":"{{ base_url }}/pages/black-friday-sale"},
+          {"name":"Cyber Monday Sale","url":"{{ base_url }}/pages/cyber-monday-sale"},
+          {"name":"New Year Sale","url":"{{ base_url }}/pages/new-year-sale"},
+          {"name":"Military Discount","url":"{{ base_url }}/pages/military-discount"},
+          {"name":"First Responder Discount","url":"{{ base_url }}/pages/first-responder-discount"},
+          {"name":"Teachers Discount","url":"{{ base_url }}/pages/teachers-discount"},
+          {"name":"Healthcare Discount","url":"{{ base_url }}/pages/healthcare-discount"},
+          {"name":"Refer a Friend","url":"{{ base_url }}/pages/share"}
+        ]
+        {%- endcapture -%}
+
+        {%- assign deals_array = deals | parse_json -%}
+        {%- for d in deals_array -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ d.name | json }},
+            "url": {{ d.url | json }}
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+
+    {%- comment -%}
+      SECTION: Blog (+ optional recent posts)
+      Mirrors your blog handle 'news' and the limit: 6
+    {%- endcomment -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#blog",
+      "name": "Blog",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- assign pos = 0 -%}
+
+        {%- assign pos = pos | plus: 1 -%}
+        {
+          "@type": "ListItem",
+          "position": {{ pos }},
+          "name": "Sleep & Wellness Blog",
+          "url": "{{ base_url }}/blogs/news"
+        }
+
+        {%- assign blog_handle = 'news' -%}
+        {%- if blogs[blog_handle] and blogs[blog_handle].articles_count > 0 -%}
+          {%- for article in blogs[blog_handle].articles limit: 6 -%}
+            {%- assign pos = pos | plus: 1 -%}
+            ,
+            {
+              "@type": "ListItem",
+              "position": {{ pos }},
+              "name": {{ article.title | json }},
+              "url": "{{ base_url }}{{ article.url }}"
+            }
+          {%- endfor -%}
+        {%- endif -%}
+      ]
+    }
+
+    {%- comment -%}
+      SECTION: Support
+    {%- endcomment -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#support",
+      "name": "Support",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- capture support -%}
+        [
+          {"name":"Help Center","url":"https://help.bearmattress.com/hc/en-us"},
+          {"name":"Contact","url":"{{ base_url }}/pages/contact"},
+          {"name":"Financing","url":"{{ base_url }}/pages/financing"},
+          {"name":"HSA/FSA Platform","url":"{{ base_url }}/pages/hsa-fsa-platform"},
+          {"name":"Shipping Information","url":"{{ base_url }}/pages/shipping-information"},
+          {"name":"Return Policy","url":"{{ base_url }}/pages/return-policy"},
+          {"name":"Warranty","url":"{{ base_url }}/pages/warranty"},
+          {"name":"Privacy Policy","url":"{{ base_url }}/pages/privacy"},
+          {"name":"Terms of Use","url":"{{ base_url }}/pages/terms-of-use"},
+          {"name":"Terms and Conditions","url":"{{ base_url }}/pages/terms-and-conditions-of-sale"},
+          {"name":"CPRA Privacy","url":"{{ base_url }}/pages/cpra-privacy"}
+        ]
+        {%- endcapture -%}
+
+        {%- assign support_array = support | parse_json -%}
+        {%- for s in support_array -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ s.name | json }},
+            "url": {{ s.url | json }}
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+
+    {%- comment -%}
+      SECTION: About Bear
+    {%- endcomment -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#about-bear",
+      "name": "About Bear",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- capture about -%}
+        [
+          {"name":"Homepage","url":"{{ base_url }}/"},
+          {"name":"Why Trust Bear","url":"{{ base_url }}/pages/why-bear"},
+          {"name":"Bear Athletes","url":"{{ base_url }}/pages/athletes"},
+          {"name":"Our Story","url":"{{ base_url }}/pages/our-story"},
+          {"name":"Sleep Trial","url":"{{ base_url }}/pages/sleep-trial"},
+          {"name":"Reviews","url":"{{ base_url }}/pages/reviews"},
+          {"name":"Sleep Recovery Technology™","url":"{{ base_url }}/pages/technology"},
+          {"name":"Showrooms","url":"{{ base_url }}/pages/store-locator"},
+          {"name":"Press","url":"{{ base_url }}/pages/press"},
+          {"name":"Sustainability","url":"{{ base_url }}/pages/sustainability"},
+          {"name":"3Z Brands ESG Report","url":"https://cdn.shopify.com/s/files/1/0661/5815/files/2025_ESG_3Zbrands.pdf?v=1767997530"}
+        ]
+        {%- endcapture -%}
+
+        {%- assign about_array = about | parse_json -%}
+        {%- for a in about_array -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ a.name | json }},
+            "url": {{ a.url | json }}
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+  ]
+}
+{%- endcapture -%}
+
+<script type="application/ld+json">
+{{ json_ld | strip }}
+</script>

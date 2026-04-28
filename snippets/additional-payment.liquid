@@ -1,0 +1,78 @@
+<section class="payment-section">
+  <p class="payment-text">Express Payment Available at Checkout</p>
+  <div class="payment-buttons">
+    <div class="payment-btn shop-pay">
+      <img
+        src="https://cdn.shopify.com/s/files/1/0661/5815/files/Shop_Pay_Logo_white.svg?v=1741209652"
+        alt="Shop Pay"
+      />
+    </div>
+    <div class="payment-btn paypal">
+      <img
+        src="https://cdn.shopify.com/s/files/1/0661/5815/files/paypal-logo.svg?v=1741209712"
+        alt="PayPal"
+      />
+    </div>
+    <div class="payment-btn apple-pay">
+      <img
+        src="https://cdn.shopify.com/s/files/1/0661/5815/files/apple.svg?v=1742926308"
+        alt="Apple Pay"
+      />
+    </div>
+    <div class="payment-btn apple-pay">
+      <img
+        src="https://cdn.shopify.com/s/files/1/0661/5815/files/g-pay-logo.svg?v=1741209665"
+        alt="G Pay"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .payment-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 11px;
+  }
+  .payment-text {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .payment-buttons {
+    display: flex;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .payment-btn {
+    width: 42px;
+    height: 20px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .payment-btn img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .shop-pay {
+    background-color: #5A31F4;
+  }
+  .paypal {
+    background-color: #FFC439;
+  }
+  .apple-pay {
+    background-color: #000;
+  }
+  @media(max-width:480px){
+    .payment-section{
+      gap: 5px;
+    }
+  }
+</style>

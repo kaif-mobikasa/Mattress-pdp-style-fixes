@@ -1,0 +1,115 @@
+{% if product.handle == "test-bed-frame-product" or product.handle == "hudson-bed-frame" %}
+<section class="nightstand-section-container">
+  <div class="night-stand-content">
+    
+    {% if section.settings.nightstand_heading %}
+      <h2 class="staggered_block_heading">{{ section.settings.nightstand_heading }}</h2>
+    {% endif %}
+
+    {% if section.settings.nightstand_button_url %}
+      <a href="{{ section.settings.nightstand_button_url }}" class="btn-white btn shadow">
+        {{ section.settings.nightstand_button_text }}
+      </a>
+    {% endif %}
+  
+  </div>
+
+  {% if section.settings.nightstand_image %}
+    <div class="night-stand-image">
+      <img 
+        src="{{ section.settings.nightstand_image | image_url: width: 500 }}" 
+        alt="{{ section.settings.nightstand_image.alt | escape }}" 
+        loading="lazy"
+      >
+    </div>
+  {% endif %}
+</section>
+{% endif %}
+<style>
+    .nightstand-section-container {
+        max-width: 1024px;
+        margin: auto;
+        display: flex;
+        gap: 25px;
+        background: rgba(242, 244, 247, 1);
+        padding: 32px 50px;
+        border-radius: 16px;
+        margin-bottom: 4rem;
+        align-items: center;
+    }
+    .night-stand-content,
+    .night-stand-image {
+        width: 50%;
+    }
+    .night-stand-image img {
+        width: 100%;
+    }
+    .nightstand-section {
+        margin: 0 15px;
+    }
+    @media (max-width:767px) {
+        .nightstand-section-container {
+            flex-direction: column-reverse;
+            width: 94%;
+            padding: 0;
+        }
+        .nightstand-section {
+            margin: 0 15px;
+        }
+        .night-stand-content,
+        .night-stand-image {
+            width: 100%;
+        }
+        .night-stand-content {
+            width: 90%;
+            margin: auto;
+            padding-bottom: 30px;
+        }
+
+        .night-stand-image img {
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+        .nightstand-section {
+            margin: 0;
+        }
+    }
+</style>
+{% schema %}
+{
+"name": "Nightstand Section",
+"class": "nightstand-section",
+"settings": [
+{
+"type": "header",
+"content": "Section is visible on 'hudson-bed-frame' product"
+},
+{
+"type": "image_picker",
+"id": "nightstand_image",
+"label": "Select Image"
+},
+{
+"type": "text",
+"id": "nightstand_heading",
+"label": "Section Header"
+},
+{
+"type": "text",
+"id": "nightstand_button_text",
+"label": "Button Text"
+},
+{
+"type": "url",
+"id": "nightstand_button_url",
+"label": "Button Url"
+}
+],
+"presets": [
+{
+"name": "Nightstand Section",
+"category": "Text"
+}
+]
+}
+{% endschema %}

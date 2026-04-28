@@ -1,0 +1,154 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection_header": {
+      "type": "collections-mattresses-standard-content",
+      "settings": {
+        "toggle": true,
+        "mobile_only": false,
+        "desktop_only": false,
+        "background-color": "#d9e7ff",
+        "background-repeat": "repeat",
+        "heading-text-color": "#0c324c",
+        "text-color": "#0c324c",
+        "section_header": "Bear Mattresses",
+        "section_rich_text": "Every Bear mattress is GREENGUARD Gold Certified, Factory Direct from our Arizona Dream Factory, comes with a 120-Night Trial and has a Limited Lifetime Warranty.",
+        "text-color-": "#3c3c3f",
+        "text-content": "<div>•  GreenGuard Gold Certified</div>\n<div>• Made in Arizona</div>\n<div>• 120-Night Trial</div>\n<div>• Lifetime Warranty</div>",
+        "review_content": "<a id=\"cs-vwo-reviews-enabled\" class=\"cs-vwo-reviews-enabled\" href=\"javascript:void(0)\"><div class=\"cs-vwo-review-icon\">\n<span class=\"mdi mdi-star cs-review-icon\"></span><span class=\"mdi mdi-star cs-review-icon\"></span><span class=\"mdi mdi-star cs-review-icon\"></span><span class=\"mdi mdi-star cs-review-icon\"></span><span class=\"mdi mdi-star cs-review-icon\"></span>\n</div>\n<div class=\"cs-vwo-review-text\">Over 19,000 Reviews</div></a>",
+        "section_link": "",
+        "image_pos_toggle": false,
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small",
+        "highlighted_text": ""
+      }
+    },
+    "collection_cards": {
+      "type": "collection-our-mattresses",
+      "custom_css": [
+        ".collection {padding-top: 0px;}"
+      ],
+      "settings": {
+        "show_top_title": false,
+        "grid_width_large": "large--one-half",
+        "grid_width_medium": "medium--one-half",
+        "grid_width_small": "small--one-whole",
+        "show_section_reviews": true,
+        "grid_background_option": false,
+        "grid_background_color": "#f8f8f8",
+        "grid_styling_option": false,
+        "banner_option": true,
+        "banner_option_alignment": "top",
+        "product_title_position": "before",
+        "product_title_alignment": "text-center",
+        "product_linkable": true,
+        "product_description_alignment": "text-left",
+        "product_specification_option": true,
+        "price_option": true,
+        "price_option_alignment": "text-left",
+        "discount_price_option": true,
+        "discount_price_display": "inline",
+        "discount_price_text_option": true,
+        "discount_price_text_alignment": "text-left",
+        "affirm_option": false,
+        "shop_button_option": true,
+        "shop_button_display": "block",
+        "field_before_button_option": false,
+        "field_under_button_option": true
+      }
+    },
+    "compare_mattresses": {
+      "type": "standard-content",
+      "blocks": {
+        "header": {
+          "type": "standard_heading",
+          "settings": {
+            "heading_text": "How do they stack up against each other?"
+          }
+        },
+        "cta": {
+          "type": "button",
+          "settings": {
+            "cta_text": "Compare Features",
+            "cta_link": "/pages/compare-features",
+            "button_type": "btn-white"
+          }
+        }
+      },
+      "block_order": [
+        "header",
+        "cta"
+      ],
+      "settings": {
+        "text_color": "#2a2a2a",
+        "background_color": "",
+        "text_alignment": "center",
+        "image_alignment": "left"
+      }
+    },
+    "faq": {
+      "type": "faq-page-metaobject",
+      "blocks": {
+        "faq_entry_tg9dX4": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-included-with-purchase"
+          }
+        },
+        "faq_entry_EgkNqC": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-bear-cooling-features"
+          }
+        },
+        "faq_entry_DxNHqU": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-good-for-back-pain"
+          }
+        },
+        "faq_entry_9MBcPT": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-pressure-relief"
+          }
+        },
+        "faq_entry_9pPAR9": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-certifications"
+          }
+        }
+      },
+      "block_order": [
+        "faq_entry_tg9dX4",
+        "faq_entry_EgkNqC",
+        "faq_entry_DxNHqU",
+        "faq_entry_9MBcPT",
+        "faq_entry_9pPAR9"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "subheading": "",
+        "accordion_heading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right",
+        "show_view_more": false
+      }
+    }
+  },
+  "order": [
+    "collection_header",
+    "collection_cards",
+    "compare_mattresses",
+    "faq"
+  ]
+}

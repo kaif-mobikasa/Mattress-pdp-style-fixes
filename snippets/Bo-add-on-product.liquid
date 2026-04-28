@@ -1,0 +1,266 @@
+{% assign information_class = '' %}
+
+{% if product.id == 6820507484265
+  or product.id == 3653284495465
+  or product.id == 28907569166
+  or product.id == 6714393100393
+  or product.id == 6626577481833
+  or product.id == 4570306609257
+  or product.id == 8213956099
+  or product.id == 8784730307
+%}
+  {% assign information_class = 'cs-product-closeout' %}
+{% endif %}
+
+{% if product.available == true %}
+  {% assign button_text = 'ADD TO CART' %}
+
+  {% if product.metafields.product.button_text != blank %}
+    {% assign button_text = product.metafields.product.button_text %}
+  {% endif %}
+  {% render 'shipping-info' %}
+  <div class="product-try-wrapper">
+    <product-form class="new-atc-btn new-atc-button">
+      {%- form 'product',
+        product,
+        id: product_form_id,
+        class: 'form',
+        novalidate: 'novalidate',
+        data-type: 'add-to-cart-form'
+      -%}
+        <input
+          type="hidden"
+          name="id"
+          value="{{ product.selected_or_first_available_variant.id }}"
+          {% if product.selected_or_first_available_variant.available == false
+            or quantity_rule_soldout
+            or product.selected_or_first_available_variant == null
+          %}
+            disabled
+          {% endif %}
+          class="product-variant-id"
+        >
+        <div class="product-form__buttons">
+          <button name="add" type="submit" class=" btn shadow btn-green cs-btn-full" data-open-cart="false">
+            {{ button_text }}
+            <span class="inline-loader"><i class="mdi mdi-loading mdi-spin"></i></span>
+          </button>
+        </div>
+        {% if product.tags contains 'truemed' and settings.truemed_script %}
+          <div
+            id="truemed-instructions"
+            style="font-size: 14px;"
+            icon-height="12"
+            data-public-id="tm_qual_fgtano4vmj"
+          ></div>
+          <script src="https://static.truemed.com/widgets/product-page-widget.min.js" defer></script>
+        {% endif %}
+      {%- endform -%}
+    </product-form>
+
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when '@app' %}
+          {% render block %}
+      {% endcase %}
+    {% endfor %}
+    <button type="button" class="new-product-buy__button_add_on btn shadow btn-green cs-btn-full">
+      {{ button_text }}
+      <span class="inline-loader"><i class="mdi mdi-loading mdi-spin"></i></span>
+    </button>
+  </div>
+
+  {% if product.handle != 'elite-hybrid-mattress'
+    and product.handle != 'star-hybrid-mattress'
+    and product.handle != 'pro-hybrid-mattress'
+    and product.handle != 'bear-original-mattress'
+    and product.handle != 'bear-cub-kids-mattress'
+    and product.handle != 'bear-trundle-mattress'
+    and product.handle != 'bear-trek-rv-mattress'
+  %}
+    {% if product.handle contains 'white-glove' %}
+    {% else %}
+      {% if product.metafields.product.pdp_tooltip_line != blank %}
+        <p class="shipping-info">
+          <span class="shipping-line" data-content="{{product.metafields.product.pdp_tooltip_text}}">
+            {{- product.metafields.product.pdp_tooltip_line -}}
+          </span>
+        </p>
+      {% else %}
+        {% if settings.pdp_tooltip_line != blank %}
+          <p class="shipping-info">
+            <span
+              class="shipping-line"
+              data-title="{{settings.pdp_tooltip_title}}"
+              data-content="{{settings.pdp_tooltip_text}}"
+            >
+              {{- settings.pdp_tooltip_line -}}
+            </span>
+          </p>
+        {% endif %}
+      {% endif %}
+
+      {% if product.metafields.product.information != blank %}
+        <div class="cs-product-information {{information_class}}">{{ product.metafields.product.information }}</div>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+
+{% else %}
+  <div class="product-buy">
+    <button type="button" class="product-buy__button_add_on btn cs-btn-full disabled" disabled="disabled">
+      SOLD OUT
+    </button>
+  </div>
+{% endif %}
+<style>
+  .custom-static {
+    margin: 0 0 25px;
+    padding: 20px;
+    text-align: left;
+    background-color: #f4f8ff;
+    border: 2px solid #2f7df8;
+    border-radius: 5px;
+  }
+  .custom-static .cs-bonus-heading {
+    font-size: 1rem;
+    color: #3b82ff;
+    margin: 0 0 10px;
+  }
+  .custom-static .cs-bonus-title {
+    font-size: 15px;
+    color: #0c324c;
+    text-decoration: underline;
+    font-family: apercu, Helvetica, Arial, sans-serif;
+  }
+  .custom-static .cs-bonus-itemm {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 120px 1fr;
+    font-size: 0.875rem;
+    color: #2a2a2a;
+  }
+  .custom-static .cs-bonus-feature img {
+    width: 100%;
+    margin: 5px 0 0;
+    border-radius: 5px;
+  }
+  .custom-static label {
+    font-size: 1rem;
+    line-height: normal;
+    text-align: left;
+    color: rgba(0, 0, 0, 0.87);
+    margin: 10px 0px 5px;
+  }
+  .custom-static .cs-bonus-detailss {
+    position: relative;
+    font-weight: 400;
+    padding: 0 40px 0 20px;
+    cursor: pointer;
+  }
+  .custom-static .cs-bonus-input {
+    position: absolute;
+    width: 1.2rem;
+    height: 1.2rem;
+    color: #2e577c;
+    top: 50%;
+    bottom: 0;
+    right: 0;
+    z-index: 1;
+    transform: translate(0, -50%);
+  }
+  .custom-static .cs-bonus-variantt {
+    margin: 0 0 8px;
+  }
+  .custom-static .cs-bonus--price {
+    color: #3b82ff;
+  }
+  .custom-static .cs-bonus-price {
+    text-decoration: line-through;
+  }
+</style>
+<script>
+  /* TRYNOW CODE */
+  /* document.addEventListener('DOMContentLoaded', (event) => {
+    setTimeout(() => {
+    const tryNowButton = document.querySelector('#trynow-cta-button');
+    if(tryNowButton){
+      const currentUrl = window.location.href;
+      const url = new URL(currentUrl);
+      const baseUrl = url.origin;
+      const redirectUrl = baseUrl + '/cart/checkout';
+      const ajaxCart = document.querySelector('#AjaxifyModal');
+
+      tryNowButton.addEventListener('click', ()=> {
+        setTimeout(() => {
+        ajaxCart.classList.remove('ajaxcart--modal');
+        ajaxCart.classList.remove('is-visible');
+        window.location.href = redirectUrl;
+        }, 1000);
+      })
+    }
+    }, 3000);
+  }); */
+
+  document.addEventListener('DOMContentLoaded', (event) => {
+    setTimeout(() => {
+      const tryNowTagLine = document.querySelector('.tn-gate-toggle-tagline');
+      const tryNowLogo = document.querySelector('#trynow-cta-powered-by svg');
+      const tryNowInfoIcon = document.querySelector('#tn-cta-info-icon');
+      const tryNowInfoIconClone = tryNowInfoIcon.cloneNode(true);
+      const tryNowLogoClone = tryNowLogo.cloneNode(true);
+      let innerSpan = document.createElement('span');
+      innerSpan.classList.add('trynow-custom-description');
+      innerSpan.textContent = 'powered by ';
+      innerSpan.appendChild(tryNowLogoClone);
+      innerSpan.appendChild(tryNowInfoIconClone);
+      const tnCheckbox = document.querySelector('.tn-gate-toggle-input');
+      const plan_detail_wrapper = document.querySelector('trynow-cta-button + div');
+      if (!plan_detail_wrapper.querySelector('#trynow-cta-description')) {
+        const trynow_cta_description = document.querySelector('#trynow-cta-description');
+        const trynow_cta_description_clone = trynow_cta_description.cloneNode(true);
+        trynow_cta_description_clone.querySelector('#tn-cta-info-icon').addEventListener('click', () => {
+          tryNowInfoIcon.click();
+        });
+        if (document.querySelector('gated-flow-toggle').style.display != 'none') {
+          plan_detail_wrapper.append(trynow_cta_description_clone);
+        } else {
+          plan_detail_wrapper.classList.add('non-try-now');
+        }
+      }
+
+      tryNowInfoIconClone.addEventListener('click', () => {
+        tryNowInfoIcon.click();
+      });
+      tryNowTagLine.appendChild(innerSpan);
+      tnCheckbox.addEventListener('click', () => {
+        if (tnCheckbox.checked === true) {
+          innerSpan.style.display = 'none';
+        } else {
+          innerSpan.style.display = 'block';
+        }
+      });
+      document
+        .querySelector('trynow-hiw-modal')
+        .shadowRoot.querySelector('.tn-hiw-modal-action-button')
+        .addEventListener('click', function () {
+          const plan_detail_wrapper = document.querySelector('trynow-cta-button + div');
+          if (!plan_detail_wrapper.querySelector('#trynow-cta-description')) {
+            const trynow_cta_description = document.querySelector('#trynow-cta-description');
+            const trynow_cta_description_clone = trynow_cta_description.cloneNode(true);
+            trynow_cta_description_clone.querySelector('#tn-cta-info-icon').addEventListener('click', () => {
+              tryNowInfoIcon.click();
+            });
+            if (document.querySelector('gated-flow-toggle').style.display != 'none') {
+              plan_detail_wrapper.append(trynow_cta_description_clone);
+              plan_detail_wrapper.classList.remove('non-try-now');
+            } else {
+              plan_detail_wrapper.classList.add('non-try-now');
+            }
+          }
+        });
+    }, 2000);
+  });
+
+  /* END OF TRYNOW CODE */
+</script>

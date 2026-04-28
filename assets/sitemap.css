@@ -1,0 +1,23 @@
+    .sitemap-container {
+        max-width: 1204px;
+        margin: auto;
+        padding: 0 10px;
+        gap: 20px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 20px;
+    }
+    .sitemap-container h2 {
+        margin-bottom: 10px;
+    }
+    .sitemap-container ul {
+        list-style: none;
+    }
+    .sitemap-container li a {
+        text-decoration: underline;
+    }
+    @media screen and (max-width:767px) {
+        .sitemap-container {
+            grid-template-columns: 1fr;
+        }
+    }

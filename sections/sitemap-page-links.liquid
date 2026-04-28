@@ -1,0 +1,185 @@
+<section class="sitemap-page-section sitemap-container">
+
+  {% assign group_open = false %}
+
+  {% for block in section.blocks %}
+
+    {% if block.type == 'sitemap_group' %}
+
+      {% if group_open %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <div class="sitemap-page-section__group" {{ block.shopify_attributes }}>
+
+        {% if block.settings.heading != blank %}
+          <h2 class="sitemap-page-section__heading">
+            {{ block.settings.heading }}
+          </h2>
+        {% endif %}
+
+        <ul class="sitemap-page-section__list">
+
+      {% assign group_open = true %}
+
+    {% elsif block.type == 'sitemap_page_link' %}
+
+      <li class="sitemap-page-section__item" {{ block.shopify_attributes }}>
+        <a
+          href="{{ block.settings.url }}"
+          class="sitemap-page-section__link"
+          {% if block.settings.open_new %}target="_blank" rel="noopener noreferrer"{% endif %}
+        >
+          {{ block.settings.label }}
+        </a>
+      </li>
+
+    {% elsif block.type == 'blog_section' %}
+
+      {% if group_open %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <div class="sitemap-page-section__group" {{ block.shopify_attributes }}>
+
+        {% if block.settings.heading != blank %}
+          <h2 class="sitemap-page-section__heading">
+            {{ block.settings.heading }}
+          </h2>
+        {% endif %}
+
+        <ul class="sitemap-page-section__list">
+          <li>
+            <a href="{{ block.settings.blog.url }}" class="sitemap-page-section__link">
+              {{ block.settings.blog_heading | default: block.settings.blog.title }}
+            </a>
+          </li>
+        </ul>
+
+        {% if block.settings.show_recent_posts and block.settings.blog.articles_count > 0 %}
+
+          <h3 class="sitemap-page-section__subheading">
+            {{ block.settings.recent_posts_heading }}
+          </h3>
+
+          <ul class="sitemap-page-section__list">
+            {% for article in block.settings.blog.articles limit: block.settings.posts_limit %}
+              <li class="sitemap-page-section__item">
+                <a href="{{ article.url }}" class="sitemap-page-section__link">
+                  {{ article.title }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+
+        {% endif %}
+
+      </div>
+
+      {% assign group_open = false %}
+
+    {% endif %}
+
+  {% endfor %}
+
+  {% if group_open %}
+      </ul>
+    </div>
+  {% endif %}
+
+</section>
+
+{% schema %}
+{
+  "name": "Sitemap Page Section",
+  "tag": "section",
+  "class": "sitemap-page-section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "sitemap_group",
+      "name": "Sitemap Section Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Section Heading",
+          "default": "Section Title"
+        }
+      ]
+    },
+    {
+      "type": "sitemap_page_link",
+      "name": "Sitemap Page Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link Label"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Page URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new",
+          "label": "Open link in new tab",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "blog_section",
+      "name": "Blog Section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Section Heading",
+          "default": "Blog"
+        },
+        {
+          "type": "text",
+          "id": "blog_heading",
+          "label": "Blog Heading"
+        },
+        {
+          "type": "blog",
+          "id": "blog",
+          "label": "Select Blog"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_recent_posts",
+          "label": "Show recent posts",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "recent_posts_heading",
+          "label": "Recent posts heading",
+          "default": "Recent posts"
+        },
+        {
+          "type": "range",
+          "id": "posts_limit",
+          "label": "Number of posts",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 6
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sitemap Page Section"
+    }
+  ]
+}
+{% endschema %}

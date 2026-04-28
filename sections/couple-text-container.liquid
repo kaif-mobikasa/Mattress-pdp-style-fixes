@@ -1,0 +1,65 @@
+<section class="couple-text-container">
+    <h2>The Mattress That Moves With You</h2>
+    <p>
+      Built for couples who need a mattress that keeps up. Responsive support, full-surface stability, and cooling comfort work together to make every moment feel better, from intimacy to recovery to deep rest.
+    </p>
+  </section>
+  <style>
+    .couple-text-section{
+    background:rgba(255, 250, 245, 1);
+}
+  .couple-text-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .couple-text-container h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #16384c;
+      margin-bottom: 20px;
+    }
+
+    .couple-text-container p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #4c5662;
+      margin: 0;
+    }
+    @media (max-width: 768px) {
+      .couple-text-container {
+        padding: 40px 15px;
+      }
+      .couple-text-container h2 {
+        font-size: 22px;
+      }
+      .couple-text-container p {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .couple-text-container {
+        padding: 40px 10px;
+      }
+    }
+    </style>
+    {% schema %}
+{
+  "name": "Couple Text Section",
+  "tag": "section",
+  "class": "couple-text-section",
+  "presets": [
+    {
+      "name": "Couple Text Section",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

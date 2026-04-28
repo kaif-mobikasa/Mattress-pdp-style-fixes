@@ -1,0 +1,164 @@
+<section class="couples-hero-container">
+  <div class="video-container">
+    <video class="hero-video" muted autoplay loop playsinline poster="https://cdn.shopify.com/s/files/1/0661/5815/files/Spicy-BearDen-FPO-StillFrame.png?v=1758921925">
+      <source src="https://cdn.shopify.com/videos/c/o/v/2c3a758d0f214259bbb912d5d28f7f93.mp4" type="video/mp4">
+      <img src="https://cdn.shopify.com/s/files/1/0661/5815/files/SpicyBearDenStill.jpg?v=1763057760" alt="Fallback Background Video Image">
+    </video>
+    <div class="overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Award Winner 2025</div>
+    <h1>Better Sleep. Better Intimacy.<br>Better With Bear.</h1>
+    <p>Expert-reviewed and couple-approved. Bear mattresses are consistently ranked<br>among the <b style="color:#DCFFDE">Best Mattresses for Sex</b> for their responsiveness, cooling, and support.</p>
+
+    <div class="hero-buttons">
+      <a href="/products/elite-hybrid-mattress" class="btn shadow btn-blue" aria-label="Shop Elite Hybrid">Shop Elite Hybrid</a>
+    </div>
+
+    <div class="hero-features">
+      <div class="feature-item"><span class="check">✓</span> 120-Night Trial</div>
+      <div class="feature-item"><span class="check">✓</span> Limited Lifetime Warranty</div>
+      <div class="feature-item"><span class="check">✓</span> Free Shipping</div>
+    </div>
+  </div>
+
+</section>
+
+<style>
+.couples-hero-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+.video-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 1;
+}
+section.couples-hero-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: none;
+    z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  color: white;
+  margin: auto;
+}
+.couples-hero-container .hero-content h1{
+    color: #ffffff;
+}
+.hero-buttons a.btn.shadow.btn-blue {
+    display: flex;
+    align-items: end;
+}
+.hero-badge {
+  background-color: #D1FAE5;
+  color: #064E3B;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.highlight {
+  color: #D1FAE5;
+}
+.hero-buttons a {
+  padding: 12px 24px;
+  margin: 5px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background-color: #0284C7;
+  color: white;
+}
+.btn-primary:hover{
+  background-color: #015C8B;
+  color: white !important;
+}
+.hero-features {
+  margin-top: 40px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.feature-item .check {
+  color: #DCFFDE;
+  font-weight: bold;
+  margin-right: 5px;
+}
+.hero-buttons {
+    display: flex;
+}
+.hero-content p{
+    font-size: 18px;
+}
+@media only screen and (max-width: 767px) {
+.hero-features {
+    margin-top: 20px;
+    gap: 15px;
+}
+.feature-item {
+    font-size: 16px;
+}
+.hero-buttons a {
+    padding: 10px 20px;
+}
+.hero-badge {
+    font-size: 14px;
+}
+.hero-buttons a.btn.shadow.btn-blue {
+    display: flex;
+    align-items: center;
+}
+.hero-content p{
+    font-size: 16px;
+}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Hero Video Section",
+  "tag": "section",
+  "class": "hero-video-section",
+  "presets": [
+    {
+      "name": "Hero Video Banner",
+      "category": "Hero"
+    }
+  ]
+}
+{% endschema %}

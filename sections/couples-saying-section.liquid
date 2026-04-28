@@ -1,0 +1,164 @@
+<section class="couples-saying-container">
+<div class="couple-saying-heading">
+<h2>What Couples Are Saying</h2>
+<p>Real experiences from couples who chose Bear Mattress.</p>
+</div>
+<div class="couple-saying-body">
+<div class="couple-saying-items">
+<div class="couple-item-list">
+    {% for i in (1..5) %}
+  <span class="mdi mdi-star review-icon" aria-hidden="true"></span>
+{% endfor %}
+    <span class="couple-verified-text">Verified Purchase</span>
+    <div class="couple-item-desc">
+        <p><strong>Still love it after 1 year</strong> "Love this mattress! It was hard to get used to at first because l've always had a spring mattress. So this felt clingy at first because I wasn't used to not having that extra bounce. <strong>Even sex was different</strong> because the bed provides the right bounce. Just need a little extra pushin’ on the cushion and it's fine 😜"</p>
+    </div>
+    <span class="couple-item-author">—Karen F.</span>
+</div>
+<div class="couple-item-list">
+    {% for i in (1..5) %}
+  <span class="mdi mdi-star review-icon" aria-hidden="true"></span>
+{% endfor %}
+    <span class="couple-verified-text">Verified Purchase</span>
+    <div class="couple-item-desc">
+        <p><strong>BEST BED EVER</strong> "I'm very picky when it comes to getting a mattress and this one hits all the check marks for me. It's reasonably priced too for the quality that you get. <strong>Sex on this bed is much better</strong> than on the original too because it has some bounce back, whereas the pure foam one just kind sinks and doesn't bounce back. Overall I am very happy with this mattress."</p>
+    </div>
+    <span class="couple-item-author">—Sean M.</span>
+</div>
+<div class="couple-item-list">
+    {% for i in (1..5) %}
+  <span class="mdi mdi-star review-icon" aria-hidden="true"></span>
+{% endfor %}
+    <span class="couple-verified-text">Verified Purchase</span>
+    <div class="couple-item-desc">
+        <p><strong>Hybrid Review = Sound purchase</strong> "Here is why it works for us: 1. It is a King. Sounds crazy, but size matters! 2. It offers excellent edge support. You do not feel like you are rolling off the bed, so you actually end up with more sleeping surface. 3. Limited to no motion transfer. I hardly feel him come to bed, change positions or get up in the morning. 4. Intimacy Rating 5! Not commonly found on reviews, but worthy of mentioning, <strong>this mattress is good for sex</strong>. No sinking in the center and such.... 5. Bad Back Support: His back is bad (as in broken back because of a car accident and he is a carpenter)."</p>
+    </div>
+    <span class="couple-item-author">—Laura Z.</span>
+</div>
+</div>
+<div class="couple-saying-image">
+    <img src="https://cdn.shopify.com/s/files/1/0661/5815/files/EliteHybrid-Lifestyle-FrontHeroCoupleCuddle-2011x1131.jpg?v=1763054464" alt="What Couples Are Saying">
+</div>
+</div>
+</section>
+
+
+<style>
+section.couples-saying-container {
+    max-width: 1440px;
+    margin: auto;
+    padding: 80px 50px;
+}
+.couple-saying-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+.couple-saying-body {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+.couple-saying-items {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.couple-item-list {
+    background: rgba(217, 231, 255, 1);
+    border-radius: 8px;
+    padding: 20px 30px;
+    margin-bottom: 0;
+}
+.couple-item-list .couple-verified-text {
+    color: rgba(74, 85, 101, 1);
+    margin-bottom: 16px !important;
+}
+.couple-item-list .couple-item-desc p {
+    color: rgba(12, 50, 76, 1);
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+.couple-item-list .couple-item-author {
+    font-style: italic;
+    color: rgba(74, 85, 101, 1);
+}
+.couple-saying-items, .couple-saying-image {
+    width: 50%;
+}
+.couple-saying-image img{
+    width: 100%;
+}
+.couple-item-desc {
+    margin-top: 5px;
+}
+.couple-item-list span.mdi.mdi-star.review-icon {
+    font-size: 20px !important;
+    color: #0C324C !important;
+    line-height: normal !important;
+}
+.couple-saying-heading p {
+    font-size: 18px;
+    margin-bottom: 0;
+}
+@media only screen and (max-width: 1024px) {
+section.couples-saying-container {
+    padding: 40px 20px;
+}
+.couple-saying-heading {
+    margin-bottom: 20px;
+}
+.couple-saying-body {
+    flex-direction: column-reverse;
+    gap: 20px;
+}
+.couple-saying-items, .couple-saying-image{
+    width: 100%;
+}
+.couple-item-list {
+    padding: 20px 20px;
+    margin-bottom: 0;
+}
+.couple-saying-heading p{
+    font-size: 16px;
+}
+}
+@media only screen and (max-width: 768px) {
+section.couples-saying-container{
+    padding: 40px 20px;
+}
+.couple-item-list {
+    padding: 20px 10px;
+    margin-bottom: 0;
+}
+.couple-saying-items {
+    gap: 20px;
+}
+.couple-item-list .couple-item-author {
+    font-size: 14px;
+}
+.couple-item-list .couple-item-author {
+    font-size: 14px;
+}
+.couple-item-list .couple-verified-text {
+    font-size: 14px;
+}
+.couple-item-list .couple-item-desc p {
+    font-size: 16px;
+}
+}
+</style>
+
+
+{% schema %}
+{
+  "name": "Couple Saying Section",
+  "tag": "section",
+  "class": "couple-saying-section",
+  "presets": [
+    {
+      "name": "Couple Saying Section",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

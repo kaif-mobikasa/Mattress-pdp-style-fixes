@@ -1,0 +1,151 @@
+<section class="couple-cta-section">
+  <div class="couple-cta-background"></div>
+  <div class="couple-cta-overlay"></div>
+
+  <div class="couple-cta-content couple-bottom">
+    <h2 class="couple-cta-title">
+      Upgrade Your Sleep. Upgrade Your Connection.
+    </h2>
+    <p class="couple-cta-subtitle">
+      Join thousands of couples who've discovered the Elite Hybrid difference. Your best sleep starts tonight.
+    </p>
+
+    <div class="couple-cta-highlights">
+      <div class="couple-cta-highlight">
+        <div class="couple-cta-icon couple-cta-icon-blue">
+          <span class="couple-cta-check">✓</span>
+        </div>
+        <div class="couple-cta-text">120-Night Mattress Trial</div>
+      </div>
+
+      <div class="couple-cta-highlight">
+        <div class="couple-cta-icon couple-cta-icon-mint">
+          <span class="couple-cta-check couple-cta-check-dark">✓</span>
+        </div>
+        <div class="couple-cta-text">Limited Lifetime Warranty</div>
+      </div>
+
+      <div class="couple-cta-highlight">
+        <div class="couple-cta-icon couple-cta-icon-blue">
+          <span class="couple-cta-check">✓</span>
+        </div>
+        <div class="couple-cta-text">Fast & Free Shipping</div>
+      </div>
+    </div>
+
+    <div class="couple-cta-button-wrapper">
+      <a href="/collections/mattresses" class="btn shadow btn-blue">Shop Bear Mattresses</a>
+    </div>
+  </div>
+</section>
+<style>
+.couple-cta-section {
+  position: relative;
+  background-image: url('https://cdn.shopify.com/s/files/1/0661/5815/files/CelliantLandingPage-SleepBenefits.jpg?v=1758830956');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  min-height: 60vh;
+  overflow: hidden;
+  color: white;
+}
+
+.couple-cta-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: none;
+  z-index: 1;
+}
+
+.couple-cta-section > * {
+  position: relative;
+  z-index: 2;
+}
+.couple-cta-content.couple-bottom {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 672px;
+    padding: 80px;
+    text-align: center;
+}
+h2.couple-cta-title {
+    color: #ffffff;
+}
+.couple-cta-highlights {
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.couple-cta-highlight {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 33.99%;
+    gap: 10px;
+}
+.couple-cta-icon.couple-cta-icon-blue, .couple-cta-icon.couple-cta-icon-mint {
+    background: rgba(59, 130, 255, 1);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 10px;
+}
+button.couple-cta-button {
+    background: rgba(59, 130, 255, 1);
+    border: 0;
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: #ffffff;
+}
+button.couple-cta-button {
+    background: rgba(59, 130, 255, 1);
+    border: 0;
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+p.couple-cta-subtitle {
+    font-size: 18px;
+}
+@media only screen and (max-width: 1024px) {
+.couple-cta-content.couple-bottom {
+    padding: 20px;
+    width: 100%;
+}
+.couple-cta-highlights {
+    padding: 10px;
+    gap: 10px;
+}
+.couple-cta-text {
+    font-size: 14px;
+}
+p.couple-cta-subtitle {
+    font-size: 16px;
+}
+}
+</style>
+{% schema %}
+{
+  "name": "Couple CTA Section",
+  "tag": "section",
+  "class": "couple-cta-section",
+  "presets": [
+    {
+      "name": "Couple CTA Section",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

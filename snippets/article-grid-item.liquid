@@ -1,0 +1,48 @@
+<div class="grid__item {{ blog_grid }}">
+  <a class="blog__link" href="{{ article.url }}">
+    <div class="blog__article blog__article--card{% if article.image %} blog__article--image{% endif %}"{% if article.image %} style="background-image: url('{{ article.image | img_url: 'x600' }}');"{% endif %}>
+      <div class="rte blog__article__content equalHeightColumn"></div>
+    </div>
+    {% comment %}  {% endcomment %}
+    
+      <h3 class="h3 blog__article__title">{{ article.title }}</h3>
+      {% unless article.image %}
+          {% if article.excerpt == blank %}
+            {{ article.content | strip_html | truncate: 200 }}
+          {% else %}
+            {{ article.excerpt | strip_html | truncate: 200 }}
+          {% endif %}
+      {% endunless %}
+    
+    {% comment %}  {% endcomment %}
+  </a>
+</div>
+
+<style>
+  h3.h3.blog__article__title{
+    font-size: 1.2em;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+  .blog__link:hover .blog__article__title{
+color: #226796;
+  }
+  .grid__item.large--one-third{
+    margin-bottom: 76px;
+  }
+  .blog__article--image:hover:after{
+    background: none;
+  }
+  @media(max-width:767px){
+    h3.h3.blog__article__title{
+    font-size: 1.1em;
+  }
+  .grid__item.large--one-third{
+    margin-bottom: 40px;
+  }
+  }
+</style>

@@ -1,0 +1,626 @@
+{%- assign section_id = 'cct-' | append: section.id -%}
+
+{%- comment -%}
+Pre-compute which tab numbers actually have at least one valid product assigned.
+We also pre-compute the tab_button for each tab number (if one is configured).
+Liquid doesn't support arrays well, so we store a pipe-delimited string of
+tab numbers that have products, e.g. "1|3|4".
+{%- endcomment -%}
+
+{%- assign tabs_with_products = '' -%}
+{%- assign tab_counter_scan = 0 -%}
+{%- for block in section.blocks -%}
+{%- if block.type == 'tab' -%}
+{%- assign tab_counter_scan = tab_counter_scan | plus: 1 -%}
+{%- assign current_scan_value = 'tab' | append: tab_counter_scan -%}
+{%- assign has_product = false -%}
+{%- for inner_block in section.blocks -%}
+{%- if inner_block.type == 'product' and inner_block.settings.tab == current_scan_value -%}
+{%- if inner_block.settings.product != blank -%}
+{%- assign has_product = true -%}
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- if has_product -%}
+{%- if tabs_with_products == '' -%}
+{%- assign tabs_with_products = tab_counter_scan | append: '' -%}
+{%- else -%}
+{%- assign tabs_with_products = tabs_with_products | append: '|' | append: tab_counter_scan -%}
+{%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+
+<section id="{{ section_id }}" class="cct-section">
+  <div class="cct-container">
+    {% comment %} Tabs — only render buttons for tabs that have products {% endcomment %}
+    <div class="cct-tabs" role="tablist">
+      {% assign btn_tab_index = 0 %}
+      {% assign first_visible_btn = true %}
+      {% for block in section.blocks %}
+      {% if block.type == 'tab' %}
+      {% assign btn_tab_index = btn_tab_index | plus: 1 %}
+      {% assign btn_tab_str = btn_tab_index | append: '' %}
+      {% assign tabs_array = tabs_with_products | split: '|' %}
+      {% assign tab_has_products = false %}
+      {% for t in tabs_array %}
+      {% if t == btn_tab_str %}
+      {% assign tab_has_products = true %}
+      {% endif %}
+      {% endfor %}
+      {% if tab_has_products %}
+      <button class="cct-tab-btn {% if first_visible_btn %}active{% endif %}"
+        data-tab="tab-{{ section.id }}-{{ btn_tab_index }}" role="tab"
+        aria-selected="{% if first_visible_btn %}true{% else %}false{% endif %}"
+        aria-label="{{ block.settings.tab_name | escape }}">
+        {{ block.settings.tab_name }}
+      </button>
+      {% assign first_visible_btn = false %}
+      {% endif %}
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    {% comment %} Panels — only render panels for tabs that have products {% endcomment %}
+    {% assign tab_index = 0 %}
+    {% assign first_visible_panel = true %}
+    {% for block in section.blocks %}
+    {% if block.type == 'tab' %}
+    {% assign tab_index = tab_index | plus: 1 %}
+    {% assign tab_index_str = tab_index | append: '' %}
+    {% assign current_tab_value = 'tab' | append: tab_index %}
+    {% assign tabs_array = tabs_with_products | split: '|' %}
+    {% assign tab_has_products = false %}
+    {% for t in tabs_array %}
+    {% if t == tab_index_str %}
+    {% assign tab_has_products = true %}
+    {% endif %}
+    {% endfor %}
+
+    {% if tab_has_products %}
+    <div id="tab-{{ section.id }}-{{ tab_index }}" class="cct-tab-panel {% if first_visible_panel %}active{% endif %}"
+      role="tabpanel" aria-hidden="{% if first_visible_panel %}false{% else %}true{% endif %}">
+      <div class="cct-products-wrapper">
+        {% for inner_block in section.blocks %}
+        {% if inner_block.type == 'product' and inner_block.settings.tab == current_tab_value %}
+        {% assign product = inner_block.settings.product %}
+
+        {% if product != blank %}
+        <div class="cct-product-card">
+          {% if inner_block.settings.badge_text != blank %}
+          <div class="cct-badge"
+            style="background-color: {{inner_block.settings.badge_bg_color}}; color: {{inner_block.settings.badge_text_color}};">
+            {{ inner_block.settings.badge_text }}
+          </div>
+          {% endif %}
+          <a href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+            <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title | escape }}"
+              loading="lazy" width="" height="">
+          </a>
+
+          <div class="cct-card-content">
+            <h3>{{ product.title }}</h3>
+            <div class="collection-review">
+              <div class="product-reviews">
+                <div class="yotpo-widget-instance" data-yotpo-instance-id="544319"
+                  data-yotpo-product-id="{{product.id}}" data-yotpo-cart-product-id="{{item.product.id}}"
+                  data-yotpo-section-id="{{template.name}}"></div>
+              </div>
+            </div>
+            <p>
+              {% if inner_block.settings.custom_desc != blank %}
+              {{ inner_block.settings.custom_desc }}
+              {% else %}
+              {{ product.description | strip_html | truncate: 50 }}
+              {% endif %}
+            </p>
+
+            <div class="cct-actions">
+              {% if inner_block.settings.expert_link != blank %}
+              <a href="{{ inner_block.settings.expert_link }}"
+                aria-label="{{ inner_block.settings.link_text | escape }}">{{ inner_block.settings.link_text }}</a>
+              {% endif %}
+
+              <a class="btn" href="{{ product.url }}" aria-label="Shop {{ product.title | escape }}">SHOP</a>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+        {% endif %}
+        {% endfor %}
+      </div>
+
+      {%- comment -%} Shop All button for this tab — look for a tab_button block assigned to this tab {%- endcomment -%}
+      {%- assign shop_all_btn = nil -%}
+      {%- for btn_block in section.blocks -%}
+      {%- if btn_block.type == 'tab_button' and btn_block.settings.tab == current_tab_value -%}
+      {%- assign shop_all_btn = btn_block -%}
+      {%- endif -%}
+      {%- endfor -%}
+      {%- if shop_all_btn != nil -%}
+      {%- if shop_all_btn.settings.button_url != blank or shop_all_btn.settings.button_text != blank -%}
+      <div class="cct-shop-all-wrapper">
+        <a href="{{ shop_all_btn.settings.button_url }}" class="cct-shop-all-btn"
+          aria-label="{{ shop_all_btn.settings.button_text | escape }}">
+          {{ shop_all_btn.settings.button_text }}
+        </a>
+      </div>
+      {%- endif -%}
+      {%- endif -%}
+    </div>
+    {% assign first_visible_panel = false %}
+    {% endif %}
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>
+<style>
+  .cct-section {
+    padding: 40px 0;
+  }
+
+  .cct-container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .cct-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .cct-tab-btn {
+    padding: 10px 22px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .cct-tab-btn.active {
+    background-color: #000;
+    color: #fff;
+    border-color: #000;
+  }
+
+  .cct-tab-panel {
+    display: none;
+  }
+
+  .cct-tab-panel.active {
+    display: block;
+  }
+
+  .cct-products-wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .cct-products-wrapper.slick-initialized {
+    display: block;
+    padding: 0 44px;
+  }
+
+  .cct-product-card {
+    position: relative;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cct-card-content {
+    padding: 16px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .cct-badge {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .cct-product-card img {
+    width: 100%;
+    display: block;
+  }
+
+  .cct-product-card h3 {
+    margin: 5px 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .cct-product-card p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.4;
+  }
+
+  .cct-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+  }
+
+  .cct-actions a:not(.btn) {
+    text-decoration: underline;
+    color: #444;
+    font-size: 14px;
+  }
+
+  .cct-actions .btn {
+    background-color: #13507a;
+    color: #fff;
+    padding: 15px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .cct-products-wrapper .slick-prev,
+  .cct-products-wrapper .slick-next {
+    width: 36px;
+    height: 36px;
+    top: 50%;
+  }
+
+  .cct-products-wrapper .slick-list {
+    margin: 0 -9px;
+  }
+
+  .cct-products-wrapper .slick-slide {
+    margin: 0 9px;
+  }
+
+  .cct-products-wrapper .slick-prev {
+    left: 0;
+  }
+
+  .cct-products-wrapper .slick-next {
+    right: 0;
+  }
+
+  .cct-products-wrapper .slick-prev:before,
+  .cct-products-wrapper .slick-next:before {
+    color: #000;
+    font-size: 24px;
+  }
+
+  .slick-next {
+    padding: 100px 0 100px 7px;
+  }
+
+  /* ── Shop All Button ── */
+  .cct-shop-all-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+  }
+
+  .cct-shop-all-btn {
+    display: inline-block;
+    padding: 14px 36px;
+    background-color: #13507a;
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    transition: background-color 0.25s ease, transform 0.15s ease;
+  }
+
+  .cct-shop-all-btn:hover {
+    background-color: #0e3d5c;
+    transform: translateY(-1px);
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .cct-products-wrapper {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cct-container {
+      padding: 0 12px;
+    }
+
+    .cct-products-wrapper {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cct-products-wrapper.slick-initialized {
+      padding: 0 20px;
+    }
+
+    .slick-initialized .slick-slide {
+      padding: 0;
+    }
+
+    .cct-product-card h3 {
+      font-size: 14px;
+    }
+
+    .cct-product-card p {
+      font-size: 12px;
+    }
+
+    .cct-shop-all-btn {
+      padding: 12px 28px;
+      font-size: 14px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var sectionEl = document.getElementById('{{ section_id }}');
+    if (!sectionEl) return;
+
+    function isMobile() {
+      return window.innerWidth <= 768;
+    }
+    function isTablet() {
+      return window.innerWidth >= 769 && window.innerWidth <= 1024;
+    }
+    function isDesktop() {
+      return window.innerWidth > 1024;
+    }
+
+    function getProductCount(wrapper) {
+      return wrapper.querySelectorAll('.cct-product-card').length;
+    }
+
+    function initSlider(wrapper) {
+      if (!wrapper || wrapper.classList.contains('slick-initialized')) return;
+
+      var productCount = getProductCount(wrapper);
+
+      let config = null;
+
+      if (isDesktop() && productCount > 4) {
+        config = {
+          slidesToShow: 4,
+          slidesToScroll: 1,
+          infinite: false,
+          arrows: true,
+          dots: false,
+        };
+      } else if (isTablet() && productCount > 3) {
+        config = {
+          slidesToShow: 3,
+          slidesToScroll: 1,
+          infinite: false,
+          arrows: true,
+          dots: false,
+        };
+      } else if (isMobile() && productCount > 3) {
+        config = {
+          slidesToShow: 1.2,
+          slidesToScroll: 1,
+          infinite: false,
+          arrows: false,
+          dots: false,
+        };
+      }
+
+      if (config && window.jQuery && jQuery.fn.slick) {
+        jQuery(wrapper).slick(config);
+      }
+    }
+
+    function destroySlider(wrapper) {
+      if (!wrapper) return;
+
+      if (window.jQuery && jQuery(wrapper).hasClass('slick-initialized')) {
+        jQuery(wrapper).slick('unslick');
+      }
+    }
+
+    function initActiveSlider() {
+      var activePanel = sectionEl.querySelector('.cct-tab-panel.active');
+      if (!activePanel) return;
+
+      var wrapper = activePanel.querySelector('.cct-products-wrapper');
+      if (!wrapper) return;
+
+      destroySlider(wrapper);
+      initSlider(wrapper);
+    }
+
+    function destroyAllSliders() {
+      sectionEl.querySelectorAll('.cct-products-wrapper').forEach(function (wrapper) {
+        destroySlider(wrapper);
+      });
+    }
+
+    // Tab click logic
+    sectionEl.querySelectorAll('.cct-tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = this.getAttribute('data-tab');
+
+        // buttons reset
+        sectionEl.querySelectorAll('.cct-tab-btn').forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+
+        // panels reset & destroy sliders
+        sectionEl.querySelectorAll('.cct-tab-panel').forEach(function (panel) {
+          if (panel.id !== targetId) {
+            var w = panel.querySelector('.cct-products-wrapper');
+            if (w) destroySlider(w);
+            panel.classList.remove('active');
+            panel.setAttribute('aria-hidden', 'true');
+          }
+        });
+
+        this.classList.add('active');
+        this.setAttribute('aria-selected', 'true');
+
+        // activate panel
+        var activePanel = sectionEl.querySelector('#' + targetId);
+        if (activePanel) {
+          activePanel.classList.add('active');
+          activePanel.setAttribute('aria-hidden', 'false');
+          setTimeout(function () {
+            var wrapper = activePanel.querySelector('.cct-products-wrapper');
+            if (wrapper) {
+              destroySlider(wrapper);
+              initSlider(wrapper);
+            }
+          }, 50);
+        }
+      });
+    });
+
+    // Resize
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(initActiveSlider, 200);
+    });
+
+    // Init on load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initActiveSlider);
+    } else {
+      initActiveSlider();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+"name": "Custom Tabs Cards",
+"blocks": [
+{
+"type": "tab",
+"name": "Tab",
+"settings": [
+{
+"type": "text",
+"id": "tab_name",
+"label": "Tab Name"
+}
+]
+},
+{
+"type": "product",
+"name": "Product Card",
+"settings": [
+{
+"type": "select",
+"id": "tab",
+"label": "Select Tab",
+"options": [
+{ "value": "tab1", "label": "Tab 1" },
+{ "value": "tab2", "label": "Tab 2" },
+{ "value": "tab3", "label": "Tab 3" },
+{ "value": "tab4", "label": "Tab 4" },
+{ "value": "tab5", "label": "Tab 5" }
+],
+"default": "tab1"
+},
+{
+"type": "text",
+"id": "badge_text",
+"label": "Badge Text"
+},
+{
+"type": "color",
+"id": "badge_bg_color",
+"label": "Badge Background Color",
+"default": "#e3edfa"
+},
+{
+"type": "color",
+"id": "badge_text_color",
+"label": "Badge Text Color",
+"default": "#333333"
+},
+{
+"type": "product",
+"id": "product",
+"label": "Select Product"
+},
+{
+"type": "textarea",
+"id": "custom_desc",
+"label": "Custom Description"
+},
+{
+"type": "text",
+"id": "link_text",
+"label": "Link Text",
+"default": "Talk to an Expert"
+},
+{
+"type": "url",
+"id": "expert_link",
+"label": "Talk to Expert Link"
+},
+{
+"type": "url",
+"id": "shop_link",
+"label": "Shop Link"
+}
+]
+},
+{
+"type": "tab_button",
+"name": "Shop All Button",
+"settings": [
+{
+"type": "select",
+"id": "tab",
+"label": "Select Tab",
+"info": "Assign this button to a tab. It will appear below the products of that tab.",
+"options": [
+{ "value": "tab1", "label": "Tab 1" },
+{ "value": "tab2", "label": "Tab 2" },
+{ "value": "tab3", "label": "Tab 3" },
+{ "value": "tab4", "label": "Tab 4" },
+{ "value": "tab5", "label": "Tab 5" }
+],
+"default": "tab1"
+},
+{
+"type": "text",
+"id": "button_text",
+"label": "Button Text",
+"default": "Shop All"
+},
+{
+"type": "url",
+"id": "button_url",
+"label": "Button URL"
+}
+]
+}
+],
+"presets": [
+{
+"name": "Custom Tabs Cards"
+}
+]
+}
+{% endschema %}

@@ -1,0 +1,568 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "Mattress-Product-BuyBox",
+      "blocks": {
+        "trynow_try_before_you_buy_trynow_cta_button_bzeAqq": {
+          "type": "shopify://apps/trynow-try-before-you-buy/blocks/trynow-cta-button/4c8ee11a-0e2d-4d12-800e-b312601aebc7",
+          "settings": {
+            "button_title": "Try Before You Buy",
+            "cta_button_custom_css": "",
+            "button_classes": "",
+            "button_margin": "0px 0px 5px 0px",
+            "description": "Try at home for [trial_period] days",
+            "description_font_size": 12,
+            "description_color": "#000000",
+            "view_collection_text": "View TryNow collection",
+            "collection": "",
+            "add_to_cart_container_selector": "",
+            "gated_toggle_font_size": 12,
+            "gated_toggle_size": 0.7,
+            "autoposition": false
+          }
+        }
+      },
+      "block_order": [
+        "trynow_try_before_you_buy_trynow_cta_button_bzeAqq"
+      ],
+      "custom_css": [],
+      "settings": {
+        "background_color": "#e58f30",
+        "text_color": "#0c324c",
+        "discount_text": "",
+        "hide_add_on_desktop": false,
+        "hide_add_on_mobile": true
+      }
+    },
+    "tnp_pdp_icon_grid_QCXeTG": {
+      "type": "Tnp-pdp-icon-grid",
+      "blocks": {
+        "text_WRknwA": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Icons_Final_Moon_Light_0d72ae61-b22f-463d-96aa-0ffe6dfec8d0.png",
+            "icon_alt": "",
+            "icon-svg": "",
+            "icon-size": "medium",
+            "text": "120-Night Sleep Trial"
+          }
+        },
+        "text_L7rdMc": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Ribbon_Light_e1d2bc26-9057-4e6f-bf78-03d65757aca8.png",
+            "icon_alt": "",
+            "icon-svg": "",
+            "icon-size": "medium",
+            "text": "Limited Lifetime Warranty"
+          }
+        },
+        "text_iWkKi7": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Icons_Final_Truck_Light_a930faba-37db-4f21-adf2-28d7cf0905a3.png",
+            "icon_alt": "",
+            "icon-svg": "",
+            "icon-size": "medium",
+            "text": "Free Shipping & Free Returns"
+          }
+        },
+        "text_ajgjhr": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Icons_Final_Leaf_Light_f4377b9b-a90e-4fa7-b770-61c09f342468.png",
+            "icon_alt": "",
+            "icon-svg": "",
+            "icon-size": "medium",
+            "text": "GREENGUARD Gold Certified"
+          }
+        }
+      },
+      "block_order": [
+        "text_WRknwA",
+        "text_L7rdMc",
+        "text_iWkKi7",
+        "text_ajgjhr"
+      ],
+      "settings": {
+        "toggle": true,
+        "background-color": "",
+        "text-color": "",
+        "highlighted_text": ""
+      }
+    },
+    "tnp_simple_grid_2_gnwEHc": {
+      "type": "Tnp-simple-grid-2",
+      "blocks": {
+        "text_KgYdpc": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/2026-GoodHousekeeping.png",
+            "title": "Best Bedding Awards 2026",
+            "description": "Good Housekeeping"
+          }
+        },
+        "text_GQW7ht": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/ForbesVetted2025_2x_a818b0bb-8c89-4a9e-b676-0fb7b087b2ff.png",
+            "title": "Best Product Awards 2025",
+            "description": "Forbes Vetted"
+          }
+        },
+        "text_NxX3bt": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/2026-oprah_2x_0ec3f4a0-7fb8-4f72-a9b6-5a74083dd95e.png",
+            "title": "Sleep O-Wards 2026",
+            "description": "Oprah Daily"
+          }
+        },
+        "text_wjdyEP": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/AD2025_2x_5bdc12a5-4899-4f56-a43a-3cd163998e99.png",
+            "title": "Best Sleep Winner 2025",
+            "description": "Architectural Digest"
+          }
+        },
+        "text_nRpFXL": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/nap-lab-2025_2x_708c046b-d8f4-46ac-a66e-34964fe5de79.png",
+            "title": "Best Overall 2025",
+            "description": "NapLab"
+          }
+        }
+      },
+      "block_order": [
+        "text_KgYdpc",
+        "text_GQW7ht",
+        "text_NxX3bt",
+        "text_wjdyEP",
+        "text_nRpFXL"
+      ],
+      "settings": {
+        "toggle": true,
+        "title": "Award Winning Comfort",
+        "bottom_line": "",
+        "background-color": "rgba(0,0,0,0)",
+        "text-color": "#000000",
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small"
+      }
+    },
+    "exploded_layers": {
+      "type": "exploded-view-section",
+      "settings": {
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "m_padding_top": 20,
+        "m_padding_bottom": 20,
+        "background_color": ""
+      }
+    },
+    "tnp_staggered_content_aEtTqB": {
+      "type": "Tnp-staggered-content",
+      "blocks": {
+        "text_J7DgmX": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Elite-SweetSpot.png?v=1663965201",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Elite Hybrid Firmness Rating",
+            "detail_description_text_color": "",
+            "detail_description": "We’ve done our research; over 80% of sleepers prefer a mattress that rates between 5 and 7. The Elite Hybrid has three different firmness options to choose from; Soft (Plushest Option) is rated as 5, Medium (Most Popular) is rated as 6, and Firm (Best for Heavier Sleepers) is rated a 7. Each rating is on a scale of 1 to 10, where 10 is the most firm.Read more about mattress firmness in Bear’s firmness guide.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_J7DgmX"
+      ],
+      "settings": {
+        "background-color": "",
+        "staggered_heading_tnp": "",
+        "staggered_firmness_section": true
+      }
+    },
+    "dynamic_mattress_specs_section_PprLgn": {
+      "type": "dynamic-mattress-specs-section",
+      "name": "Mattress Specs Section",
+      "settings": {
+        "section_title": ""
+      }
+    },
+    "tnp_section_publications_2_ftD": {
+      "type": "Tnp-section-publications",
+      "blocks": {
+        "170547aa-61fb-4097-a55d-26b183bc8009": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "Green-Icon-CertiPUR-US.png?v=1619028543",
+            "svg_main_width": "",
+            "svg_main_height": "",
+            "message": "CertiPUR-US Certified Foams",
+            "svg_main_alt": "CertiPUR-US Badge"
+          }
+        },
+        "c5b7999c-5653-4db6-a25d-311f61ab77b2": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "ArizonaFactoryPadding.png?v=1688760376",
+            "svg_main_width": "",
+            "svg_main_height": "",
+            "message": "Ships Directly<br> from our U.S. Factory",
+            "svg_main_alt": "Ships Directly from our U.S. Factory"
+          }
+        },
+        "d9cc7479-9fe9-438f-9d6e-eb3c9267fbbf": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "Green-Icon-Greenguard_Gold.png?v=1619028542",
+            "svg_main_width": "",
+            "svg_main_height": "",
+            "message": "GREENGUARD Gold Certified",
+            "svg_main_alt": "GREENGUARD Gold Badge"
+          }
+        },
+        "efe4477d-4ddf-4509-813a-320cc64adc56": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "Green-Icon-Minerals.png?v=1619028543",
+            "svg_main_width": "",
+            "svg_main_height": "",
+            "message": "Sleep Recovery Technology™<br>Made from Natural Minerals",
+            "svg_main_alt": "Natural Minerals"
+          }
+        },
+        "b6e85075-41ff-4baf-a872-024c2eba9411": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "Green-Icon-No-Fiberglass.png?v=1622655880",
+            "svg_main_width": "",
+            "svg_main_height": "",
+            "message": "Fiberglass-Free Fire Barrier",
+            "svg_main_alt": "Fiberglass Free"
+          }
+        }
+      },
+      "block_order": [
+        "170547aa-61fb-4097-a55d-26b183bc8009",
+        "c5b7999c-5653-4db6-a25d-311f61ab77b2",
+        "d9cc7479-9fe9-438f-9d6e-eb3c9267fbbf",
+        "efe4477d-4ddf-4509-813a-320cc64adc56",
+        "b6e85075-41ff-4baf-a872-024c2eba9411"
+      ],
+      "name": "Icon Grid Section",
+      "settings": {
+        "toggle": true,
+        "title": "Non-Toxic, Certified Clean and Assembled in America",
+        "text-color": "",
+        "background-color": ""
+      }
+    },
+    "tnp_staggered_content_LndD4W": {
+      "type": "Tnp-staggered-content",
+      "blocks": {
+        "text_TmPpLp": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/EliteHybrid-Lifestyle-ModelLayingOnCutout-1422x949.jpg?v=1754422950",
+            "fallbackImageText": "Woman laying on the elite hybrid with its celliant cover upgrade",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Restorative Rest with Sleep Recovery Technology™",
+            "detail_description_text_color": "",
+            "detail_description": "Upgrade to our CELLIANT Infused Cover for advanced cooling and overnight recovery. Bio-responsive fibers transform body heat to infrared energy, offering passive support for active lifestyles. CELLIANT helps you:",
+            "misc_text_color": "",
+            "detail_misc_text": "Regulate temperature|Recover quicker from physical activity|*Fall asleep faster and stay asleep longer*",
+            "detail_disclaimer_text": "<p>*Source: CELLIANT Pilot Sleep Study Dr. Marcel Hungs & Dr. Annabel Wang, University of California - Irvine Medical Center, 2010. Results not achieved by all subjects in the study. Further studies are warranted before drawing conclusions as to CELLIANT® sleep benefits.</p>",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_A7XcbE": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/CopperLifestyle_EliteHybrid_1440x960_289273ee-5cbf-472b-a93e-5b4e32582759.jpg?v=1643743680",
+            "fallbackImageText": "Mom and Kid reading",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Natural Copper for Cool, Clean Comfort",
+            "detail_description_text_color": "",
+            "detail_description": "Copper-infused Memory Foam whisks away your unwanted body heat allowing for a balanced temperature distribution throughout the night. Copper naturally creates an antiviral and antibacterial environment providing you with a cool, clean sleep.",
+            "misc_text_color": "",
+            "detail_misc_text": "A cleaner night’s sleep",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_i6r8Xr": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/EliteHybrid-FoamLayers-EdgeSupport-880x661.jpg?v=1663965078",
+            "fallbackImageText": "Closeup on cutout showing inner and edge coils",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "A Strong Support System",
+            "detail_description_text_color": "",
+            "detail_description": "Individually encased spring coils conform to your body's curves for exceptional support and motion response. Each coil reacts to your body’s pressure independently, instead of all together, minimizing and reducing movement while increasing comfort. Edge-to-edge coils along the perimeter reinforce and enhance the overall durability and strength of your mattress.",
+            "misc_text_color": "",
+            "detail_misc_text": "Durable, Long-Lasting Comfort",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_9RfAda": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/EliteHybrid-FoamLayers-ZoneDefense-952x714.jpg?v=1663965078",
+            "fallbackImageText": "Mattress Side with different zones of coils",
+            "poster_img": "https://cdn.shopify.com/s/files/1/0661/5815/files/EliteHybrid-FoamLayers-ZoneDefense-952x714.jpg?v=1663965078",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Advanced Center Support",
+            "detail_description_text_color": "",
+            "detail_description": "Our unique zoned coil system provides just the right amount of support in all the right places. Each zone in the Elite Hybrid specializes in specific pressure points offering up to 4x the relief. The high gauge coils in the center provide the added lumbar support for where sleepers need it most.",
+            "misc_text_color": "",
+            "detail_misc_text": "No more aches and pains",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_TmPpLp",
+        "text_A7XcbE",
+        "text_i6r8Xr",
+        "text_9RfAda"
+      ],
+      "settings": {
+        "background-color": "",
+        "staggered_heading_tnp": "World-Class Luxury for a Remarkable Sleep Experience",
+        "staggered_firmness_section": false
+      }
+    },
+    "tnp_staggered_content_nWMD6f": {
+      "type": "Tnp-staggered-content",
+      "blocks": {
+        "text_HEcxGN": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/ACAEndorsement_StaggeredContent.png?v=1700574851",
+            "fallbackImageText": "Endorsed By American Chiropractic Association",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Professionally Recommended",
+            "detail_description_text_color": "",
+            "detail_description": "ACA is pleased to endorse Bear's Elite Hybrid mattresses, which features Premium workmanship and comfort features. Sleep is an important aspect of overall health, and a comfortable and supportive mattress contributes to better quality sleep.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_HEcxGN"
+      ],
+      "settings": {
+        "background-color": "",
+        "staggered_heading_tnp": "",
+        "staggered_firmness_section": false
+      }
+    },
+    "feature_comparison_MEzedg": {
+      "type": "feature-comparison",
+      "disabled": true,
+      "name": "Feature Comparison",
+      "settings": {
+        "section_padding_top": 40,
+        "section_padding_bottom": 40
+      }
+    },
+    "elite_comp_pdp_pMAcnT": {
+      "type": "elite-comp-pdp",
+      "name": "Elite Hybrid Comparison Table",
+      "settings": {
+        "titlehybrid": "Upgrade to Elite Ultra Hybrid",
+        "deschybrid": ""
+      }
+    },
+    "pdp_financing_blocks_a7N7wg": {
+      "type": "pdp-financing-blocks",
+      "blocks": {
+        "text_mHBpxm": {
+          "type": "text",
+          "settings": {
+            "content_background_color": "",
+            "content_mobile_background_color": "",
+            "content_color": "",
+            "content_title": "",
+            "content_caption": "",
+            "content_image": "shopify://shop_images/woman-sleeping-on-stomach-iStock-959296204.jpg",
+            "content_image_alt": "Person sleeping on white Bear Hybrid in bedroom next to nightstand with piggy bank",
+            "content_image_link": "shopify://pages/financing",
+            "content_desc": "",
+            "content_cta_text": "",
+            "content_cta_link": "",
+            "content_cta_background_color": "rgba(0,0,0,0)",
+            "content_cta_color": "",
+            "content_cta_border_color": "",
+            "content_cta_use_shadow": false,
+            "content_additional": ""
+          }
+        },
+        "text_nxAP8m": {
+          "type": "text",
+          "settings": {
+            "content_background_color": "",
+            "content_mobile_background_color": "",
+            "content_color": "",
+            "content_title": "Rest Easy with Affordable Financing",
+            "content_caption": "",
+            "content_image": "shopify://shop_images/affirm-logo.png",
+            "content_image_alt": "Affirm logo",
+            "content_image_link": "",
+            "content_desc": "Qualify for easy monthly financing, and you can easily rest your head on the Bear mattress of your choice.",
+            "content_cta_text": "Prequalify Now",
+            "content_cta_link": "",
+            "content_cta_background_color": "#f4f8ff",
+            "content_cta_color": "#0c324c",
+            "content_cta_border_color": "",
+            "content_cta_use_shadow": false,
+            "content_additional": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_mHBpxm",
+        "text_nxAP8m"
+      ],
+      "settings": {
+        "background_color": "#f4f8ff",
+        "content_main_mobile_background_color": ""
+      }
+    },
+    "17756595773804f50f": {
+      "type": "apps",
+      "blocks": {
+        "tolstoy_shoppable_video_quiz_carousel_block_8RCyig": {
+          "type": "shopify://apps/tolstoy-ads-image-video/blocks/carousel-block/06fa8282-42ff-403e-b67c-1936776aed11",
+          "settings": {
+            "publishId": "2sf9zixs03fu5"
+          }
+        }
+      },
+      "block_order": [
+        "tolstoy_shoppable_video_quiz_carousel_block_8RCyig"
+      ],
+      "settings": {}
+    },
+    "review_section_qYrtgP": {
+      "type": "review-section",
+      "settings": {}
+    },
+    "tnp_faq_component_rLN9JW": {
+      "type": "Tnp-faq-component",
+      "blocks": {
+        "faqsection_nAMzNg": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How would you rate the firmness of the Bear Elite Hybrid Mattress?",
+            "faq_content": "We rate the Firm at 7, the Medium at 6, and the Soft at 5. If you are torn between which feel is best for you, we recommend Medium. With over 80% of sleepers preferring a mattress with a firmness rating between 5.5 and 7.5, the Medium falls right in that sweet spot."
+          }
+        },
+        "faqsection_8bjahz": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Can I customize the firmness of the Bear Elite Hybrid Mattress?",
+            "faq_content": "Unfortunately, we cannot offer individual firmness customization on the mattress. Luckily, it comes in three different comfort levels - Soft (plushest feel), Medium (most popular), and Firm (best for heavier sleepers) — so we have no doubt you will find one that suits you perfectly."
+          }
+        },
+        "faqsection_c6hX7f": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Is the Bear Elite Hybrid made in the USA?",
+            "faq_content": "We are proud that all Elite Hybrid mattresses are made in the USA using foreign and domestic components. By owning the factory we’re able to control product quality to meet the highest standards, offer competitive prices, and ship them directly to our customers."
+          }
+        }
+      },
+      "block_order": [
+        "faqsection_nAMzNg",
+        "faqsection_8bjahz",
+        "faqsection_c6hX7f"
+      ],
+      "settings": {
+        "accordion_heading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right"
+      }
+    },
+    "elite_schema_modal_azPwkm": {
+      "type": "elite-schema-modal",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "tnp_pdp_icon_grid_QCXeTG",
+    "tnp_simple_grid_2_gnwEHc",
+    "exploded_layers",
+    "tnp_staggered_content_aEtTqB",
+    "dynamic_mattress_specs_section_PprLgn",
+    "tnp_section_publications_2_ftD",
+    "tnp_staggered_content_LndD4W",
+    "tnp_staggered_content_nWMD6f",
+    "feature_comparison_MEzedg",
+    "elite_comp_pdp_pMAcnT",
+    "pdp_financing_blocks_a7N7wg",
+    "17756595773804f50f",
+    "review_section_qYrtgP",
+    "tnp_faq_component_rLN9JW",
+    "elite_schema_modal_azPwkm"
+  ]
+}

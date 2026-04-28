@@ -1,0 +1,227 @@
+{{ 'mattress-product-buybox.css' |  asset_url |  stylesheet_tag }}
+{% include 'frequent-products' %}
+<div class="cs-sticky-choose">
+    <div class="cs-sticky-price-wrapper">
+        Pay Now 
+
+        <span class="cs-sticky-price-new">
+			<span class="currency">$</span><span class="cs-sticky-discount"></span>
+        </span>
+
+        <span class="cs-sticky-price-old">
+			<span class="currency">$</span><span class="cs-sticky-total"></span>
+        </span>
+    </div>
+
+  	<div class="cs-sticky-price-variants">
+
+      	<div class="cs-sticky-price-dropdown">
+      	</div>
+      	<div class="cs-sticky-price-button">
+          <div class="product-buy">
+          	<button type="button" class="btn shadow btn-green cs-btn-full cs-elite-buy__button">Shop Now <span class="inline-loader"><i class="mdi mdi-loading mdi-spin"></i></span></button>
+            <button type="button" class="new-product-buy__button_add_on btn shadow btn-green cs-btn-full">ADD TO CART <span class="inline-loader"><i class="mdi mdi-loading mdi-spin"></i></span></button>
+          </div>
+         </div>
+  	</div>
+</div>
+
+<section class="product">
+  <section class="product-slider">
+    {% include 'product-grid-item-images' %}
+  </section>
+
+  <section class="product-box">
+    <div class="product-box__wrap try-now-feature-wrapper">
+
+      <h1 class="f1"><span class="f2">{{ product.title | replace: '2019 ', '' }}</span> </h1>
+      <div class="product-reviews">
+        <div class="yotpo-widget-instance" data-yotpo-instance-id="544319" data-yotpo-product-id="{{product.id}}"
+          data-yotpo-cart-product-id="{{item.product.id}}" data-yotpo-section-id="{{template.name}}"></div>
+      </div>
+      <div class="product-description">
+        <div class="product-description__wrap">
+
+          {% if product.description %}
+          <div class="product-content">{{product.description}}</div>
+          {% endif %}
+          
+          <div id="bo-product-discount-code">
+            {% render 'mattress-promotion-discount-code', section: section, product: product %}
+          </div>
+
+          {% if settings.pdp_privy_text != blank and settings.show_pdp_link %}
+          <div class="link-wrapper">
+            <a onclick="Privy('show', {{ settings.pdp_privy_id | escape }});">
+              {{ settings.pdp_privy_text }}
+            </a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      {% render 'mattress-product-price-block' %}
+      
+      <div class="product-tiles" data-tiles="{{ product.variants.size }}" data-count="{{ product.options.size }}">
+        <div class="product-varinat-container" id="product-box">
+          <div>
+            {% render 'mattress-product-variant-block' %}
+          </div>
+          {% render 'mattress-upsell-block' %}
+          {% render 'Bo-add-on-product' %}
+        </div>
+
+        {% render 'free-product' %}
+        {% if product.tags contains 'wgd-eligible' %}
+        {% render 'wgd-pdp-block' %}
+        {% endif %}
+
+        <div
+          class="frequent-products {% if section.settings.hide_add_on_desktop %}hide-add-on-desktop{% endif %} {% if section.settings.hide_add_on_mobile %}hide-add-on-mobile{% endif %}"
+          style="display: none;">
+          <h3 class="switch_heading">{{product.metafields.product.addon_heading}}</h3>
+          <div class="check-found hhhh"></div>
+        </div>
+        
+      </div>
+    </div>
+
+    
+    <div id="extend-offer"></div>
+    
+    
+    {% if product.metafields.product.pdp_tooltip_line != blank %}
+    <p class="shipping-info"><span class="shipping-line"
+        data-content="{{product.metafields.product.pdp_tooltip_text}}">{{product.metafields.product.pdp_tooltip_line}}</span>
+    </p>
+    {% else %}
+    {% if settings.pdp_tooltip_line != blank %}
+    <p class="shipping-info"><span class="shipping-line" data-title="{{settings.pdp_tooltip_title}}"
+        data-content="{{settings.pdp_tooltip_text}}">{{settings.pdp_tooltip_line}}</span></p>
+    {% endif %}
+    {% endif %}
+
+    {% if product.metafields.product.information != blank %}
+    <div class="cs-product-information {{information_class}}">{{ product.metafields.product.information }}</div>
+    {% endif %}
+
+  </section>
+</section>
+<script src="{{ 'free-gift-variant-switch-and-modal.js' | asset_url }}" defer></script>
+<script id="product-variants-data" type="application/json">{{ product.variants | json }}</script>
+<script src="{{ 'variant-update.js' | asset_url }}" defer></script>
+<script type="text/javascript">
+
+  {% if has_youtube == true %}
+
+  var tag = document.createElement('script');
+  tag.src = "//www.youtube.com/player_api";
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+  var player = [];
+
+  function onYouTubePlayerAPIReady() {
+
+    if ($('.product-slider__slide.video-youtube').length > 0) {
+      $('.product-slider__slide.video-youtube').each(function (i) {
+        var iframeEl = $(this).find('iframe').attr('id');
+        player[i] = new YT.Player(iframeEl);
+      });
+    }
+  }
+  {% endif %}
+
+  $(document).ready(function () {
+    var currencyCode = $("#in-context-paypal-metadata").attr("data-currency");
+    $(".discount-price .last").text(currencyCode);
+  });
+
+</script>
+
+{% comment %} show the cover variant price difference {% endcomment %}
+  <script>
+function updateCoverPriceDifference() {
+    var selected_option_1 = $('#cs-option-selection-0').val();
+    var selected_option_2 = $('#cs-option-selection-1').val();
+    var selected_option_3 = $('#cs-option-selection-2').val();
+
+    var selectedOptions = [selected_option_1, selected_option_2, selected_option_3];
+
+    var totalMin = 0;
+    var totalMax = 0;
+
+    $('.single-option-selector').each(function(index){
+        var selectedValue = selectedOptions[index];
+        if (!selectedValue) return;
+
+        var optionEl = $(this).find('option[value="'+selectedValue+'"]');
+
+        if(optionEl.length){
+            var minPrice = parseInt(optionEl.data('price-min')) || 0;
+            var maxPrice = parseInt(optionEl.data('price-max')) || 0;
+
+            totalMin += minPrice;
+            totalMax += maxPrice;
+        }
+    });
+    var finalPrice = totalMax - totalMin;
+
+    var priceDiffSpan = $('.cover-price-difference');
+    if(finalPrice > 0){
+        priceDiffSpan.text(" (+$" + finalPrice + ")");
+    }
+}
+$(document).ready(function(){
+    updateCoverPriceDifference();
+});
+$('.single-option-selector').on('change', function() {
+    updateCoverPriceDifference();
+});
+</script>
+
+
+  {% schema %}
+  {
+  "settings": [
+  {
+  "type": "color",
+  "id": "background_color",
+  "label": "Background Color"
+  },
+  {
+  "type": "color",
+  "id": "text_color",
+  "label": "Text Color"
+  },
+  {
+  "type": "text",
+  "id": "discount_text",
+  "label": "Discount text",
+  "info": "Use this block only for the JSON template."
+  },
+   {
+  "type": "checkbox",
+  "id": "hide_add_on_desktop",
+  "label": "Hide product add-on on desktop",
+  "default": false,
+  "info": "Enable this checkbox to hide the product add-on on desktop devices."
+  },
+  {
+  "type": "checkbox",
+  "id": "hide_add_on_mobile",
+  "label": "Hide product add-on on mobile",
+  "default": false,
+  "info": "Enable this checkbox to hide the product add-on on mobile devices."
+  }
+  ],
+  "blocks": [
+  {
+  "type": "@app"
+  }
+  ],
+  "presets": [{
+  "name": "Mattress Product BuyBox"
+  }]
+  }
+  {% endschema %}

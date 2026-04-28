@@ -1,0 +1,253 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "info_grid": {
+      "type": "grid-collection",
+      "blocks": {
+        "temperature": {
+          "type": "content_item",
+          "settings": {
+            "item_heading": "The Perfect Temperature",
+            "item_body": "<p>Bio-responsive infrared fabric supports your body’s natural thermoregulation, keeping you cool when it’s warm and warm when it’s cool.</p>",
+            "item_image": "shopify://shop_images/Celliant-Temp.png",
+            "is_icon": true
+          }
+        },
+        "recovery": {
+          "type": "content_item",
+          "settings": {
+            "item_heading": "Quick Recovery",
+            "item_body": "<p>Recharge while you sleep. Recycled infrared energy increases local circulation and cellular oxygenation for faster recovery after exercise.</p>",
+            "item_image": "shopify://shop_images/Celliant-Recovery.png",
+            "is_icon": true
+          }
+        },
+        "rest": {
+          "type": "content_item",
+          "settings": {
+            "item_heading": "Rejuvenating Rest",
+            "item_body": "<p>Infrared technology keeps you comfortable all night long. Studies show that Celliant helps you fall asleep faster, stay asleep longer, and improves sleep efficiency.*</p>",
+            "item_image": "shopify://shop_images/Celliant-Rest.png",
+            "is_icon": true
+          }
+        }
+      },
+      "block_order": [
+        "temperature",
+        "recovery",
+        "rest"
+      ],
+      "settings": {
+        "section_heading": "Sleep Better, Recover Faster, and Wake Up Energized with Sleep Recovery Technology™",
+        "large_heading": true,
+        "section_subheading": "<p>Bear mattresses are powered by Celliant® infrared technology for optimal comfort and recovery.</p>",
+        "section_disclaimer": "<p>*Source: CELLIANT Pilot Sleep Study Dr. Marcel Hungs & Dr. Annabel Wang, University of California – Irvine Medical Center, 2010. Results not achieved by all subjects in the study. Further studies are warranted before drawing conclusions as to CELLIANT sleep benefits.</p>",
+        "product_title_alignment": "text-center",
+        "item_text_alignemnt": "text-center"
+      }
+    },
+    "initial_CTA": {
+      "type": "standard-content",
+      "blocks": {
+        "cta_button": {
+          "type": "button",
+          "settings": {
+            "cta_text": "Shop the Mattresses",
+            "cta_link": "/collections/mattresses",
+            "button_type": "btn-primary"
+          }
+        }
+      },
+      "block_order": [
+        "cta_button"
+      ],
+      "settings": {}
+    },
+    "staggered_content": {
+      "type": "rich-text-staggered-content",
+      "blocks": {
+        "sleep_benefits": {
+          "type": "staggered_content",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/CelliantLandingPage-SleepBenefits.jpg?v=1758830956",
+            "orientation": "row",
+            "topic_header": "A Full Spectrum of Sleep Benefits",
+            "detail_description": "<p>Sleep Recovery Technology™ powered by Celliant harnesses the body’s natural energy for recovery benefits that increase comfort, promote restful sleep, and improve overall well-being. Advanced fibers absorb excess heat, convert it into full-spectrum infrared energy, and reflect it back to your body. That energy increases cellular oxygenation and supports temperature regulation, perfect for athletes or any active individual who wants the most from their rest.</p>"
+          }
+        },
+        "how_its_made": {
+          "type": "staggered_content",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/CelliantLandingPage-HowItWorks.jpg?v=1758830956",
+            "orientation": "row-reverse",
+            "topic_header": "How It’s Made: From Minerals to Your Mattress",
+            "detail_description": "<p>The infrared technology starts in natural mineral form. Celliant uses a blend of bioceramics that emit infrared light when activated by heat (your body’s natural energy). These minerals are infused into fibers to create the bio-responsive fabric we use in our clean and cozy mattress covers.</p>"
+          }
+        },
+        "confidence": {
+          "type": "staggered_content",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/CelliantLandingPage-SocialProof.jpg?v=1758830956",
+            "orientation": "row",
+            "topic_header": "Your Confidence Boost",
+            "detail_description": "<p>Rest assured: infrared therapy’s sleep benefits are backed by research and clinical trials. To date, <a href='https://celliant.com/science/clinical-trials/'>10 peer-reviewed and published studies</a> demonstrate Celliant’s efficacy and infrared energy’s positive effects on sleep efficiency and recovery. Our beds also have over 20,000 verified customer reviews, and <a href='https://www.bearmattress.com/blogs/athletes'>Team Bear</a> athletes across the NFL, NHL, MLB, WNBA, and more love sleeping on a Bear mattress.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "sleep_benefits",
+        "how_its_made",
+        "confidence"
+      ],
+      "settings": {
+        "background_color": "#ffffff",
+        "heading": "Sleep Support That Makes a Real Difference"
+      }
+    },
+    "reviews": {
+      "type": "page-technology-column-grid",
+      "blocks": {
+        "review_1": {
+          "type": "text",
+          "settings": {
+            "title": "",
+            "box_title": "",
+            "box_title_link": "",
+            "box_address": "<div style=\"text-align:center\">\n<span class=\"mdi mdi-star cs-review-icon\"></span> <span class=\"mdi mdi-star cs-review-icon\"></span> <span class=\"mdi mdi-star cs-review-icon\"></span> <span class=\"mdi mdi-star cs-review-icon\"></span> <span class=\"mdi mdi-star cs-review-icon\"></span>\n\n<div>“Honestly the most comfortable mattress I’ve ever slept on. I’m very active and wake up with zero pain every morning, refreshed and ready to go.” </div>\n<strong>- Jonathan M., Verified Buyer</strong>\n</div>"
+          }
+        },
+        "review_2": {
+          "type": "text",
+          "settings": {
+            "title": "",
+            "box_title": "",
+            "box_title_link": "",
+            "box_address": "<div style=\"text-align:center\">\n<span class=\"mdi mdi-star cs-review-icon\"></span> <span class=\"mdi mdi-star cs-review-icon\"></span> <span class=\"mdi mdi-star cs-review-icon\"></span> <span class=\"mdi mdi-star cs-review-icon\"></span> <span class=\"mdi mdi-star cs-review-icon\"></span>\n\n<div>“The best part about it is that after hitting the gym I know that I’ll be recovering quicker due to the technology in the mattress.”\n </div>\n<strong>- Malik A., Verified Buyer</strong>\n</div>"
+          }
+        },
+        "review_3": {
+          "type": "text",
+          "settings": {
+            "title": "",
+            "box_title": "",
+            "box_title_link": "",
+            "box_address": "<div style=\"text-align:center\">\n<span class=\"mdi mdi-star cs-review-icon\"></span> <span class=\"mdi mdi-star cs-review-icon\"></span> <span class=\"mdi mdi-star cs-review-icon\"></span> <span class=\"mdi mdi-star cs-review-icon\"></span> <span class=\"mdi mdi-star cs-review-icon\"></span>\n\n<div>“I love my bed. I wake up refreshed, even after a long day when I got in a hard workout.”\n </div>\n<strong>- Andi R., Verified Buyer</strong>\n</div>"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "background-color": "#f7f7f7",
+        "text-color": "",
+        "section_heading": "",
+        "section_description": "",
+        "section_heading_alignment": "text-left",
+        "box_alignment": "text-left",
+        "bottom_text": "See all of our reviews",
+        "bottom_link": "/pages/reviews"
+      }
+    },
+    "closing_CTA": {
+      "type": "standard-content",
+      "blocks": {
+        "heading": {
+          "type": "standard_heading",
+          "settings": {
+            "heading_text": "Choose the bed that suits you best, and experience restorative rest for yourself! "
+          }
+        },
+        "cta_button": {
+          "type": "button",
+          "settings": {
+            "cta_text": "SHOP THE MATTRESSES",
+            "cta_link": "/collections/mattresses",
+            "button_type": "btn-white"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "cta_button"
+      ],
+      "settings": {
+        "text_color": "#ffffff",
+        "background_color": "#2E3438"
+      }
+    },
+    "faq": {
+      "type": "rich-text-faq",
+      "blocks": {
+        "question_1": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Which Bear mattresses feature Sleep Recovery Technology™?",
+            "faq_content": "<p>All our mattresses are expertly engineered for deep support and pressure relief, providing the comfort and stability you need for quality sleep. Currently, our Elite Hybrid, Star Hybrid, Pro Hybrid, and Bear Original models are available with Celliant® infused covers for infrared energy’s sleep and recovery benefits.</p>"
+          }
+        },
+        "question_2": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "What is infrared energy?",
+            "faq_content": "<p>Infrared light, or infrared energy, is a part of the electromagnetic spectrum that is invisible to the eye, with wavelengths longer than that of red light. There is a lot of research, including Celliant’s 10 peer-reviewed, published studies, that demonstrate the positive physiological impacts of infrared light on health and wellness.</p>"
+          }
+        },
+        "question_3": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How does infrared energy improve sleep?",
+            "faq_content": "<p>Celliant infused sleep products, bedding, and mattresses increase local circulation and cellular oxygenation, which supports the body’s ability to regulate temperature while increasing comfort to promote restful sleep. In a pilot sleep study, Celliant was demonstrated to help subjects fall asleep faster, improving their sleep efficiency by 2.6%, as well as helping them stay asleep, with an average of 18.3 more minutes of sleep at night.*</p>",
+            "faq_disclaimer": "*Source: CELLIANT Pilot Sleep Study Dr. Marcel Hungs & Dr. Annabel Wang, University of California – Irvine Medical Center, 2010. Results not achieved by all subjects in the study. Further studies are warranted before drawing conclusions as to CELLIANT sleep benefits."
+          }
+        },
+        "question_4": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How does infrared energy improve muscle recovery?",
+            "faq_content": "<p>Infrared energy has been clinically demonstrated to increase local circulation and cellular oxygenation. These physiological changes result in a cascade of benefits, such as quicker recovery from physical fatigue.</p>"
+          }
+        },
+        "question_5": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Will I feel the infrared energy working?",
+            "faq_content": "<p>Infrared energy works at the cellular level. More commonly, people report feeling the overall impact, which may include increased comfort, regulated temperature, and more energy from better sleep. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ],
+      "settings": {
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right"
+      }
+    }
+  },
+  "order": [
+    "info_grid",
+    "initial_CTA",
+    "staggered_content",
+    "reviews",
+    "closing_CTA",
+    "faq"
+  ]
+}

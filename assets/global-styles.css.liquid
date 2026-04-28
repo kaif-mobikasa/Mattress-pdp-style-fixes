@@ -1,0 +1,372 @@
+*{
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+  }
+  
+  :root {
+      /* Brand Colors */
+      --color-azure: #3B82FF; /* Primary blue brand color */
+      --color-peacock: #0C324C; /* Deep blue accent */
+      --color-lightblue: #286ce2;
+      --color-accent-blue: #447eb4;
+       --color-light-blue: #d4f0f9;
+      --color-deep-blue: #13507A; 
+      --color-emerald: #30D686; /* Green accent */
+      --color-black: #000000; /* Standard black */
+      --color-gold: #E58F30; /* Gold accent */
+      --color-gold-light: #ffcf3e;
+      --color-cloud: #D9E7FF; /* Light blue background */
+      --color-mint: #DCFFDE; /* Mint background/accent */
+      --color-white: #FFFFFF; /* Standard white */
+      --color-whitesmoke: #f5f5f5;
+      --neutral-50: #F8FAFA;
+      --blue-50: #F4F8FF;
+      --gray-600: #999;
+      --gray-700: #666;
+      --color-offwhite: #f2f5f7;
+      --color-gray-200: #ddd;
+      --color-gray-400: #e0e0e0;
+      --color-text: #3c3c3f;
+      --color-red: #E24040;
+      --color-grey: #707070;
+      --charcol-night: #2a2a2a;
+      --color-breonneblue: #2E577C; /* Footer text color */
+      --color-lightgrey: #f7f7f7;
+      --color-blackforty: rgba(0, 0, 0, 0.4);
+      --color-blackeighty: rgba(0, 0, 0, 0.8);
+      --color-blacksixty: rgba(0, 0, 0, 0.6);
+      --color-blacktwenty: rgba(0, 0, 0, 0.2);
+    
+      /* Optional aliases for semantic usage */
+      --color-primary: var(--color-azure); /* Main brand color */
+      --color-secondary: var(--color-emerald); /* Secondary accent */
+      --color-accent: var(--color-gold); /* Highlight/accent color */
+      --color-bg-light: var(--color-cloud); /* Light background */
+      --color-bg-muted: var(--color-mint); /* Muted background */
+    
+    }
+  
+    :root {
+      /* Typography variables */
+      --font-body: 'mada-regular', Arial, sans-serif; /* Default body font */
+      --font-heading: 'apercu-bold-pro', Arial, sans-serif; /* Headings font */
+      --font-medium: 'apercu-medium-pro';
+      --font-text: 'apercu-regular-pro';
+      --font-size-xsm: 12px;   /* Extra small */
+      --font-size-sm: 14px;    /* Small */
+      --font-size-base: 16px;  /* Base */
+      --font-size-md: 18px;    /* Medium */
+      --font-size-lg: 20px;    /* Large */
+      --font-size-lg2: 22px;   /* Large 2 */
+      --font-size-lg3: 24px;   /* Large 3 */
+      --font-size-lg4: 26px;   /* Large 4 */
+      --font-size-lg5: 28px;   /* Large 5 */
+      --font-size-lg6: 30px;   /* Large 6 */
+      --font-size-lg7: 32px;   /* Large 7 */
+      --font-size-lg8: 36px;   /* Large 8 */
+      --font-size-lg9: 38px;   /* Large 9 */
+      --font-size-lg10: 40px;  /* Large 10 */
+      --font-size-lg11: 42px;  /* Large 11 */
+      --font-size-xlg: 34px;   /* Extra large */
+      --font-size-big: 52px; 
+      --line-height-base: 1.6; /* Body line height */
+      --line-height-heading: 1.2; /* Heading line height */
+    }
+  
+    :root {
+      /* Spacing scale for consistent layout */
+      /*
+        Example usage:
+          padding: var(--space-md);
+          margin-bottom: var(--space-lg);
+      */
+      --space-xxs: 4px;   /* Extra extra small spacing */
+      --space-xs: 8px;    /* Extra small spacing */
+      --space-sm: 12px;   /* Small spacing */
+      --space-md: 16px;   /* Medium spacing (default gutter) */
+      --space-lg: 24px;   /* Large spacing */
+      --space-xl: 32px;   /* Extra large spacing */
+      --space-xxl: 48px;  /* Extra extra large spacing */
+    }
+  
+    :root {
+      /* Z-index layers for stacking order */
+      --z-header: 1000; /* Header bar */
+      --z-modal: 1100; /* Modals */
+      --z-dropdown: 1200; /* Dropdown menus */
+      --z-tooltip: 1300; /* Tooltips */
+    }
+  
+    :root {
+      /* Focus outline for accessibility */
+      --focus-outline: 2px solid var(--color-primary);
+      --focus-outline-offset: 2px;
+    }
+  
+    :root {
+      --mobile-small: 480px;
+      --mobile-max: 749px;
+      --tablet-min: 750px;
+      --tablet-max: 1024px;
+      --desktop-min: 1025px;
+      --large-screen:1440px;
+      --extra-large-screen:1900px;
+      }
+  
+      :root {
+        /* Container widths for layout */
+        --container-xs: 320px;   /* Extra small container */
+        --container-sm: 540px;   /* Small container */
+        --container-md: 720px;   /* Medium container */
+        --container-lg: 960px;   /* Large container */
+        --container-xl: 1140px;  /* Extra large container */
+        --container-ex: 1360px;
+        --container-xxl: 1600px;  /* Extra Extra large container */
+        --container-max: 1920px; /* Maximum container width */
+  
+      }
+    
+    /* Default focus style for accessibility */
+    :focus {
+      outline: var(--focus-outline);
+      outline-offset: var(--focus-outline-offset);
+    }
+  
+    html {
+      box-sizing: border-box;
+      font-size: var(--font-size-base);
+      font-family: var(--font-body);
+      background: var(--color-bg-light);
+      color: var(--color-peacock);
+    }
+    
+    *, *:before, *:after {
+      box-sizing: inherit;
+    }
+    
+    body {
+      margin: 0;
+      line-height: var(--line-height-base);
+    }
+  
+    b, strong, .strong {
+      font-family: var(--font-heading);
+  }
+  
+  a{
+    Color: var(--color-breonneblue);
+  }
+  
+  .btn-green.btn-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    height: 72px;
+    margin: 10px auto;
+  }
+  
+  
+    .hero-wrap.ta--left .btn-green.btn-hero {
+        margin: 10px auto 10px 0 !important;
+    }
+  
+  .btn.shadow {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+    transition: box-shadow 0.3s cubic-bezier(.25, .8, .25, 1);
+  }
+  
+  .btn.shadow:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), 0 8px 8px rgba(0, 0, 0, 0.22);
+  }
+  
+  .btn-primary, .btn-secondary {
+      color: var(--color-white);
+  }
+  .btn-blue {
+      color: var(--color-white) !important;
+      background-color: var(--color-peacock);
+  }
+  
+  .btn-white {
+      color: var(--color-peacock);
+      background-color: var(--color-white) !important;
+  }
+  
+  .cs-btn-large {
+    max-width: 320px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+  
+  .btn-green {
+    font-size: var(--font-size-base);
+    line-height: var(--font-size-base);
+    background: var(--color-emerald);
+    color: rgba(0, 0, 0, 0.8);
+  }
+  
+  .btn {
+    position: relative;
+    display: inline-block;
+    border-radius: 3px;
+    padding: 15px;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    font-family: "apercubold", sans-serif;
+    font-style: normal;
+    font-size: var(--font-size-base);
+    font-stretch: normal;
+    background-color: var(--color-peacock);
+    font-family: var(--font-heading);
+    color: var(--color-white);
+    border-color: var(--color-peacock);
+  }
+  
+    /* FONT-FACE DECLARATIONS */
+    /* Apercu font family (various weights) */
+    @font-face {
+      font-family: 'apercu-black-pro';
+      src: url('{{ 'apercu-black-pro.woff2' | asset_url }}') format('woff2'),
+           url('{{ 'apercu-black-pro.woff' | asset_url }}') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+  
+    @font-face {
+      font-family: 'apercu-bold-pro';
+      src: url('{{  'apercu-bold-pro.woff2' |  asset_url }}') format('woff2'),
+           url('{{  'apercu-bold-pro.woff' |  asset_url }}') format('woff');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+  
+  
+    @font-face {
+      font-family: 'apercu-light-pro';
+      src: url('{{  'apercu-light-pro.woff2' |  asset_url }}') format('woff2'),
+           url('{{  'apercu-light-pro.woff' |  asset_url }}') format('woff');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+  
+    @font-face {
+      font-family: 'apercu-medium-pro';
+      src: url('{{  'apercu-medium-pro.woff2' |  asset_url }}') format('woff2'),
+           url('{{  'apercu-medium-pro.woff' |  asset_url }}') format('woff');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+  
+    @font-face {
+      font-family: 'apercu-regular-pro';
+      src: url('{{  'apercu-regular-pro.woff2' |  asset_url }}') format('woff2'),
+           url('{{  'apercu-regular-pro.woff' |  asset_url }}') format('woff');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+  
+    /* Mada font family (various weights) */
+    @font-face {
+      font-family: 'mada-bold';
+      src: url('{{ 'mada-bold.ttf' | asset_url }}') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+  
+    @font-face {
+      font-family: 'mada-extralight';
+      src: url('{{  'mada-extralight.ttf' |  asset_url }}') format('ttf');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'mada-light';
+      src: url('{{  'mada-light.ttf' |  asset_url }}') format('ttf');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'mada-medium';
+      src: url('{{  'mada-medium.ttf' |  asset_url }}') format('ttf');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'mada-regular';
+      src: url('{{  'mada-regular.ttf' |  asset_url }}') format('ttf');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'mada-semibold';
+      src: url('{{  'mada-semibold.ttf' |  asset_url }}') format('ttf');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    .Media__Badge {
+        left: 0;
+        position: absolute;
+        top: 0;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 25px;
+        height: 25px;
+        padding: 0 22px 0 10px;
+        color: #fff;
+        background: #3676c0;
+        border-bottom-right-radius: 24px;
+    }
+    .accent-text {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        border-radius: 50%;
+        background: #fbaf1f;
+        padding: 10px;
+        width: 90px;
+        height: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        text-align: center;
+        font-weight: 500;
+        font-size: 1rem;
+    }
+    .bullet_points {
+        list-style: none;
+    }
+    .bullet-points-item {
+        position: relative;
+        padding-left: 25px;
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+    .bullet-points-item:before {
+        content: "\2713";
+        padding-right: 15px;
+        position: absolute;
+        left: 0;
+        font-weight: 600;
+    }
+    .btn {
+        border: none;
+    }
+    .new-product-buy__button_add_on.btn {
+        display: none;
+    }

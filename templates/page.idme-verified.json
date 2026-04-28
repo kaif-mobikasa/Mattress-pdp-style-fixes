@@ -1,0 +1,219 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "secondary_hero_banner_mjACBz": {
+      "type": "secondary-hero-banner",
+      "name": "Secondary Hero Banner",
+      "settings": {
+        "desktop_image": "shopify://shop_images/idme-hero_9f8ae07e-7fb1-4fcb-8512-edd007dd60a0.jpg",
+        "mobile_image": "shopify://shop_images/idme-mobile-hero.jpg",
+        "title": "Verification Successful!",
+        "title_color": "#000000",
+        "subtitle": "<p>Your ID.me discount will automatically be applied to you cart at checkout.</p>",
+        "subtitle_color": "#000000",
+        "button1_text": "SHOP MATTRESS",
+        "button1_url": "shopify://collections/all",
+        "button2_text": "CHECKOUT",
+        "button2_url": "/checkout",
+        "btn_bg": "#2be08d",
+        "btn_text_color": "#000000"
+      }
+    },
+    "grid_collection_CfqeXk": {
+      "type": "grid-collection",
+      "blocks": {
+        "product_item_DPBB36": {
+          "type": "product_item",
+          "settings": {
+            "item_product": "cooling-gel-grid-pillow",
+            "item_description": "Cool-to-the-touch cover, soothing gel grid, and curve-hugging memory foam core"
+          }
+        },
+        "product_item_gnjyGw": {
+          "type": "product_item",
+          "settings": {
+            "item_product": "adjustable-flex-bed",
+            "item_description": "Fully customizable positioning to allow for a range of comfortable sleeping positions"
+          }
+        },
+        "product_item_QMjfYL": {
+          "type": "product_item",
+          "settings": {
+            "item_product": "elite-hybrid-mattress",
+            "item_description": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_item_DPBB36",
+        "product_item_gnjyGw",
+        "product_item_QMjfYL"
+      ],
+      "name": "Grid Collection",
+      "settings": {
+        "grid_background_option": false,
+        "grid_background_color": "#e5e5e5",
+        "grid_styling_option": false,
+        "section_heading": "Popular Eligible Products",
+        "large_heading": false,
+        "section_subheading": "",
+        "section_disclaimer": "",
+        "global_text_color": "#000000",
+        "product_title_position": "after",
+        "product_title_alignment": "text-left",
+        "item_text_alignemnt": "text-center",
+        "product_linkable": true,
+        "product_description_alignment": "text-left",
+        "price_option": true,
+        "price_option_alignment": "text-left",
+        "discount_price_option": true,
+        "discount_price_display": "inline",
+        "shop_button_option": false,
+        "shop_button_display": "block"
+      }
+    },
+    "staggered_content": {
+      "type": "rich-text-staggered-content",
+      "blocks": {
+        "brand_value_1": {
+          "type": "staggered_content",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/idme-recovery.jpg?v=1759851160",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Recovery & Performance",
+            "detail_description_text_color": "",
+            "detail_description": "<p>Bear mattresses are designed with your active lifestyle in mind. Advanced materials like Celliant® technology and cooling foams help your body recover faster and wake up feeling refreshed.</p>",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "brand_value_2": {
+          "type": "staggered_content",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/idme-elite.jpg?v=1759851160",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Quality & Durability",
+            "detail_description_text_color": "",
+            "detail_description": "<p>Bear mattresses are built with premium foams, durable coil systems, and reinforced edges so you won’t deal with sagging or loss of support after a few years. Every mattress is backed by a lifetime warranty, so you can rest easy knowing your comfort is protected for the long term.</p>",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "brand_value_1",
+        "brand_value_2"
+      ],
+      "settings": {
+        "background_color": "",
+        "heading": ""
+      }
+    },
+    "awards": {
+      "type": "pdp-simple-grid",
+      "blocks": {
+        "mens_health": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/2025-MensHealth-Natural_2x_c8510700-8924-400d-a97d-1896b4f6103f.png",
+            "title": "Best New Sustainable Mattress",
+            "description": "Men's Health"
+          }
+        },
+        "good_housekeeping": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/2026-GoodHousekeeping.png",
+            "title": "Best Bedding Award 2026",
+            "description": "Good Housekeeping"
+          }
+        },
+        "strategist": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Strategist2025_2x_311632d7-8f1b-425e-aac4-bc198b0ae9c0.png",
+            "title": "Best in Class 2025",
+            "description": "Strategist"
+          }
+        },
+        "ad": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/AD2025_2x_5bdc12a5-4899-4f56-a43a-3cd163998e99.png",
+            "title": "2025 Best Sleep Winner",
+            "description": "Architectural Digest"
+          }
+        },
+        "forbes": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/ForbesVetted2025_2x_a818b0bb-8c89-4a9e-b676-0fb7b087b2ff.png",
+            "title": "2025 Best Product Awards",
+            "description": "Forbes"
+          }
+        },
+        "oprah": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/2026-oprah_2x_0ec3f4a0-7fb8-4f72-a9b6-5a74083dd95e.png",
+            "title": "Sleep O-Wards 2026",
+            "description": "Oprah Daily"
+          }
+        }
+      },
+      "block_order": [
+        "mens_health",
+        "good_housekeeping",
+        "strategist",
+        "ad",
+        "forbes",
+        "oprah"
+      ],
+      "settings": {
+        "toggle": true,
+        "title": "Bear Sleep is Award Winning Sleep",
+        "bottom_line": "",
+        "background-color": "#ffffff",
+        "text-color": "#000000",
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small"
+      }
+    },
+    "id_me_success_guard_DadQMi": {
+      "type": "id-me-success-guard",
+      "name": "Id Me Page Guard",
+      "settings": {}
+    }
+  },
+  "order": [
+    "id_me_success_guard_DadQMi",
+    "secondary_hero_banner_mjACBz",
+    "grid_collection_CfqeXk",
+    "staggered_content",
+    "awards"
+  ]
+}

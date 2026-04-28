@@ -1,0 +1,317 @@
+{%- comment -%}
+  Structured data for /pages/sitemap
+  Dynamically pulls links from Shopify menus (link_lists) configured in section settings.
+  
+  Sections correspond to:
+  - Shop Mattresses (from menu setting)
+  - Shop Bed Bases (from menu setting)
+  - Shop Accessories (from menu setting)
+  - Deals (from menu setting)
+  - Blog (from menu setting)
+  - Support (from menu setting)
+  - About Bear (from menu setting)
+
+  Outputs a single JSON-LD @graph with:
+  - Organization, WebSite, WebPage
+  - BreadcrumbList
+  - One ItemList per sitemap section
+{%- endcomment -%}
+
+{%- assign org_name = shop.name | default: "Bear Mattress" -%}
+{%- assign base_url = shop.url | default: "https://www.bearmattress.com" -%}
+{%- assign page_url = canonical_url | default: request.origin | append: request.path -%}
+
+{%- comment -%} Get menu handles from section settings {%- endcomment -%}
+{%- assign mattresses_menu = section.settings.mattresses_menu -%}
+{%- assign bed_bases_menu = section.settings.bed_bases_menu -%}
+{%- assign accessories_menu = section.settings.accessories_menu -%}
+{%- assign deals_menu = section.settings.deals_menu -%}
+{%- assign blog_menu = section.settings.blog_menu -%}
+{%- assign support_menu = section.settings.support_menu -%}
+{%- assign about_menu = section.settings.about_menu -%}
+
+{%- comment -%} Utility: safe JSON string {%- endcomment -%}
+{%- capture json_ld -%}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ base_url }}/#organization",
+      "name": {{ org_name | json }},
+      "url": "{{ base_url }}/"
+      {%- if settings.logo != blank -%}
+      ,
+      "logo": {
+        "@type": "ImageObject",
+        "url": {{ settings.logo | image_url: width: 600 | prepend: "https:" | json }}
+      }
+      {%- endif -%}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ base_url }}/#website",
+      "url": "{{ base_url }}/",
+      "name": {{ org_name | json }},
+      "publisher": { "@id": "{{ base_url }}/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "{{ page_url }}#webpage",
+      "url": "{{ page_url }}",
+      "name": "Sitemap",
+      "isPartOf": { "@id": "{{ base_url }}/#website" },
+      "about": { "@id": "{{ base_url }}/#organization" },
+      "breadcrumb": { "@id": "{{ page_url }}#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ page_url }}#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{ base_url }}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sitemap",
+          "item": "{{ page_url }}"
+        }
+      ]
+    }
+
+    {%- comment -%}
+      SECTION: Shop Mattresses
+    {%- endcomment -%}
+    {%- if mattresses_menu and mattresses_menu.links.size > 0 -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#shop-mattresses",
+      "name": "Shop Mattresses",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- for link in mattresses_menu.links -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ link.title | json }},
+            "url": "{{ base_url }}{{ link.url }}"
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+    {%- endif -%}
+
+    {%- comment -%}
+      SECTION: Shop Bed Bases
+    {%- endcomment -%}
+    {%- if bed_bases_menu and bed_bases_menu.links.size > 0 -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#shop-bed-bases",
+      "name": "Shop Bed Bases",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- for link in bed_bases_menu.links -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ link.title | json }},
+            "url": "{{ base_url }}{{ link.url }}"
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+    {%- endif -%}
+
+    {%- comment -%}
+      SECTION: Shop Accessories
+    {%- endcomment -%}
+    {%- if accessories_menu and accessories_menu.links.size > 0 -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#shop-accessories",
+      "name": "Shop Accessories",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- for link in accessories_menu.links -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ link.title | json }},
+            "url": "{{ base_url }}{{ link.url }}"
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+    {%- endif -%}
+
+    {%- comment -%}
+      SECTION: Deals
+    {%- endcomment -%}
+    {%- if deals_menu and deals_menu.links.size > 0 -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#deals",
+      "name": "Deals",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- for link in deals_menu.links -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ link.title | json }},
+            "url": "{{ base_url }}{{ link.url }}"
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+    {%- endif -%}
+
+    {%- comment -%}
+      SECTION: Blog
+    {%- endcomment -%}
+    {%- if blog_menu and blog_menu.links.size > 0 -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#blog",
+      "name": "Blog",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- for link in blog_menu.links -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ link.title | json }},
+            "url": "{{ base_url }}{{ link.url }}"
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+    {%- endif -%}
+
+    {%- comment -%}
+      SECTION: Support
+    {%- endcomment -%}
+    {%- if support_menu and support_menu.links.size > 0 -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#support",
+      "name": "Support",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- for link in support_menu.links -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ link.title | json }},
+            "url": "{{ base_url }}{{ link.url }}"
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+    {%- endif -%}
+
+    {%- comment -%}
+      SECTION: About Bear
+    {%- endcomment -%}
+    {%- if about_menu and about_menu.links.size > 0 -%}
+    ,
+    {
+      "@type": "ItemList",
+      "@id": "{{ page_url }}#about-bear",
+      "name": "About Bear",
+      "itemListOrder": "http://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {%- for link in about_menu.links -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ link.title | json }},
+            "url": "{{ base_url }}{{ link.url }}"
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+    {%- endif -%}
+  ]
+}
+{%- endcapture -%}
+
+<script type="application/ld+json">
+{{ json_ld | strip }}
+</script>
+
+{% schema %}
+{
+  "name": "Sitemap Structured Data",
+  "tag": "section",
+  "class": "sitemap-structured-data",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Menu Configuration"
+    },
+    {
+      "type": "paragraph",
+      "content": "Select Shopify menus (link lists) for each sitemap section. The structured data will dynamically pull links from these menus."
+    },
+    {
+      "type": "link_list",
+      "id": "mattresses_menu",
+      "label": "Shop Mattresses Menu",
+      "info": "Menu for the Shop Mattresses section"
+    },
+    {
+      "type": "link_list",
+      "id": "bed_bases_menu",
+      "label": "Shop Bed Bases Menu",
+      "info": "Menu for the Shop Bed Bases section"
+    },
+    {
+      "type": "link_list",
+      "id": "accessories_menu",
+      "label": "Shop Accessories Menu",
+      "info": "Menu for the Shop Accessories section"
+    },
+    {
+      "type": "link_list",
+      "id": "deals_menu",
+      "label": "Deals Menu",
+      "info": "Menu for the Deals section"
+    },
+    {
+      "type": "link_list",
+      "id": "blog_menu",
+      "label": "Blog Menu",
+      "info": "Menu for the Blog section"
+    },
+    {
+      "type": "link_list",
+      "id": "support_menu",
+      "label": "Support Menu",
+      "info": "Menu for the Support section"
+    },
+    {
+      "type": "link_list",
+      "id": "about_menu",
+      "label": "About Bear Menu",
+      "info": "Menu for the About Bear section"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sitemap Structured Data"
+    }
+  ]
+}
+{% endschema %}

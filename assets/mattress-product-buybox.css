@@ -1,0 +1,179 @@
+.product-description__wrap .timer__container .cs-countdown-progress {
+    display: none;
+}
+
+.product-description__wrap .timer__container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+.product-description ul {
+    padding-left: 10px;
+}
+
+.product-description div.link-wrapper {
+    line-height: normal;
+}
+
+product-form form {
+    margin-bottom: 0;
+}
+
+.price-block span.affirm-line-2-inner+img {
+    display: flex;
+    margin: auto;
+    margin-top: 8px;
+}
+
+.price-block .finance-info {
+    padding-bottom: 15px;
+}
+
+.price-block .finance-info:after {
+    top: 45px;
+}
+
+product-form .product-form__buttons button {
+    border-radius: 8px;
+}
+
+.product-varinat-container select {
+    border: 1.4px solid rgba(156, 164, 178, 1);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 1);
+    background-image: url(//test-bearmattress-com.myshopify.com/cdn/shop/t/182/assets/ico-select.svg?v=1112646…);
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+.icongrid-row {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+.icongrid-row .icongrid-item {
+    margin: 0;
+}
+
+.icongrid-row .icongrid-description .cs-description h5,
+.icongrid-row .icongrid-description .cs-description p {
+    font-size: 24px;
+}
+
+.icongrid-row .icongrid-list {
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 2rem;
+}
+
+body section.accordian-pdpd-container {
+    max-width: 1280px;
+    padding: 60px 1rem;
+}
+
+body .faq-accordian-main-container {
+    margin-bottom: 0;
+}
+
+section.temp.simplegrid.pt--small.pb--small, .hightlight-grid, .feature-comparison, .yotpo-main-widget-layout .yotpo-base-layout  {
+    padding: 60px 0;
+}
+
+body .product-summary-blocks {
+    padding: 60px 0 !important;
+    max-width: none;
+}
+
+body .product-summary-block-content {
+    max-width: 1280px;
+    margin: auto;
+}
+
+table.cs-fcompare-table.cs-fcompare-table-desktop-scroll {
+    margin: 60px auto;
+    max-width: 1280px;
+    padding: 0 1rem;
+}
+
+.cs-fcompare-inner {
+    padding: 0 1rem;
+}
+
+.staggered_heading {
+    padding-top: 28px;
+}
+
+.content-width {
+    max-width: 1280px;
+    margin: auto;
+}
+
+.yotpo-display-s .yotpo-main-widget-tabs {
+    margin-top: 0;
+}
+
+.ypreviews-wrap {
+    margin: 0;
+}
+
+.yotpo-main-widget-layout .yotpo-base-layout {
+    max-width: 1280px;
+}
+
+@media screen and (max-width: 860px) {
+    .product-description__wrap .timer__container {
+        justify-content: center;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .hide-add-on-desktop {
+        display: none !important;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .hide-add-on-mobile {
+        display: none !important;
+    }
+
+    .product-box__wrap {
+        padding: 1rem 0.5rem;
+    }
+
+    .icongrid-row {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    body section.accordian-pdpd-container {
+        padding: 40px 1rem;
+    }
+
+    body .product-summary-blocks {
+        padding: 40px 0 !important;
+    }
+
+    table.cs-fcompare-table.cs-fcompare-table-desktop-scroll {
+        margin: 40px auto;
+    }
+
+    section.accordian-pdpd-container .accordian-title {
+        margin: 0 0 20px 0;
+    }
+    
+    section.temp.simplegrid.pt--small.pb--small, .exploded-view-section, .hightlight-grid, .yotpo-main-widget-layout .yotpo-base-layout {
+        padding: 40px 0;
+    }
+
+    .yotpo-display-s .yotpo-head {
+        margin: 0;
+    }
+
+    .content-width, .staggered_section__wrapper {
+        padding: 0;
+    }
+}

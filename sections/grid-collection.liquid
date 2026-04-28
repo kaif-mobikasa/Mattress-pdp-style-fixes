@@ -1,0 +1,275 @@
+{{ 'flexible-grid-item.css' | asset_url | stylesheet_tag }}
+
+<div class="our-mattresses-collection-component">
+  <div data-section-id="{{ section.id }}" data-section-type="collection">
+    <div
+      class="collection"
+      {% if section.settings.grid_background_option == true %}
+        style="background-color: {{ section.settings.grid_background_color}}"
+      {% endif %}
+    >
+      <div class="wrapper">
+        <div class="cs-collection-container truemed-section-container">
+          <div class="page-margin">
+            <div class="grid__item one-whole">
+              {% if section.settings.section_heading != blank %}
+                {% if section.settings.large_heading %}
+                  <h1 class="section-heading" style="color:{{ section.settings.global_text_color }}">
+                    {{ section.settings.section_heading }}
+                  </h1>
+                {% else %}
+                  <h2 class="section-heading" style="color:{{ section.settings.global_text_color }}">
+                    {{ section.settings.section_heading }}
+                  </h2>
+                {% endif %}
+              {% endif %}
+              {% if section.settings.section_subheading != blank %}
+                <div class="section-subheading-wrapper" style="color:{{ section.settings.global_text_color }}">
+                  {{ section.settings.section_subheading }}
+                </div>
+              {% endif %}
+              <div class="grid-uniform grid__collection__accessories {% if section.settings.grid_styling_option == true %}styling-enabled{% endif %}">
+                {% for block in section.blocks %}
+                  {% render 'flexible-grid-item',
+                    section_settings: section.settings,
+                    block_type: block.type,
+                    block_settings: block.settings
+                  %}
+                {% endfor %}
+              </div>
+              {% if section.settings.section_disclaimer != blank %}
+                <div class="disclaimer-wrapper">
+                  {{ section.settings.section_disclaimer | replace: '<p>', '<p class="small-link dark">' }}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Grid Collection",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Grid styling"
+    },
+    {
+      "type": "checkbox",
+      "id": "grid_background_option",
+      "default": false,
+      "label": "Grid background option"
+    },
+    {
+      "type": "color",
+      "id": "grid_background_color",
+      "label": "Grid background color",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "checkbox",
+      "id": "grid_styling_option",
+      "default": false,
+      "label": "Grid styling option"
+    },
+    {
+      "type": "header",
+      "content": "Section Title"
+    },
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "large_heading",
+      "label": "Use Large Header",
+      "default": false
+    },
+    {
+      "type": "richtext",
+      "id": "section_subheading",
+      "label": "Section Subheading"
+    },
+    {
+      "type": "richtext",
+      "id": "section_disclaimer",
+      "label": "Disclaimer"
+    },
+    {
+      "type": "color",
+      "id": "global_text_color",
+      "label": "Global Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Product title"
+    },
+    {
+      "type": "select",
+      "id": "product_title_position",
+      "options": [
+        { "value": "before", "label": "Before" },
+        { "value": "after", "label": "After" }
+      ],
+      "default": "before",
+      "label": "Position"
+    },
+    {
+      "type": "select",
+      "id": "product_title_alignment",
+      "options": [
+        { "value": "text-left", "label": "Left" },
+        { "value": "text-center", "label": "Center" }
+      ],
+      "default": "text-center",
+      "label": "Alignment"
+    },
+    {
+      "type": "select",
+      "id": "item_text_alignemnt",
+      "options": [
+        { "value": "text-left", "label": "Left" },
+        { "value": "text-center", "label": "Center" }
+      ],
+      "default": "text-center",
+      "label": "Body Text Alignment" 
+    },
+    {
+      "type": "checkbox",
+      "id": "product_linkable",
+      "default": false,
+      "label": "Linkable"
+    },
+    {
+      "type": "header",
+      "content": "Product description"
+    },
+    {
+      "type": "select",
+      "id": "product_description_alignment",
+      "options": [
+        { "value": "text-left", "label": "Left" },
+        { "value": "text-center", "label": "Center" }
+      ],
+      "default": "text-center",
+      "label": "Alignment"
+    },
+    {
+      "type": "header",
+      "content": "Price"
+    },
+    {
+      "type": "checkbox",
+      "id": "price_option",
+      "default": false,
+      "label": "Price option"
+    },
+    {
+      "type": "select",
+      "id": "price_option_alignment",
+      "options": [
+        { "value": "text-left", "label": "Left" },
+        { "value": "text-center", "label": "Center" }
+      ],
+      "default": "text-center",
+      "label": "Alignment"
+    },
+    {
+      "type": "header",
+      "content": "Discount price"
+    },
+    {
+      "type": "checkbox",
+      "id": "discount_price_option",
+      "default": false,
+      "label": "Discount price option"
+    },
+    {
+      "type": "select",
+      "id": "discount_price_display",
+      "options": [
+        { "value": "inline", "label": "inline" },
+        { "value": "block", "label": "Block" }
+      ],
+      "default": "inline",
+      "label": "Display"
+    },
+    {
+      "type": "header",
+      "content": "Shop button"
+    },
+    {
+      "type": "checkbox",
+      "id": "shop_button_option",
+      "default": false,
+      "label": "Shop button option"
+    },
+    {
+      "type": "select",
+      "id": "shop_button_display",
+      "options": [
+        { "value": "inline", "label": "inline" },
+        { "value": "block", "label": "Block" }
+      ],
+      "default": "inline",
+      "label": "Display"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "content_item",
+      "name": "Content Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "item_heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "item_body",
+          "label": "Body"
+        },
+        {
+          "type": "image_picker",
+          "id": "item_image",
+          "label": "Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_icon",
+          "label": "Icon Sized Image"
+        }
+      ]
+    },
+    {
+      "type": "product_item",
+      "name": "Product Item",
+      "settings": [
+        {
+          "type": "product",
+          "id": "item_product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "item_description",
+          "label": "Default Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+		{
+			"name": "Grid Collection"
+		}
+	]
+}
+{% endschema %}

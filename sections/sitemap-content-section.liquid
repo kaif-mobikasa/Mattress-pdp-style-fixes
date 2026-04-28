@@ -1,0 +1,110 @@
+<link rel="stylesheet" href="{{ 'sitemap.css' | asset_url }}">
+
+<section class="dynamic-collections sitemap-container">
+
+  {% for block in section.blocks %}
+    <div class="collection-container">
+      {% if block.settings.heading_text != blank %}
+        <h2>{{ block.settings.heading_text }}</h2>
+      {% endif %}
+      {% if block.settings.description_text != blank %}
+        <p>{{ block.settings.description_text }}</p>
+      {%  endif %}
+
+      {% case block.type %}
+        {% when 'link_list' %}
+          {% if block.settings.links_menu %}
+            {% assign curr_links = block.settings.links_menu.links %}
+              <ul>
+                {% for link in curr_links %}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {% endfor %}
+              </ul>
+          {% endif %}
+
+        {% when 'blog_list' %}
+          {% assign blog_links = block.settings.blog_links %}
+          <ul>
+            {% for link in blog_links.links %}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {% endfor %}
+            
+            <li><p>Recent posts</p></li>
+            {% for post in blogs.news.articles %}
+              <li><a href="{{ post.url }}">{{ post.title }}</a></li>
+              {% if forloop.index >= block.settings.count %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+          </ul>
+      {% endcase %}
+    </div>
+  {% endfor %}
+
+</section>
+
+{% schema %}
+{
+  "name": "Sitemap Content",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Menu Link List",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading_text",
+          "label": "Menu Heading"
+        },
+        {
+          "type": "text",
+          "id": "description_text",
+          "label": "Menu Description"
+        },
+        {
+          "type": "link_list",
+          "id": "links_menu",
+          "label": "Links Source"
+        }
+      ]
+    },
+    {
+      "type": "blog_list",
+      "name": "Blog Link List",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading_text",
+          "label": "Blog Heading"
+        },
+        { 
+          "type": "text",
+          "id": "description_text",
+          "label": "Blog Description"
+        },
+        {
+          "type": "link_list",
+          "id": "blog_links",
+          "label": "Blog Links Source"
+        },
+        {
+          "type": "number",
+          "id": "count",
+          "label": "Recent Posts Count",
+          "default": 8
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sitemap Content",
+      "category": "Collections",
+      "blocks": [
+        { "type": "link_list" }
+      ]
+    }
+  ]
+}
+{% endschema %}

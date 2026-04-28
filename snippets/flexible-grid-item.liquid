@@ -1,0 +1,92 @@
+{% case block_type %}
+  {% when 'product_item' %}
+    {% assign product_data = block_settings.item_product %}
+    {% if product_data %}
+      <div class="grid__item mb-5 product-grid-item large--one-third">
+        <div class="grid__item__inner">
+          {% if product_data.featured_image != blank %}
+            <div class="image-container-with-thumbnail-image">
+              <a href="{{ product_data.url }}" class="grid__image">
+                <img
+                  src="{{ product_data.featured_image | image_url: width: 600 }}"
+                  alt="{{ product_data.featured_image.alt | escape }}"
+                  loading="lazy"
+                >
+              </a>
+            </div>
+          {% endif %}
+          {% if product_data.title != blank %}
+            <h3
+              class="cs-{{ section_settings.product_title_alignment }}"
+              style="color:{{ section.settings.global_text_color }}"
+            >
+              {% if section_settings.product_linkable %}
+                <a href="{{- product_data.url -}}" aria-label="SHOP {{- product_data.title -}}">
+                  {{- product_data.title -}}
+                </a>
+              {% else %}
+                {{- product_data.title -}}
+              {% endif %}
+            </h3>
+          {% endif %}
+          {% if product_data.metafields.product.description != blank %}
+            <p style="color:{{ section.settings.global_text_color }}">
+              {{- product_data.metafields.product.description -}}
+            </p>
+          {% else %}
+            <p style="color:{{ section.settings.global_text_color }}">{{- block_settings.item_description -}}</p>
+          {% endif %}
+          {% if section_settings.price_option %}
+            {% render 'discounted-offer-price', product_data: product_data, section_settings: section_settings %}
+          {% endif %}
+          {% if product_data.url != blank %}
+            <div class="shop-wrapper cs-block">
+              <a class="btn shadow btn-blue" aria-label="SHOP {{ product_data.title }}" href="{{ product_data.url }}"
+                >SHOP</a
+              >
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  {% when 'content_item' %}
+    <div class="grid__item mb-5 large--one-third">
+      <div class="grid__item__inner">
+        {% if block_settings.item_image != blank %}
+          {% if block_settings.is_icon %}
+            <div class="image-container-with-icon-image">
+              <img
+                src="{{  block_settings.item_image | image_url: width: 120 }}"
+                alt="{{ block_settings.item_image.alt | escape }}"
+                loading="lazy"
+              >
+            </div>
+          {% else %}
+            <div class="image-container-with-thumbnail-image">
+              <img
+                src="{{  block_settings.item_image | image_url: width: 600 }}"
+                alt="{{ block_settings.item_image.alt | escape }}"
+                loading="lazy"
+              >
+            </div>
+          {% endif %}
+        {% endif %}
+        {% if block_settings.item_heading != blank %}
+          <h3
+            class="cs-{{ section_settings.product_title_alignment }}"
+            style="color:{{ section.settings.global_text_color }}"
+          >
+            {{- block_settings.item_heading -}}
+          </h3>
+        {% endif %}
+        {% if block_settings.item_body != blank %}
+          <div
+            class="cs-{{ section_settings.product_title_alignment }}"
+            style="color:{{ section.settings.global_text_color }}"
+          >
+            {{- block_settings.item_body -}}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+{% endcase %}

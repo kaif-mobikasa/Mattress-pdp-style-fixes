@@ -1,0 +1,186 @@
+<section class="couple-trust-section">
+  <div class="couple-trust-container">
+    <div class="couple-trust-header">
+      <h2>Built for Wellness, Connection & Better Nights Together</h2>
+      <p>
+        Better nights lead to better days, and a deeper connection. The Elite Hybrid is trusted by athletes, wellness seekers, and couples who want a mattress that supports their active lifestyle in every sense.
+      </p>
+    </div>
+
+    <div class="couple-trust-grid">
+      <div class="couple-trust-certifications">
+        <h3>Clean, Safe & Couple-Approved</h3>
+
+        <div class="couple-trust-cert-grid">
+          <div class="couple-trust-cert-card">
+            <span>✓</span>
+            <h4>GREENGUARD Gold Certified</h4>
+            <p>Durable, safe, and performance-tested</p>
+          </div>
+
+          <div class="couple-trust-cert-card">
+            <span>✓</span>
+            <h4>CertiPUR-US® Certified Foams</h4>
+            <p>Lower chemical emissions for a fresher bedroom environment</p>
+          </div>
+
+          <div class="couple-trust-cert-card">
+            <span>✓</span>
+            <h4>Fiberglass-Free Mattresses</h4>
+            <p>No shards, no irritants, only clean comfort</p>
+          </div>
+
+          <div class="couple-trust-cert-card">
+            <span>✓</span>
+            <h4>Celliant® Infrared Technology</h4>
+            <p>Designed to support recovery, energy, and stamina</p>
+          </div>
+
+            <div class="couple-trust-cert-card">
+            <span>✓</span>
+            <h4>Made in the USA</h4>
+            <p>Hand-crafted in our Arizona factory using foreign & domestic components</p>
+          </div>
+
+            <div class="couple-trust-cert-card">
+            <span>✓</span>
+            <h4>Customer Recommended</h4>
+            <p>95% of customers would recommend Bear to a Friend*</p>
+          </div>
+        </div>
+      </div>
+      <div class="section-disclaimer-message">
+        <p class="small-link dark">*Based on Bear Customer Survey data from April 2024</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+    .couple-trust-container {
+    max-width: 1440px;
+    padding: 80px;
+    margin: auto;
+}
+.couple-trust-header {
+    max-width: 768px;
+    margin: auto;
+    text-align: center;
+    padding: 0 45px;
+    margin-bottom: 50px;
+}
+.couple-trust-grid {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-direction: column;
+}
+.section-disclaimer-message p {
+    margin: 0;
+}
+.couple-trust-certifications {
+    width: 900px;
+    margin: auto;
+}
+.couple-trust-certifications h3{
+    text-align: center;
+    margin-bottom: 24px;
+}
+.couple-trust-cert-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+}
+.couple-trust-cert-card {
+    width: calc(33.99% - 25px);
+    background: rgba(255, 250, 245, 1);
+    border: 2px solid rgba(59, 130, 255, 1);
+    border-radius: 8px;
+    text-align: center;
+    padding: 20px;
+}
+.couple-trust-cert-card span {
+    background: rgba(59, 130, 255, 1);
+    width: 50px;
+    display: block;
+    height: 50px;
+    border-radius: 50%;
+    margin: auto;
+    text-align: center;
+    padding: 15px;
+    color: rgba(255, 255, 255, 1);
+    margin-bottom: 15px;
+}
+.couple-trust-cert-card h4 {
+    margin-bottom: 15px;
+}
+.couple-trust-cert-card p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 24px;
+}
+.couple-trust-header p {
+    font-size: 18px;
+    margin: 0;
+}
+@media only screen and (max-width: 1024px) {
+    .couple-trust-container{
+    padding: 40px;
+}
+.couple-trust-header {
+    padding: 0;
+    margin-bottom: 20px;
+}
+.couple-trust-grid {
+    flex-direction: column;
+    gap: 20px;
+}
+.couple-trust-certifications {
+    width: 100%;
+}
+.couple-trust-header p{
+    font-size: 16px;
+}
+}
+@media only screen and (max-width: 768px) {
+.couple-trust-container {
+    padding: 40px 20px;
+}
+.couple-trust-cert-card h4 {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+.couple-trust-cert-card p {
+    font-size: 14px;
+    line-height: 18px;
+}
+.couple-trust-cert-card {
+    padding: 20px 10px;
+    width: calc(50% - 10px);
+}
+.couple-trust-cert-grid {
+    gap: 20px;
+}
+.couple-trust-cert-card span {
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+}
+.section-disclaimer-message p{
+    font-size: 14px;
+}
+}
+</style>
+{% schema %}
+{
+  "name": "Couple Trust Section",
+  "tag": "section",
+  "class": "couple-trust-section",
+  "presets": [
+    {
+      "name": "Couple Trust Section",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

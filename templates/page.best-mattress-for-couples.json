@@ -1,0 +1,111 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "couples_page_hero_section_GzbxRY": {
+      "type": "couples-page-hero-section",
+      "name": "Hero Video Banner",
+      "settings": {}
+    },
+    "couple_text_container_fcxjgF": {
+      "type": "couple-text-container",
+      "name": "Couple Text Section",
+      "settings": {}
+    },
+    "couples_saying_section_qjRNFH": {
+      "type": "couples-saying-section",
+      "name": "Couple Saying Section",
+      "settings": {}
+    },
+    "couple_page_award_section_Xxy8BG": {
+      "type": "couple-page-award-section",
+      "name": "Couple Award Section",
+      "settings": {}
+    },
+    "couple_product_featured_UkkQdb": {
+      "type": "couple-product-featured",
+      "name": "Couple Featured Section",
+      "settings": {}
+    },
+    "couple_trust_section_VXK64k": {
+      "type": "couple-trust-section",
+      "name": "Couple Trust Section",
+      "settings": {}
+    },
+    "couple_page_faq_section_f8YzAh": {
+      "type": "couple-page-faq-section",
+      "blocks": {
+        "faqsection_KmeyQm": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "What makes Bear Mattress one of the best mattresses for sex?",
+            "faq_content": "Bear mattresses are consistently ranked among the best for sex thanks to their responsive bounce, cooling comfort, and edge-to-edge support. These qualities make movement easy, keep couples comfortable, and ensure stability across the entire surface."
+          }
+        },
+        "faqsection_G7qEwH": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Which Bear Mattress is best for couples?",
+            "faq_content": "The Bear Star Hybrid and Elite Hybrid are often highlighted as one of the best mattresses for couples. They both combine bounce and responsiveness with cooling technology and strong motion isolation, so intimacy and sleep are equally comfortable."
+          }
+        },
+        "faqsection_4jdzRQ": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Is Bear Mattress good for cooling during sex?",
+            "faq_content": "Yes. Bear has been named the Best Cooling Mattress for Sex by Men's Health. Its breathable foams and hybrid designs help regulate temperature, so couples stay comfortable even when things heat up."
+          }
+        },
+        "faqsection_4geQbj": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How does Bear compare to other mattresses for sex?",
+            "faq_content": "Unlike traditional foam beds that may trap heat or feel too soft, Bear mattresses strike the ideal balance of firm support, cooling, and responsiveness. That's why publications like Sleepopolis, Sleep Advisor, and Forbes consistently include Bear in their \"Best Mattress for Sex\" lists."
+          }
+        },
+        "faqsection_qjjNki": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Do Bear mattresses also support recovery and wellness?",
+            "faq_content": "Absolutely. Bear is built at the intersection of wellness, performance, and recovery. While they're great for intimacy, they're also designed to help your body recharge overnight—so you wake up with more energy for everything you do."
+          }
+        }
+      },
+      "block_order": [
+        "faqsection_KmeyQm",
+        "faqsection_G7qEwH",
+        "faqsection_4jdzRQ",
+        "faqsection_4geQbj",
+        "faqsection_qjjNki"
+      ],
+      "name": "Couple FAQ section",
+      "settings": {
+        "accordion_heading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right"
+      }
+    },
+    "couple_cta_section_tkaDnR": {
+      "type": "couple-cta-section",
+      "name": "Couple CTA Section",
+      "settings": {}
+    }
+  },
+  "order": [
+    "couples_page_hero_section_GzbxRY",
+    "couple_text_container_fcxjgF",
+    "couples_saying_section_qjRNFH",
+    "couple_page_award_section_Xxy8BG",
+    "couple_product_featured_UkkQdb",
+    "couple_trust_section_VXK64k",
+    "couple_page_faq_section_f8YzAh",
+    "couple_cta_section_tkaDnR"
+  ]
+}

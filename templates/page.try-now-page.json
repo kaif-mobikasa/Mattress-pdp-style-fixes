@@ -1,0 +1,477 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "Tnp-product-detail",
+      "blocks": {
+        "heading_awJXy7": {
+          "type": "heading",
+          "settings": {
+            "topic_heading": "Try Before You Buy"
+          }
+        },
+        "text_b34cif": {
+          "type": "text",
+          "settings": {
+            "topic_header": "Find the Mattress to Fit Your Needs",
+            "topic_header_color": "",
+            "detail_description": "With TryNow, you can shop with peace of mind. No more buyer's remorse—only satisfaction.",
+            "detail_description_text_color": "#000000"
+          }
+        },
+        "text_DLt98V": {
+          "type": "text",
+          "settings": {
+            "topic_header": "Try For 30 Days After Delivery",
+            "topic_header_color": "",
+            "detail_description": "Make informed purchasing decisions by experiencing the product firsthand. No more guesswork—try it before you commit.",
+            "detail_description_text_color": "#000000"
+          }
+        },
+        "text_GAmD7i": {
+          "type": "text",
+          "settings": {
+            "topic_header": "Only Pay When You Keep It",
+            "topic_header_color": "",
+            "detail_description": "Skip the hassle of upfront payments and return processes. TryNow makes shopping effortless and enjoyable.",
+            "detail_description_text_color": "#000000"
+          }
+        },
+        "button_PH9ThG": {
+          "type": "button",
+          "settings": {
+            "cta_link": "https://www.bearmattress.com/collections/mattresses",
+            "cta_text": "Try Before You Buy",
+            "button-background-color": "#000000",
+            "button-text-color": "#ffffff",
+            "button-border-color": "",
+            "use-shadow": true
+          }
+        }
+      },
+      "block_order": [
+        "heading_awJXy7",
+        "text_b34cif",
+        "text_DLt98V",
+        "text_GAmD7i",
+        "button_PH9ThG"
+      ],
+      "settings": {
+        "background-color": "#e7effc",
+        "detail_image": "shopify://shop_images/BearOriginal-Lifestyle-FrontHeroLayingAlt-2114x1189.jpg",
+        "section_header": "",
+        "detail_image_alt": "",
+        "orientation": "row",
+        "text-color": ""
+      }
+    },
+    "tnp_standard_content_f7pHtQ": {
+      "type": "Tnp-standard-content",
+      "settings": {
+        "toggle": true,
+        "background-color": "#f7f7f7",
+        "background-repeat": "no-repeat",
+        "heading-text-color": "#0c324c",
+        "text-color": "#0c324c",
+        "section_header": "Say goodbye to the stress of mattress shopping and hello to hibernation-caliber sleep.",
+        "section_rich_text": "",
+        "section_link": "",
+        "image_pos_toggle": false,
+        "padding-top": "pt--medium",
+        "padding-bottom": "pb--medium",
+        "highlighted_text": ""
+      }
+    },
+    "tnp_staggered_content_gKKYjw": {
+      "type": "Tnp-staggered-content",
+      "blocks": {
+        "text_FQhHdN": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/EliteHybrid-Lifestyle-SpinalAlign-CloseCrop.jpg?v=1724793832",
+            "fallbackImageText": "spine alignment and support",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Unmatched Comfort and Quality",
+            "detail_description_text_color": "",
+            "detail_description": "From the innovative cooling technology that regulates your body temperature to the targeted support system that alleviates pressure points, every aspect of our mattresses are engineered to enhance your sleep experience.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_cfab4y": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Lifestyle-wBedding-Couple-236.jpg?v=1723141334",
+            "fallbackImageText": "Couple relaxing in bed",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "GREENGUARD Gold Certified",
+            "detail_description_text_color": "",
+            "detail_description": "All Bear mattresses are certified for low emissions and meets some of the world’s most rigorous, third-party emissions standards for chemical exposure and pollutants, such as volatile organic compounds (VOCs), formaldehyde and phthalates.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_n7RkHF": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/products/OriginalHybrid-CoverWithHand-1920x1080.jpg?v=1665685331",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Fiberglass-Free",
+            "detail_description_text_color": "",
+            "detail_description": "All Bear mattresses are made 100% fiberglass-free unlike many other big mattress brands. Rest easy knowing your health will never be at risk sleeping on a Bear mattress.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_FQhHdN",
+        "text_cfab4y",
+        "text_n7RkHF"
+      ],
+      "settings": {
+        "background-color": "",
+        "staggered_heading_tnp": "Bear Sleep is the Best Sleep"
+      }
+    },
+    "tnp_collection_section_B6NHpp": {
+      "type": "Tnp-collection-section",
+      "settings": {
+        "head-con": "",
+        "subhead-con": "",
+        "grid_width_large": "large--one-half",
+        "grid_width_medium": "medium--one-whole",
+        "grid_width_small": "small--one-whole",
+        "show_section_title": true,
+        "grid_background_option": false,
+        "grid_background_color": "rgba(0,0,0,0)",
+        "grid_styling_option": true,
+        "banner_option": false,
+        "banner_option_alignment": "top",
+        "product_title_position": "before",
+        "product_title_alignment": "text-center",
+        "product_linkable": false,
+        "product_description_alignment": "text-center",
+        "product_specification_option": false,
+        "price_option": false,
+        "price_option_alignment": "text-center",
+        "discount_price_option": false,
+        "discount_price_display": "inline",
+        "discount_price_text_option": false,
+        "discount_price_text_alignment": "text-center",
+        "affirm_option": false,
+        "shop_button_option": false,
+        "shop_button_display": "inline",
+        "field_before_button_option": false,
+        "field_under_button_option": false
+      }
+    },
+    "tnp_simple_grid_prtpLN": {
+      "type": "Tnp-simple-grid",
+      "blocks": {
+        "text_idqqzn": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/NapLab-ElitePDPUpdate.png",
+            "title": "Best Hybrid Mattress",
+            "description": "NapLab"
+          }
+        },
+        "text_MMAGYV": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/EliteHybrid-EsquirePDP.png",
+            "title": "2023 Editor's Pick",
+            "description": "Esquire"
+          }
+        },
+        "text_fFJf38": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/2023_GH_Bedding_Awards.png",
+            "title": "Best Bedding Awards 2023",
+            "description": "Good Housekeeping"
+          }
+        },
+        "text_NBt8HX": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/WiredPDP_EliteHybrid.png",
+            "title": "Best Overall for Side-Sleepers 2023",
+            "description": "Wired Magazine"
+          }
+        }
+      },
+      "block_order": [
+        "text_idqqzn",
+        "text_MMAGYV",
+        "text_fFJf38",
+        "text_NBt8HX"
+      ],
+      "settings": {
+        "title": "",
+        "toggle": true,
+        "background-color": "#ffffff",
+        "text-color": "#000000",
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small"
+      }
+    },
+    "tnp_benefits_detail_bPHnYP": {
+      "type": "Tnp-Benefits-Detail",
+      "blocks": {
+        "text_KRp7ff": {
+          "type": "text",
+          "settings": {
+            "topic_header": "Back Pain Relief",
+            "topic_header_color": "",
+            "topic_icon": "shopify://shop_images/right-border-rule-green.png",
+            "css_vartical": true,
+            "detail_description": "4 out of 5 of our customers who suffer from back pain reported that they saw a significant improvement in pain relief after buying a bear mattress.",
+            "detail_description_text_color": ""
+          }
+        },
+        "text_PJFtBN": {
+          "type": "text",
+          "settings": {
+            "topic_header": "Sleep Quality Improvement",
+            "topic_header_color": "",
+            "topic_icon": "shopify://shop_images/right-border-rule-green.png",
+            "css_vartical": true,
+            "detail_description": "Bear customers reporting a significant improvement in their sleep quality after buying a bear mattress. On average, they rated their sleep quality a 5/10 before buying a bear mattress, and rated their sleep quality a 8/10 after buying Bear",
+            "detail_description_text_color": ""
+          }
+        },
+        "text_VPx8Ec": {
+          "type": "text",
+          "settings": {
+            "topic_header": "Customer Satisfaction",
+            "topic_header_color": "",
+            "topic_icon": "shopify://shop_images/right-border-rule-green.png",
+            "css_vartical": true,
+            "detail_description": "87% of Bear customers reported that they were satisfied with their purchase",
+            "detail_description_text_color": ""
+          }
+        },
+        "text_dFdXhL": {
+          "type": "text",
+          "settings": {
+            "topic_header": "Highly Recommended",
+            "topic_header_color": "",
+            "topic_icon": "shopify://shop_images/right-border-rule-green.png",
+            "css_vartical": true,
+            "detail_description": "95% of our customers report that they would recommend Bear to a friend.",
+            "detail_description_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_KRp7ff",
+        "text_PJFtBN",
+        "text_VPx8Ec",
+        "text_dFdXhL"
+      ],
+      "settings": {
+        "background-color": "",
+        "section_header": "Why Choose a Bear Mattress?",
+        "text-color": ""
+      }
+    },
+    "shipping_standard_content_2_AqdcLa": {
+      "type": "shipping-standard-content-2",
+      "blocks": {
+        "button_i6Ca6n": {
+          "type": "button",
+          "settings": {
+            "cta_link": "https://www.bearmattress.com/collections/mattresses",
+            "new_tab": false,
+            "cta_text": "SHOP ALL MATTRESSES",
+            "button-background-color": "#000000",
+            "button-text-color": "",
+            "button-border-color": "",
+            "use-shadow": true
+          }
+        }
+      },
+      "block_order": [
+        "button_i6Ca6n"
+      ],
+      "settings": {
+        "toggle": true,
+        "background-color": "",
+        "background-repeat": "no-repeat",
+        "heading-text-color": "",
+        "text-color": "",
+        "section_header": "Shop with TryNow",
+        "section_rich_text": "",
+        "section_link": "shopify://collections/mattresses",
+        "image_pos_toggle": false,
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small",
+        "highlighted_text": ""
+      }
+    },
+    "tnp_life_style_grid_QKaAiF": {
+      "type": "Tnp-life-style-grid",
+      "blocks": {
+        "text_tbxVma": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Truck_Light_b48b3be5-516c-48d4-810a-372290de5a50.png",
+            "main_image_alt": "",
+            "title": "Factory Direct from Arizona",
+            "text": "Bear mattresses are assembled in our Arizona factory, then shipped directly to your home to ensure premium craftsmanship and they meet the highest quality standards."
+          }
+        },
+        "text_k83WAQ": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Leaf_Light_8dd692ea-4489-4683-99e8-de5dc6f5db1b.png",
+            "main_image_alt": "",
+            "title": "Top Tier Clean Materials",
+            "text": "Rest assured that Bear mattresses meet the highest standards for safety and quality. They are fiberglass free and made with CertiPUR-US® certified foam that is free from harmful chemicals and toxins."
+          }
+        },
+        "text_qmytBb": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Side_Sleeper.png",
+            "main_image_alt": "",
+            "title": "Best-In-Class Comfort",
+            "text": "Bear mattresses are engineered with lumbar support coils and advanced technology to provide comfort and support for all positions. Experience luxurious, refreshing sleep like none other."
+          }
+        }
+      },
+      "block_order": [
+        "text_tbxVma",
+        "text_k83WAQ",
+        "text_qmytBb"
+      ],
+      "settings": {
+        "background-color": "",
+        "text-color": "",
+        "header": "Elevate Your Sleep Experience",
+        "desktop_background_image": "shopify://shop_images/TLG-0119-Woman-Tablet-desktop.jpg",
+        "mobile_background_image": "shopify://shop_images/TLG-0119-Woman-Tablet-mobile_42e4ed33-2f2b-4670-900e-e5e144b12997.jpg",
+        "highlighted_text": ""
+      }
+    },
+    "tnp_faq_component_hyQERn": {
+      "type": "Tnp-faq-component",
+      "blocks": {
+        "faqsection_Hx7UFW": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How does TryNow work?",
+            "faq_content": "Choose a mattress to try for 30 days. You'll see an authorization on your card, but you'll only pay if you keep the mattress.Your trial starts when your items arrive, and returns are easy if you're not satisfied.\n\nIf you're not happy with your bear mattress, initiate a return on day 30 by emailing returns@bearmattress.com."
+          }
+        },
+        "faqsection_BPrU8R": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Can I use a discount with a TryNow order?",
+            "faq_content": "Yes! Valid discount offers apply to both traditional and TryNow purchases. At this time, TryNow purchases are not compatible with our 50% off adjustable bed deal."
+          }
+        },
+        "faqsection_7xqy4V": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "When does my trial period start?",
+            "faq_content": "TryNow tracks the package and starts the trial upon delivery, at which point you'll receive a notification from TryNow. Note: if your order is shipped in multiple packages your Trial will start when the first package is delivered; you can also extend your trial by emailing our customer experience team to request an extension."
+          }
+        },
+        "faqsection_ikq8Qq": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How do I return the mattress if I do not want to purchase?",
+            "faq_content": "Email our customer support team at returns@bearmattress.com. They will work with you to schedule a pickup."
+          }
+        },
+        "faqsection_fjEGPQ": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "My trial ended and I was charged but now I want to return something -- is this still possible?",
+            "faq_content": "You can return mattresses according to our normal return policy and 120-Night mattress trial! You can follow our standard returns and refund policy."
+          }
+        },
+        "faqsection_JFeTnr": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Why does TryNow place an authorization on my credit card?",
+            "faq_content": "Similar to a hotel or rental car company, TryNow authorizes your card to ensure you have the funds available. When you checkout, an authorization for the full amount of your order is placed on your card to reserve funds if you choose to keep your items. An authorization is not the same as a charge in that our systems are strictly ensuring that the card that was provided at checkout is both valid and has the appropriate funds available to cover the cost of any items kept in the future."
+          }
+        },
+        "faqsection_NnR4iq": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "I thought TryNow offered a free trial but I see a charge on my card -- can you help me understand?",
+            "faq_content": "TryNow will not charge you for any items until the end of your trial. We do place an authorization on your card for the total amount of your order. This is how we ensure that funds can be captured for items you keep -- it’s just like a hold that hotels or rideshare apps use, and it helps protect us against fraud. The way authorizations display on your statement varies by bank. Typically, authorizations are labeled as “pending” or they will not have a date associated with the charge, indicating that the charge has not yet been posted."
+          }
+        },
+        "faqsection_FyWfQP": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "When will the authorization come off of my card?",
+            "faq_content": "If you keep the mattress that you tried, you will be charged the day after your trial ends and there will no longer be a pending authorization on your card."
+          }
+        }
+      },
+      "block_order": [
+        "faqsection_Hx7UFW",
+        "faqsection_BPrU8R",
+        "faqsection_7xqy4V",
+        "faqsection_ikq8Qq",
+        "faqsection_fjEGPQ",
+        "faqsection_JFeTnr",
+        "faqsection_NnR4iq",
+        "faqsection_FyWfQP"
+      ],
+      "settings": {
+        "accordion_heading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "tnp_standard_content_f7pHtQ",
+    "tnp_staggered_content_gKKYjw",
+    "tnp_collection_section_B6NHpp",
+    "tnp_simple_grid_prtpLN",
+    "tnp_benefits_detail_bPHnYP",
+    "shipping_standard_content_2_AqdcLa",
+    "tnp_life_style_grid_QKaAiF",
+    "tnp_faq_component_hyQERn"
+  ]
+}

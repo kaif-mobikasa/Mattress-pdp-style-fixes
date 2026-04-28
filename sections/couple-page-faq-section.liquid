@@ -1,0 +1,142 @@
+<div class="container couple-faq-container">
+  <div class="faq-section">
+    {% if page.type == 'products' %}
+      <h2 class="pfeatures-title">Top {{ product.title }} Questions</h2>
+    {% else %}
+      <h2 class="pfeatures-title">FAQ: Best Mattress for Sex</h2>
+    {% endif %}
+
+    {% for block in section.blocks %}
+      <div class="accordion {% if section.settings.data_view_type == 'list' %}static-has-type-list{% else %}static-has-type-accordion static-style-icon static-has-icon-{{settings.data_view_icon_position}}{% endif %}">
+        <div class="accordion-section">
+          {% if section.settings.data_view_type == 'list' %}
+            <span class="accordion-section-title" style="color: {{section.settings.accordion_heading_color}}">
+              {{- block.settings.faq_heading -}}
+            </span>
+          {% else %}
+            <a
+              class="accordion-section-title {% if section.settings.data_view_type == 'accordion' and forloop.index == 1 %}active{% endif %}"
+              style="color: {{section.settings.accordion_heading_color}}"
+              href="javascript:void()"
+              data-href="#accordion-{{forloop.index}}"
+            >
+              {{- block.settings.faq_heading -}}
+            </a>
+          {% endif %}
+
+          <div
+            id="accordion-{{forloop.index}}"
+            class="accordion-section-content {% if section.settings.data_view_type == 'accordion' and forloop.index == 1 %}open{% endif %}"
+          >
+            <p>{{ block.settings.faq_content }}</p>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+    .container.couple-faq-container {
+    background: transparent;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+.container.couple-faq-container .faq-section {
+    max-width: 48rem;
+}
+.container.couple-faq-container .accordion {
+    background: rgba(217, 231, 255, 0.3);
+    border: 1px solid rgba(208, 213, 221, 1);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    padding: 16px;
+}
+.container.couple-faq-container .accordion-section {
+    padding: 0;
+}
+.container.couple-faq-container .accordion-section-content p{
+    margin-bottom: 0;
+    font-size: 18px;
+}
+.container.couple-faq-container a.accordion-section-title {
+    font-size: 22px;
+}
+.container.couple-faq-container .container.couple-faq-container .accordion-section-content p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+.container.couple-faq-container h2.pfeatures-title {
+    font-size: 28px;
+}
+@media only screen and (max-width: 1024px) {
+.container.couple-faq-container {
+    padding: 0 4px;
+}
+.container.couple-faq-container .faq-section h2{
+font-size: 22px;
+}
+.container.couple-faq-container a.accordion-section-title {
+    font-size: 18px;
+}
+.container.couple-faq-container .accordion-section-content p {
+    font-size: 16px;
+}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Couple FAQ section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "accordion_heading_color",
+      "label": "Accordion heading color"
+    },
+    {
+      "type": "select",
+      "id": "data_view_type",
+      "options": [
+        { "value": "list", "label": "List" },
+        { "value": "accordion", "label": "Accordion" }
+      ],
+      "default": "list",
+      "label": "Content type"
+    },
+    {
+      "type": "select",
+      "id": "data_view_icon_position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left",
+      "label": "Icon position"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faqsection",
+      "name": "Faq section",
+      "settings": [
+        {
+          "id": "faq_heading",
+          "type": "text",
+          "label": "FAQ heading"
+        },
+        {
+          "id": "faq_content",
+          "type": "textarea",
+          "label": "FAQ content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Couple FAQ section"
+    }
+  ]
+}
+{% endschema %}

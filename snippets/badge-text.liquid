@@ -1,0 +1,11 @@
+{% comment %}
+  Badge Text Snippet
+  Renders a badge element with customizable class and content
+  Usage:
+    {% render 'badge-text', data: 'Badge Text', custom_class: 'optional-class' %}
+  Parameters:
+    - data: The text content to display in the badge
+    - custom_class: Optional CSS class to customize the badge styling
+{% endcomment %}
+
+<div class="Media__Badge {{  custom_class }}">{{ data }}</div>

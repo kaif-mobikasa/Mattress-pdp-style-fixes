@@ -1,0 +1,119 @@
+
+<section
+  class="icongrid cs-has-columns"
+  data-section-id="{{ section.id }}"
+  style="background-color: {{section.settings.background_color}}; color: {{section.settings.text_color}};"
+>
+  {% if product.description.size > 0 %}
+    <div class="icongrid-row icongrid-wrap"> {% comment %} Opening the div wrapper {% endcomment %}
+      <div class="icongrid-description">{{ product.description }}</div>
+  {% endif %}
+
+  <div class="icongrid-wrap">
+    <ul class="icongrid-list">
+      {% for block in section.blocks %}
+        <li class="icongrid-item">
+          {% if block.settings.icon_svg == blank %}
+            {% assign icon_image = block.settings.icon | image_url %}
+          {% else %}
+            {% assign icon_image = block.settings.icon_svg | file_url %}
+          {% endif %}
+          <img
+            data-src="{{ icon_image }}"
+            class="lazyload icongrid-item__image {{ block.settings.icon_size }}"
+            alt="{{ block.settings.icon_alt }}"
+          >
+          <p class="icongrid-item__text">{{ block.settings.text }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  {% if section.settings.highlighted_text.size > 0 %}
+    <div class="highlighted-text">{{ section.settings.highlighted_text }}</div>
+  {% endif %}
+  {% if product.description.size > 0 %}
+    </div> {% comment %} Closing the div wrapper {% endcomment %}
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Product Overview",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "text",
+      "id": "highlighted_text",
+      "label": "Footnote Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "grid_item",
+      "name": "Grid Item",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "icon_alt",
+          "label": "Alt text"
+        },
+        {
+          "type": "text",
+          "id": "icon_svg",
+          "label": "SVG File Name"
+        },
+        {
+          "type": "select",
+          "id": "icon_size",
+          "label": "Icon Size",
+          "options": [
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            }
+          ],
+          "default": "medium"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Icon Label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Overview"
+    }
+  ]
+}
+{% endschema %}

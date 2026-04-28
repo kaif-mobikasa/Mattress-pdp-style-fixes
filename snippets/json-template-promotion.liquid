@@ -1,0 +1,5 @@
+{% if section.settings.discount_text != blank %}
+<div style="{% if section.settings.text_color %}color: {{section.settings.text_color}};{% endif %}
+{% if section.settings.background_color %}background-color: {{section.settings.background_color}};{% endif %}"
+class="promo-txt promo-bg using-section-data">{{section.settings.discount_text}}</div>
+{% endif %}

@@ -1,0 +1,130 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "sitemap_page_header": {
+      "type": "standard-content",
+      "blocks": {
+        "standard_heading_kymmRf": {
+          "type": "standard_heading",
+          "settings": {
+            "heading_text": "Sitemap"
+          }
+        },
+        "standard_text_4pm4FU": {
+          "type": "standard_text",
+          "settings": {
+            "standard_text": "<p>Browse Bear products, guides, and support resources.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "standard_heading_kymmRf",
+        "standard_text_4pm4FU"
+      ],
+      "name": "Basic Standard Content",
+      "settings": {
+        "text_color": "#2a2a2a",
+        "text_alignment": "center",
+        "image_alignment": "left"
+      }
+    },
+    "sitemap_content": {
+      "type": "sitemap-content-section",
+      "blocks": {
+        "mattress_links": {
+          "type": "link_list",
+          "settings": {
+            "heading_text": "Shop Mattresses",
+            "description_text": "Bear mattresses are all made in our arizona factory and are fiberglass free.",
+            "links_menu": "sitemap-mattresses"
+          }
+        },
+        "bed_bases_links": {
+          "type": "link_list",
+          "settings": {
+            "heading_text": "Shop Bed Bases",
+            "description_text": "Find the perfect bed base for your needs.",
+            "links_menu": "sitemap-bed-bases"
+          }
+        },
+        "accessories_links": {
+          "type": "link_list",
+          "settings": {
+            "heading_text": "Shop Accessories",
+            "description_text": "Find the perfect accessories for your needs.",
+            "links_menu": "sitemap-accessories"
+          }
+        },
+        "deals_links": {
+          "type": "link_list",
+          "settings": {
+            "heading_text": "Deals",
+            "description_text": "Get special deals on select bear mattress products.",
+            "links_menu": "sitemap-deals"
+          }
+        },
+        "blog_links": {
+          "type": "blog_list",
+          "settings": {
+            "heading_text": "Blog",
+            "description_text": "All of the information you need to make an informed mattress buying decision",
+            "blog_links": "sitemap-blog"
+          }
+        },
+        "support_links": {
+          "type": "link_list",
+          "settings": {
+            "heading_text": "Support",
+            "description_text": "Find support resources for your bear mattress products.",
+            "links_menu": "sitemap-support"
+          }
+        },
+        "company_links": {
+          "type": "link_list",
+          "settings": {
+            "heading_text": "About Bear",
+            "description_text": "Learn more about bear and our mission.",
+            "links_menu": "sitemap-company"
+          }
+        }
+      },
+      "block_order": [
+        "mattress_links",
+        "bed_bases_links",
+        "accessories_links",
+        "deals_links",
+        "blog_links",
+        "support_links",
+        "company_links"
+      ],
+      "name": "Sitemap Content",
+      "settings": {}
+    },
+    "sitemap_structured_data": {
+      "type": "sitemap-structured-data",
+      "name": "Sitemap Structured Data",
+      "settings": {
+        "mattresses_menu": "sitemap-mattresses",
+        "bed_bases_menu": "sitemap-bed-bases",
+        "accessories_menu": "sitemap-accessories",
+        "deals_menu": "sitemap-deals",
+        "blog_menu": "sitemap-blog",
+        "support_menu": "sitemap-support",
+        "about_menu": "sitemap-company"
+      }
+    }
+  },
+  "order": [
+    "sitemap_page_header",
+    "sitemap_content",
+    "sitemap_structured_data"
+  ]
+}

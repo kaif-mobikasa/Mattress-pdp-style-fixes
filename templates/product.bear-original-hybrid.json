@@ -1,0 +1,739 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "Mattress-Product-BuyBox",
+      "blocks": {
+        "trynow_try_before_you_buy_trynow_cta_button_bzeAqq": {
+          "type": "shopify://apps/trynow-try-before-you-buy/blocks/trynow-cta-button/4c8ee11a-0e2d-4d12-800e-b312601aebc7",
+          "settings": {
+            "button_title": "Try Before You Buy",
+            "cta_button_custom_css": "",
+            "button_classes": "",
+            "button_margin": "0px 0px 5px 0px",
+            "description": "Try at home for [trial_period] days",
+            "description_font_size": 12,
+            "description_color": "#000000",
+            "view_collection_text": "View TryNow collection",
+            "collection": "",
+            "add_to_cart_container_selector": "",
+            "gated_toggle_font_size": 12,
+            "gated_toggle_size": 0.7,
+            "autoposition": false
+          }
+        }
+      },
+      "block_order": [
+        "trynow_try_before_you_buy_trynow_cta_button_bzeAqq"
+      ],
+      "custom_css": [],
+      "settings": {
+        "background_color": "#1e64dc",
+        "text_color": "#ffffff",
+        "discount_text": "30% OFF – CODE: SUMMER",
+        "hide_add_on_desktop": false,
+        "hide_add_on_mobile": true
+      }
+    },
+    "tnp_pdp_icon_grid_hDgic9": {
+      "type": "Tnp-pdp-icon-grid",
+      "blocks": {
+        "text_XFG7VB": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Moon_Light.png",
+            "icon_alt": "",
+            "icon-svg": "",
+            "icon-size": "large",
+            "text": "120-Night Sleep Trial"
+          }
+        },
+        "text_LC4YrM": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Ribbon_Light_6a9103b4-c771-4797-a726-df1c097ebd16.png",
+            "icon_alt": "",
+            "icon-svg": "",
+            "icon-size": "large",
+            "text": "Limited Lifetime Warranty"
+          }
+        },
+        "text_jJCj4W": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Truck_Light_e94d4aa0-65c6-4723-9b6f-2c71d3f91fb0.png",
+            "icon_alt": "",
+            "icon-svg": "",
+            "icon-size": "large",
+            "text": "Free Shipping"
+          }
+        },
+        "text_DNnQcd": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Leaf_Light_703c9922-472d-49fc-a21c-1fb6354a42af.png",
+            "icon_alt": "",
+            "icon-svg": "",
+            "icon-size": "large",
+            "text": "GREENGUARD Gold Certified"
+          }
+        }
+      },
+      "block_order": [
+        "text_XFG7VB",
+        "text_LC4YrM",
+        "text_jJCj4W",
+        "text_DNnQcd"
+      ],
+      "settings": {
+        "toggle": true,
+        "background-color": "",
+        "text-color": "",
+        "highlighted_text": ""
+      }
+    },
+    "exploded_view_section_p4bFdE": {
+      "type": "exploded-view-section",
+      "name": "Mattress Exploded View",
+      "settings": {
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "m_padding_top": 20,
+        "m_padding_bottom": 20,
+        "background_color": ""
+      }
+    },
+    "tnp_staggered_content_fFChC4": {
+      "type": "Tnp-staggered-content",
+      "blocks": {
+        "text_7MkeUm": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Elite-SweetSpot.png?v=1663965201",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Bear Original Hybrid Firmness Rating",
+            "detail_description_text_color": "",
+            "detail_description": "We’ve done our research; over 80% of sleepers prefer a mattress that rates between 5 and 7. The Elite Hybrid has three different firmness options to choose from; Soft (Plushest Option) is rated as 5, Medium (Most Popular) is rated as 6, and Firm (Best for Heavier Sleepers) is rated a 7. Each rating is on a scale of 1 to 10, where 10 is the most firm.Read more about mattress firmness in Bear’s firmness guide.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_7MkeUm"
+      ],
+      "name": "Tnp Staggered Detail",
+      "settings": {
+        "background-color": "",
+        "staggered_heading_tnp": "",
+        "staggered_firmness_section": true
+      }
+    },
+    "dynamic_mattress_specs_section_pDNiMT": {
+      "type": "dynamic-mattress-specs-section",
+      "name": "Mattreaa Specs Section",
+      "settings": {
+        "section_title": ""
+      }
+    },
+    "tnp_section_publications_4WbBfW": {
+      "type": "Tnp-section-publications",
+      "blocks": {
+        "text_mwV3CQ": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "Green-Icon-CertiPUR-US.png?v=1619028543",
+            "svg_main_width": "115",
+            "svg_main_height": "",
+            "message": "CertiPUR-US Certified Foams",
+            "svg_main_alt": "CertiPUR-US Certified Foams"
+          }
+        },
+        "text_rx6JUa": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "ArizonaFactoryPadding.png?v=1688760376",
+            "svg_main_width": "115",
+            "svg_main_height": "",
+            "message": "Ships Directly<br>from our U.S.Factory",
+            "svg_main_alt": "Ships Directly from our U.S. Factory"
+          }
+        },
+        "text_y7HM3C": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "Green-Icon-Greenguard_Gold.png?v=1619028542",
+            "svg_main_width": "115",
+            "svg_main_height": "",
+            "message": "GREENGUARD Gold Certified",
+            "svg_main_alt": "GREENGUARD Gold Certified"
+          }
+        },
+        "text_Gy8AEi": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "svg_main_image": "Green-Icon-Minerals.png?v=1619028543",
+            "svg_main_width": "115",
+            "svg_main_height": "",
+            "message": "Sleep Recovery Technology™  Made from Natural Minerals",
+            "svg_main_alt": "Sleep Recovery Technology™ Made from Natural Minerals"
+          }
+        },
+        "text_pXTYGK": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "Green-Icon-No-Fiberglass.png?v=1622655880",
+            "svg_main_width": "",
+            "svg_main_height": "",
+            "message": "Fiberglass-Free<br>Fire Barrier",
+            "svg_main_alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_mwV3CQ",
+        "text_rx6JUa",
+        "text_y7HM3C",
+        "text_Gy8AEi",
+        "text_pXTYGK"
+      ],
+      "settings": {
+        "toggle": true,
+        "title": "Non-Toxic, Certified Clean and Assembled in America",
+        "text-color": "",
+        "background-color": ""
+      }
+    },
+    "tnp_simple_grid_kDHEiw": {
+      "type": "Tnp-simple-grid",
+      "blocks": {
+        "text_gyYHUy": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/SleepFoundation-StomachSleepers_4ddc1435-480e-4700-a1cc-49a5ace0d251.jpg",
+            "title": "Best Pressure Relief for Stomach Sleepers",
+            "description": "Sleep Foundation"
+          }
+        },
+        "text_n97ywQ": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Sleepopolis-BackPain.jpg",
+            "title": "Best Memory Foam Mattress for Back Pain",
+            "description": "Sleepopolis"
+          }
+        },
+        "text_dceGNW": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/SleepFoundation-BestValueGelMattress.jpg",
+            "title": "Best Value Gel Mattress",
+            "description": "Sleep Foundation"
+          }
+        }
+      },
+      "block_order": [
+        "text_gyYHUy",
+        "text_n97ywQ",
+        "text_dceGNW"
+      ],
+      "settings": {
+        "title": "What The Experts Are Saying",
+        "toggle": true,
+        "background-color": "#ffffff",
+        "text-color": "#2a2a2a",
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small"
+      }
+    },
+    "tnp_pdp_imageblockcontent_dfkNGN": {
+      "type": "Tnp-pdp-imageblockcontent",
+      "settings": {
+        "featured_bm_image": "shopify://shop_images/ProHybrid-FoamLayers-MobileSideLayers-970x514.jpg",
+        "tab_image": "shopify://shop_images/ProHybrid-FoamLayers-TabletSideLayers-1474x618.jpg",
+        "mob_image": "shopify://shop_images/ProHybrid-FoamLayers-FeaturesSection-1947x1094.jpg",
+        "textarea_measurement_bm": "<ol>\n    <li>Breathable Quilt Cover\n        <span class=\"caption\">\n             made to be naturally soft, long-lasting and breathable.\n </span>\n<br>\nAdd Celliant Pillow Top Cover (optional) <span class=\"caption\"> with Sleep Recovery Technology™ to regulate body temperature and promote recovery and well-being.</span>\n    </li>\n    <li>Cooling Gel Memory Foam \n        <span class=\"caption\"> draws away unwanted body heat and provides improved spinal alignment for a more comfortable sleep.\n        </span>\n    </li>\n    <li>Bear Dynamic Foam\n        <span class=\"caption\">\n           offers balanced support and deeper compression for better pressure relief.\n        </span>\n    </li>\n    <li> Full Individually Encased Coils plus Perimeter Edge Support\n        <span class=\"caption\">\n           allow for exceptional reactivity and motion isolation, minimizing sleep disturbance.\n \n        </span>\n    </li>\n   \n</ol>\n<h5><a class=\"btn btn-white shadow\" href=\"/pages/compare\">Compare Features</a></h5>",
+        "bottom_text": "Looking for a specific firmness? Check out our firmness guide.",
+        "bottom_link": "/pages/firmness-guide"
+      }
+    },
+    "feature_comparison_HzMThr": {
+      "type": "feature-comparison",
+      "name": "Feature Comparison",
+      "settings": {
+        "section_padding_top": 40,
+        "section_padding_bottom": 40
+      }
+    },
+    "tnp_staggered_content_4X3Gra": {
+      "type": "Tnp-staggered-content",
+      "blocks": {
+        "text_yLQFb9": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Bear-Elite-Celliant-Closeup.jpg?v=1751308866",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Restorative Rest with Sleep Recovery Technology™",
+            "detail_description_text_color": "",
+            "detail_description": "Upgrade to our CELLIANT Infused Cover for advanced cooling and overnight recovery. Bio-responsive fibers transform body heat to infrared energy, offering passive support for active lifestyles. CELLIANT helps you:",
+            "misc_text_color": "",
+            "detail_misc_text": "Regulate temperature|Recover quicker from physical activity|*Fall asleep faster and stay asleep longer*",
+            "detail_disclaimer_text": "<p>*Source: CELLIANT Pilot Sleep Study Dr. Marcel Hungs & Dr. Annabel Wang, University of California - Irvine Medical Center, 2010. Results not achieved by all subjects in the study. Further studies are warranted before drawing conclusions as to CELLIANT® sleep benefits.</p>",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_DY4kFU": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/ProHybrid-Lifestyle-SleepingCloseup-2029x1522_9f2ca0d1-7058-45db-abc2-8976f96342db.jpg?v=1678129988",
+            "fallbackImageText": "Close up of person sleeping on the Pro Hybrid",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Hot Sleepers Take Comfort",
+            "detail_description_text_color": "",
+            "detail_description": "The combination of cooling gel memory foam and individually encased coils offers heat absorption with greater airflow to combat those hot nights.",
+            "misc_text_color": "",
+            "detail_misc_text": "Reduces trapped body heat while you sleep",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_zqenD9": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/ProHybrid-Lifestyle-AngleOverhead-1967x1475_0f859dd3-c1c8-4652-9399-7967eca47093.jpg?v=1678129996",
+            "fallbackImageText": "Person lounging on their side on the Pro Hybrid mattress",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Adapts to Your Shape and Sleep Position",
+            "detail_description_text_color": "",
+            "detail_description": "Our responsive and supportive foams contour to your body's shape. Keep the pressure off of your back, hips and shoulder in any sleep position.",
+            "misc_text_color": "",
+            "detail_misc_text": "Feel supported no matter how you sleep",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_pa4xTw": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/ProHybrid-FoamLayers-CornerAirflow-1859x1394.jpg?v=1674772064",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Sleep Just Right",
+            "detail_description_text_color": "",
+            "detail_description": "The 6” individually encased coils allow for more airflow than foam, and can help with overheating while you sleep.",
+            "misc_text_color": "",
+            "detail_misc_text": "Keeping your comfort right and your nights cool",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_yLQFb9",
+        "text_DY4kFU",
+        "text_zqenD9",
+        "text_pa4xTw"
+      ],
+      "settings": {
+        "background-color": "",
+        "staggered_heading_tnp": "Great Cooling with Deep Support at an Affordable Price",
+        "staggered_firmness_section": false
+      }
+    },
+    "tnp_staggered_content_VCeBHK": {
+      "type": "Tnp-staggered-content",
+      "blocks": {
+        "text_w6KcPQ": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/GREENGUARD-Mom-Kid-Pro-2.jpg?v=1619102107",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "GREENGUARD Gold Certified",
+            "detail_description_text_color": "",
+            "detail_description": "The Pro Hybrid mattress is <a href=\"https://www.bearmattress.com/blogs/news/what-do-greenguard-gold-and-certipur-us-mattress-certifications-mean\">GREENGUARD Gold Certified</a> by UL for low emissions. It is scientifically proven to meet some of the world’s most rigorous, third-party emissions standards for chemical exposure and pollutants, such as volatile organic compounds (VOCs), formaldehyde and phthalates.",
+            "misc_text_color": "",
+            "detail_misc_text": "Less harsh chemicals, for a cleaner sleep",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_w6KcPQ"
+      ],
+      "settings": {
+        "background-color": "",
+        "staggered_heading_tnp": "",
+        "staggered_firmness_section": false
+      }
+    },
+    "review_section_rT7fEQ": {
+      "type": "review-section",
+      "settings": {}
+    },
+    "tnp_pdp_accordion_czgbV9": {
+      "type": "Tnp-pdp-accordion",
+      "blocks": {
+        "measurementgrid_XWg7hg": {
+          "type": "measurementgrid",
+          "settings": {
+            "title_heading": "Measurements & Dimensions",
+            "title_subheading": "<span class=\"fine-print dark\">W x L x H</span>",
+            "size_name_1": "Queen",
+            "block_dimension_1": "60\" x 80\" x 10\"",
+            "weight_dimension_1": "70 lbs.",
+            "size_name_2": "King",
+            "block_dimension_2": "76\" x 80\" x 10\"",
+            "weight_dimension_2": "90 lbs.",
+            "size_name_3": "Cal King",
+            "block_dimension_3": "72\" x 84\" x 10\"",
+            "weight_dimension_3": "90 lbs.",
+            "size_name_4": "Full",
+            "block_dimension_4": "54\" x 75\" x 10\"",
+            "weight_dimension_4": "60 lbs.",
+            "size_name_5": "Twin",
+            "block_dimension_5": "38\" x 75\" x 10\"",
+            "weight_dimension_5": "50 lbs.",
+            "size_name_6": "Twin XL",
+            "block_dimension_6": "38\" x 80\" x 10\"",
+            "weight_dimension_6": "50 lbs.",
+            "size_name_7": "Split King",
+            "block_dimension_7": "76\" x 80\" x 10\"",
+            "weight_dimension_7": "2 x 50 lbs.",
+            "size_name_8": "",
+            "block_dimension_8": "",
+            "weight_dimension_8": ""
+          }
+        },
+        "detailtopic_jKfAth": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Materials & Certifications",
+            "certification_subhead": "",
+            "certification_content": "<p>Our foams are <a href=\"http://certipur.us/about-the-seal/\" target=\"_blank\">CertiPUR-US® certified.</a> Meaning, the Bear Original is:</p>\n<ul>\n<li>Made without ozone depleters</li>\n<li>Made without Polybrominated Diphenyl Ethers (PBDE) flame retardants</li>\n<li>Made without mercury lead and other heavy metals</li>\n<li>Made without formaldehyde</li>\n<li>Made without phthalates regulated by the Consumer Product Safety Commission (CPSC)</li> \n<li>Contains low Volatile Organic Compound (VOC) emissions for indoor air quality (less than 0.5 parts per million)</li>\n</ul>\n\n<p>\n<a href=\"/pages/technology\" target=\"_blank\">Celliant® fibers</a> have been determined as a medical device and general wellness product by the FDA.* Celliant fibers are only used in the optional Celliant infused cover.\n</p>\n<span class=\"fine-print dark\">*The FDA has determined that Celliant products are medical devices as defined in section 201(h) of the Federal Food, Drug and Cosmetic Act and are general wellness products. Celliant is a registered trademark of Hologenix LLC.</span>"
+          }
+        },
+        "detailtopic_UfH83E": {
+          "type": "detailtopic",
+          "disabled": true,
+          "settings": {
+            "certification_head": "Warranty",
+            "certification_subhead": "",
+            "certification_content": "lifetime warranty <a href=\"/pages/warranty\" target=\"_blank\">Read More</a>"
+          }
+        },
+        "detailtopic_8QpmHr": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Shipping Info",
+            "certification_subhead": "",
+            "certification_content": "<p>Fast, Free Shipping | Ships within 3-7 Days.</p>\n\n<p>Ships FREE via FedEx. Delivery times may vary depending on its final destination. The mattress is compressed, vacuum sealed and rolled into a box that is 42\" x 19\" x 19\".</p>\n\n<p class=\"fine-print dark\">NOTE: Additional fees may apply for shipping to Alaska or Hawaii.</p>"
+          }
+        },
+        "detailtopic_bWJjnN": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Return Policy",
+            "certification_subhead": "",
+            "certification_content": "You have 120 nights from the time of delivery to request a return of your mattress. Returns are free of charge."
+          }
+        },
+        "detailtopic_fUy3N4": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Where is this Made?",
+            "certification_subhead": "",
+            "certification_content": "<p>Made in America using foreign and domestic components.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "measurementgrid_XWg7hg",
+        "detailtopic_jKfAth",
+        "detailtopic_UfH83E",
+        "detailtopic_8QpmHr",
+        "detailtopic_bWJjnN",
+        "detailtopic_fUy3N4"
+      ],
+      "settings": {
+        "show_accordion": true,
+        "heading-text-color": "",
+        "text-color": "",
+        "accordion_heading_color": "",
+        "accordion_subheading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right"
+      }
+    },
+    "pro_modal_schema_nyMjLf": {
+      "type": "Pro-modal-schema",
+      "settings": {}
+    },
+    "pdp_financing_blocks_q9RUfK": {
+      "type": "pdp-financing-blocks",
+      "blocks": {
+        "text_FxCCNz": {
+          "type": "text",
+          "settings": {
+            "content_background_color": "",
+            "content_mobile_background_color": "",
+            "content_color": "",
+            "content_title": "",
+            "content_caption": "",
+            "content_image": "shopify://shop_images/woman-sleeping-on-stomach-iStock-959296204.jpg",
+            "content_image_alt": "Person sleeping on white Bear Hybrid in bedroom next to nightstand with piggy bank",
+            "content_image_link": "shopify://pages/financing",
+            "content_desc": "",
+            "content_cta_text": "",
+            "content_cta_link": "",
+            "content_cta_background_color": "",
+            "content_cta_color": "",
+            "content_cta_border_color": "",
+            "content_cta_use_shadow": false,
+            "content_additional": ""
+          }
+        },
+        "text_jX4E7t": {
+          "type": "text",
+          "settings": {
+            "content_background_color": "",
+            "content_mobile_background_color": "",
+            "content_color": "",
+            "content_title": "Rest Easy with Affordable Financing",
+            "content_caption": "",
+            "content_image": "shopify://shop_images/affirm-logo.png",
+            "content_image_alt": "Affirm logo",
+            "content_image_link": "",
+            "content_desc": "Qualify for easy monthly financing, and you can easily rest your head on the Bear mattress of your choice.",
+            "content_cta_text": "Prequalify Now",
+            "content_cta_link": "",
+            "content_cta_background_color": "#f4f8ff",
+            "content_cta_color": "#0c324c",
+            "content_cta_border_color": "",
+            "content_cta_use_shadow": false,
+            "content_additional": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_FxCCNz",
+        "text_jX4E7t"
+      ],
+      "settings": {
+        "background_color": "#f4f8ff",
+        "content_main_mobile_background_color": ""
+      }
+    },
+    "tnp_standard_content_EVjCH7": {
+      "type": "Tnp-standard-content",
+      "blocks": {
+        "button_EahrtR": {
+          "type": "button",
+          "settings": {
+            "cta_link": "shopify://pages/technology",
+            "cta_text": "Learn More",
+            "button-background-color": "#ffffff",
+            "button-text-color": "#2e577c",
+            "button-border-color": "",
+            "use-shadow": true
+          }
+        }
+      },
+      "block_order": [
+        "button_EahrtR"
+      ],
+      "settings": {
+        "toggle": true,
+        "background-color": "#eaf2f4",
+        "background-image": "shopify://shop_images/hexbackground_lightblue-2_420b218f-c6e7-4307-b041-cffaf0b9ef49.png",
+        "background-repeat": "no-repeat",
+        "heading-text-color": "#000000",
+        "text-color": "#000000",
+        "section_header": "Sleep Better with Bear & Celliant®",
+        "section_rich_text": "Select the Celliant Infused Cover for a comfort and recovery boost powered by infrared technology. Celliant fibers capture body heat, convert it into infrared energy, and reflect it back toward the body while you rest. This recycled energy promotes quality sleep, quicker recovery, and overall wellness by regulating temperature and enhancing cellular oxygenation.",
+        "section_link": "",
+        "image_pos_toggle": false,
+        "padding-top": "pt--medium",
+        "padding-bottom": "pb--medium",
+        "highlighted_text": ""
+      }
+    },
+    "tnp_life_style_grid_Wbbnzf": {
+      "type": "Tnp-life-style-grid",
+      "blocks": {
+        "text_J6XfG3": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Icons_Final_Moon_Light_b2849374-527b-4451-aa71-5896d98f73a0.png",
+            "main_image_alt": "Night time",
+            "title": "120-Night Sleep Trial",
+            "text": "Try it for 120 nights in your own home. Not a good fit? We’ll pick it up with no hassle."
+          }
+        },
+        "text_9GE6TX": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Ribbon_Light_7e8e728e-d224-4c3f-a13d-2e6bb05d4759.png",
+            "main_image_alt": "Warranty ribbon",
+            "title": "Limited Lifetime Warranty",
+            "text": "We believe in our products and we back that up with an industry best, Limited Lifetime Warranty."
+          }
+        },
+        "text_xNfwRn": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Truck_Light.png",
+            "main_image_alt": "Shipping truck",
+            "title": "Free Shipping & Returns",
+            "text": "Shipping and returns are always free. We always try to donate returned mattresses to charity."
+          }
+        }
+      },
+      "block_order": [
+        "text_J6XfG3",
+        "text_9GE6TX",
+        "text_xNfwRn"
+      ],
+      "settings": {
+        "background-color": "#ffffff",
+        "text-color": "",
+        "header": "Love it or Your Money Back",
+        "desktop_background_image": "shopify://shop_images/TLG-0119-Woman-Tablet-desktop_d91db8f5-9fc9-4cfd-acba-698610f78765.jpg",
+        "mobile_background_image": "shopify://shop_images/TLG-0119-Woman-Tablet-mobile_42e4ed33-2f2b-4670-900e-e5e144b12997.jpg",
+        "highlighted_text": ""
+      }
+    },
+    "tnp_faq_component_xytjf6": {
+      "type": "Tnp-faq-component",
+      "blocks": {
+        "faqsection_nkLfLN": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How would you rate the firmness of the Pro Hybrid?",
+            "faq_content": "We designed the Pro Hybrid to include a 6\" base of up to 1032 individually encased coils to offer deep compression support while decreasing motion transfer between sleep partners. Plus a comfort layer of gel infused foam for cooling comfort. We would categorize the mattress as a medium-firm. We give the Pro Hybrid a firmness rating of 7.0 on a scale of 1 to 10, with 10 being the most firm."
+          }
+        },
+        "faqsection_TwPpGQ": {
+          "type": "faqsection",
+          "disabled": true,
+          "settings": {
+            "faq_heading": "What sets the Pro Hybrid apart from other mattresses?",
+            "faq_content": "The Pro Hybrid was engineered using multiple layers of cooling, comforting memory foam and 6\" of individually encased coils to increase the pressure relieving properties that help you sleep better and recover faster. We also go beyond traditional foams and use Gel Infused Memory Foam in the comfort layer and Bear Dynamic Foam to keep your body cool and spine aligned. Plus, it comes with our  <a href=\"/pages/technology\">Celliant® technology</a> woven in the cover to promote cooling and recovery. Celliant is a unique fiber that utilizes natural minerals to reflect your body’s natural energy back as light. We worked with experts around the world to design a mattress that is universally comfortable, sleeps cool, helps you recover faster and increases your energy."
+          }
+        },
+        "faqsection_V3nLqh": {
+          "type": "faqsection",
+          "disabled": true,
+          "settings": {
+            "faq_heading": "Does the Pro Hybrid have a break-in period?",
+            "faq_content": "No, the mattress is great from the start! It will probably take you some time to adjust to the feel so we ask you to sleep on the Pro Hybrid for at least 30 nights before you decide to keep or return it."
+          }
+        },
+        "faqsection_EWDKNK": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Does the Pro Hybrid smell?",
+            "faq_content": "Bear uses foams that have little to no smell. If anything, it would be very slight when you first unpack the mattress, like a new pair of sneakers, and then will dissipate within a couple days."
+          }
+        },
+        "faqsection_j4KbiF": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "What should I rest the Pro Hybrid on?",
+            "faq_content": "Our bed is designed to lay on any hard, flat surface. We highly recommend the <a href=\"/products/bear-foundation\">Bear Foundation</a> paired with a <a href=\"/products/bear-bed-frame\">bed frame</a>. Other options include a platform bed, adjustable base, or the floor. We don't recommend using a traditional coil box spring, because it does not provide an evenly distributed surface area for foam-based mattresses."
+          }
+        },
+        "faqsection_KCcUqR": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "What is the difference between All Foam and Hybrid?",
+            "faq_content": "An all-foam mattress gives your body a unique level of support, aiding in spinal alignment and hugging your body no matter your favorite sleep position. Plus, this is the best option if you or your partner need shock absorption to reduce motion transfer.\n\nA hybrid mattress uses innerspring coils, so you’re getting that tried-and-true support, deeper compression, and classic responsive bounce of a traditional mattress. The top layers of memory foam offer comfort, spinal-alignment, and reduced motion transfer."
+          }
+        }
+      },
+      "block_order": [
+        "faqsection_nkLfLN",
+        "faqsection_TwPpGQ",
+        "faqsection_V3nLqh",
+        "faqsection_EWDKNK",
+        "faqsection_j4KbiF",
+        "faqsection_KCcUqR"
+      ],
+      "settings": {
+        "accordion_heading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "tnp_pdp_icon_grid_hDgic9",
+    "tnp_simple_grid_kDHEiw",
+    "exploded_view_section_p4bFdE",
+    "tnp_staggered_content_fFChC4",
+    "dynamic_mattress_specs_section_pDNiMT",
+    "tnp_section_publications_4WbBfW",
+    "tnp_pdp_imageblockcontent_dfkNGN",
+    "feature_comparison_HzMThr",
+    "tnp_staggered_content_4X3Gra",
+    "tnp_staggered_content_VCeBHK",
+    "review_section_rT7fEQ",
+    "tnp_pdp_accordion_czgbV9",
+    "pro_modal_schema_nyMjLf",
+    "pdp_financing_blocks_q9RUfK",
+    "tnp_standard_content_EVjCH7",
+    "tnp_life_style_grid_Wbbnzf",
+    "tnp_faq_component_xytjf6"
+  ]
+}

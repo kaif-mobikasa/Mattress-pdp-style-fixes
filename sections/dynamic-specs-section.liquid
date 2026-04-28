@@ -1,0 +1,163 @@
+{% if template.suffix contains 'accessories' %}
+{% assign accordion = product.metafields.custom.accessory_product_details.value.product_specs_section.value %}
+{% elsif template.suffix contains 'bed-frame' %}
+{% assign accordion = product.metafields.custom.bed_frame_product_details.value.product_specs_section.value %}
+{% elsif template.suffix contains 'mattress' %}
+{% assign accordion = product.metafields.custom.mattress_product_details.value.product_specs_section.value %}
+{% endif %}
+
+<section class="accordian-pdpd-container">
+  {% if accordion.section_title.value != blank %}
+  <div class="accordian-title">
+    <h2>{{ accordion.section_title.value }}</h2>
+  </div>
+  {% endif %}
+
+  {% if accordion != blank %}
+    <div class="faq-accordian-main-container">
+      <div class="faq-accordian-container">
+        {% for item in accordion.entries.value %}
+          <div class="faq-accordian-item {% if forloop.first %}active{% endif %}">
+              <h3 class="faq-accordian-title">
+                {{ item.title.value }}
+                <span>
+                  {% comment %} <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                    <path d="M201.4 374.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 306.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/>
+                  </svg> {% endcomment %}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                  <path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z"/>
+                  </svg>
+                </span>
+              </h3>
+              <div class="faq-accordian-desc" style="display: none;">{{ item.content | metafield_tag }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<style>
+  section.accordian-pdpd-container {
+    padding: 3rem 0 0;
+    display: flex;
+    max-width: 1216px;
+    margin: 0 4%;
+    gap: 64px;
+  }
+  .accordian-title {
+    display: inline-block;
+    text-align: right;
+    width: 40%;
+  }
+  .accordian-title h2 {
+    text-align: left;
+    font-size: 2.25rem;
+  }
+  h3.faq-accordian-title svg {
+    width: 25px;
+  }
+  .faq-accordian-main-container {
+    margin-bottom: 4rem;
+    font-size: 1rem;
+    font-weight: normal;
+    color: rgba(0, 0, 0, 0.87) !important;
+    padding: 0 2.5rem 0 0;
+    display: inline-block;
+    text-align: left;
+    width: 60%;
+  }
+  .faq-accordian-main-container .faq-accordian-title {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    color: #1e3d54;
+    font-size: 1.5rem;
+    padding: 15px 0;
+    cursor: pointer;
+  }
+  faq-accordian-title svg {
+    width: 20px;
+    transition: transform 0.5s ease-in-out;
+  }
+  .faq-accordian-item {
+    border-bottom: 1px solid lightgrey;
+    /* margin-bottom: 30px; */
+  }
+  .faq-accordian-item.active {
+    padding-bottom: 40px;
+  }
+  .faq-accordian-item.active svg {
+    transform: rotate(45deg);
+  }
+    .faq-accordian-item.active .faq-accordian-desc {
+    display: block !important;
+  }
+  .faq-accordian-desc p {
+    margin: 0;
+  }
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .accordian-title {
+      margin-bottom: 4rem;
+      margin-right: 64px;
+      width: 40%;
+    }
+    .accordian-title h2 {
+      padding: 3px 0 0 15px;
+      text-align: left;
+      margin: 0;
+    }
+    .faq-accordian-main-container {
+      width: 60%;
+    }
+  }
+  @media (max-width: 767px) {
+    section.accordian-pdpd-container {
+      display: block;
+      margin: 0px 0px;
+      padding: 3rem 1rem;
+    }
+    .accordian-title {
+      font-size: 1.7rem;
+      margin: 45px 0;
+      width: 100% !important;
+    }
+    .accordian-title h2 {
+      padding: 0;
+      text-align: center;
+      margin: 0;
+      font-size: 1.7rem;
+    }
+    .faq-accordian-main-container {
+      width: 100% !important;
+      display: block !important;
+      margin: 0 !important;
+      padding: 0;
+    }
+    .faq-accordian-main-container .faq-accordian-title {
+      font-size: 1.1em;
+    }
+    h3.faq-accordian-title svg {
+      width: 18px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Specs Accordion Section",
+  "class": "shopify-section--custom-html",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Title"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Specs Accordion Section Dynamic"
+    }
+  ]
+}
+{% endschema %}

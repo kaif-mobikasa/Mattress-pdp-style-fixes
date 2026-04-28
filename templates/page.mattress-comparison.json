@@ -1,0 +1,315 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "compare_table": {
+      "type": "product-compare-table",
+      "settings": {}
+    },
+    "sleep_quiz": {
+      "type": "page-compare-standard-content-2",
+      "blocks": {
+        "cta": {
+          "type": "button",
+          "settings": {
+            "cta_link": "shopify://pages/quiz",
+            "cta_text": "Take the Sleep Quiz",
+            "button-background-color": "",
+            "button-text-color": "",
+            "button-border-color": "",
+            "use-shadow": false
+          }
+        }
+      },
+      "block_order": [
+        "cta"
+      ],
+      "settings": {
+        "toggle": true,
+        "background-color": "",
+        "background-image": "shopify://shop_images/CategoryHeader_1920x485_f4a2a045-3382-4bbe-955c-46ff55257d2e.jpg",
+        "background-repeat": "no-repeat",
+        "heading-text-color": "",
+        "text-color": "",
+        "section_header": "",
+        "section_rich_text": "<h3>\nFind out which mattress is right for you.</h3>",
+        "section_link": "shopify://pages/quiz",
+        "image_pos_toggle": false,
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small",
+        "highlighted_text": ""
+      }
+    },
+    "mattress_firmness_ratings": {
+      "type": "compare-mattress-rating",
+      "settings": {
+        "section_color": "#f2f5f7",
+        "section_heading": "How Firm Are They?",
+        "section_link": "shopify://pages/firmness-guide",
+        "section_link_text": "Find out why in Bear's firmness guide.",
+        "section_description": "We’ve done our research; over 80% of our customers prefer a mattress firmness that ranges between 5 and 7.5 out of 10. Bear offers mattresses in that range, from medium to medium-firm, this is The Sweet Spot. It's the Goldilocks effect; the firmness is not too hard, not too soft, and is juuuust right.",
+        "rating_image": "shopify://shop_images/ComparePageGraphic-100.jpg",
+        "column_heading_4": "Elite Hybrid - 5 to 7",
+        "column_image_4": "shopify://shop_images/Elite-SweetSpotLineGraph.png",
+        "column_list_4": "<ul>\n<li>Foam and springs combination</li>\n<li>Our most advanced cooling, smart fabric in a plush, hand-tufted top.</li>\n<li>Copper-infused gel foam and high-airflow coils for the coolest sleep</li>\n<li>Comes in different comfort levels (firmnesses), Soft (Plushest Option), Medium (Most Popular), and Firm (Best for Heavier Sleepers)</li>\n<li>Advanced individually encased coil system offers balanced support throughout the mattress, higher gauged coils in the center for superior lumbar support—while also providing first-class pressure relief, motion isolation, and breathability. </li>\n<li>Reinforced edge coils ensure the strength and overall integrity of your mattress, so you feel supported lying close to the sides.</li>\n</ul>",
+        "column_heading_1": "Star Hybrid - 6.8",
+        "column_image_1": "shopify://shop_images/HybridCompare_2x_228b32e2-630e-484f-8890-a2c5557c1d39.png",
+        "column_list_1": "<ul>\n<li>Foam and springs combination</li>\n<li>A cool-to-the-touch smart fabric in a plush, hand-tufted top.</li>\n<li>Copper-infused gel foam and high-airflow coils for the coolest sleep</li>\n<li>Loved by all types of sleepers; side, back, stomach, and combination</li>\n<li>Edge-to-edge individually encased coil system makes the Star Hybrid a good option for couples and combination  sleepers (varying sleep positions).</li>\n</ul>",
+        "column_heading_2": "Pro Hybrid - 7",
+        "column_image_2": "shopify://shop_images/ProHybrid-SweetSpotLineGraph-100.jpg",
+        "column_list_2": "<ul>\n<li>Memory Foam and springs combination for a blend of contouring feel and deeper compression</li>\n<li>Cooling Gel-infused foam plus increased airflow from coil layer</li>\n<li>Combo sleepers (varying sleep positions) and Back sleepers prefer the Pro Hybrid for its layer of cushioning and durable coil system that reduces pressure on the shoulders, back and hips</li>\n\n</ul>",
+        "column_heading_3": "Bear Original - 7.1",
+        "column_image_3": "shopify://shop_images/OriginalCompare_2x_43b2d393-fe62-43f2-a9a8-f7cdf0246653.png",
+        "column_list_3": "<ul>\n<li>All-foam mattress feeling with no “stuck in the mud” feeling like other traditional memory foam mattresses</li>\n<li>Cool Gel-infused memory foam plus excellent motion isolation</li>\n<li>Stomach and Back Sleepers choose the Bear Original for its firmer and body-hugging feel</li>\n\n</ul>",
+        "column_heading_5": "",
+        "column_list_5": "",
+        "column_heading_6": "",
+        "column_list_6": "",
+        "bottom_text": "Ratings are subjective and come from verified buyers reviews."
+      }
+    },
+    "firmness_guide": {
+      "type": "page-compare-standard-content",
+      "blocks": {
+        "cta": {
+          "type": "button",
+          "settings": {
+            "cta_link": "shopify://pages/firmness-guide",
+            "cta_text": "Read our firmness guide",
+            "button-background-color": "#ffffff",
+            "button-text-color": "#2e577c",
+            "button-border-color": "",
+            "use-shadow": true
+          }
+        }
+      },
+      "block_order": [
+        "cta"
+      ],
+      "settings": {
+        "toggle": true,
+        "background-color": "",
+        "background-repeat": "no-repeat",
+        "heading-text-color": "",
+        "text-color": "",
+        "section_header": "What is Mattress Firmness and Why Is It Important?",
+        "section_rich_text": "",
+        "section_link": "",
+        "image_pos_toggle": false,
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small",
+        "highlighted_text": ""
+      }
+    },
+    "icon_grid": {
+      "type": "compare-advantage-grid",
+      "blocks": {
+        "sleep_trial": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Moon_Light.png",
+            "main_image_alt": "Moon and Stars Icon",
+            "title": "120-Night Sleep Trial",
+            "text": "Try your new mattress for 120 nights in your own home. Not a good fit? We’ll have it picked-up."
+          }
+        },
+        "warranty": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Ribbon_Light_7e8e728e-d224-4c3f-a13d-2e6bb05d4759.png",
+            "main_image_alt": "Warranty ribbon",
+            "title": "Limited Lifetime Warranty",
+            "text": "We believe in our products and we back that up with an industry best, Limited Lifetime Warranty."
+          }
+        },
+        "delivery": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Truck_Light_e94d4aa0-65c6-4723-9b6f-2c71d3f91fb0.png",
+            "main_image_alt": "Delivery Truck Icon",
+            "title": "Fast & Free Shipping",
+            "text": "Our mattresses are assembled in Arizona, and ship directly from our US facility fast and free."
+          }
+        }
+      },
+      "block_order": [
+        "sleep_trial",
+        "warranty",
+        "delivery"
+      ],
+      "settings": {
+        "background-color": "#f4f8ff",
+        "text-color": "",
+        "header": "No matter what you prefer, we got you covered"
+      }
+    },
+    "award_grid": {
+      "type": "pdp-simple-grid",
+      "blocks": {
+        "1489094758413": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/2025-cnet_2x_0d6b8aad-b600-4524-95e9-33e9805df417.png",
+            "title": "Best of 2025",
+            "description": "CNET"
+          }
+        },
+        "1489095376855": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/2026-GoodHousekeeping.png",
+            "title": "Best Bedding Award 2026",
+            "description": "Good Housekeeping"
+          }
+        },
+        "1489095311014": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Strategist2025_2x_311632d7-8f1b-425e-aac4-bc198b0ae9c0.png",
+            "title": "Best in Class 2025",
+            "description": "Strategist"
+          }
+        },
+        "text_xhGmd9": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/AD2025_2x_5bdc12a5-4899-4f56-a43a-3cd163998e99.png",
+            "title": "2025 Best Sleep Winner",
+            "description": "Architectural Digest"
+          }
+        },
+        "text_8XFygF": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/ForbesVetted2025_2x_a818b0bb-8c89-4a9e-b676-0fb7b087b2ff.png",
+            "title": "2025 Best Product Awards",
+            "description": "Forbes"
+          }
+        },
+        "text_McVEhH": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/2026-oprah_2x_0ec3f4a0-7fb8-4f72-a9b6-5a74083dd95e.png",
+            "title": "Sleep O-Wards 2026",
+            "description": "Oprah Daily"
+          }
+        }
+      },
+      "block_order": [
+        "1489094758413",
+        "1489095376855",
+        "1489095311014",
+        "text_xhGmd9",
+        "text_8XFygF",
+        "text_McVEhH"
+      ],
+      "settings": {
+        "toggle": true,
+        "title": "Bear Sleep is Award Winning Sleep",
+        "bottom_line": "",
+        "background-color": "#ffffff",
+        "text-color": "#000000",
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small"
+      }
+    },
+    "faq": {
+      "type": "faq-page-metaobject",
+      "blocks": {
+        "faq_entry_WBgYeV": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-memory-foam-vs-hybrid"
+          }
+        },
+        "faq_entry_CaXyXH": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-firmness-for-sleep-position"
+          }
+        },
+        "faq_entry_Jz6am4": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-couples-with-different-preferences"
+          }
+        },
+        "faq_entry_9bfDxV": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-best-type-for-hot-sleepers"
+          }
+        },
+        "faq_entry_j4mXB8": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-best-edge-support"
+          }
+        }
+      },
+      "block_order": [
+        "faq_entry_WBgYeV",
+        "faq_entry_CaXyXH",
+        "faq_entry_Jz6am4",
+        "faq_entry_9bfDxV",
+        "faq_entry_j4mXB8"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "subheading": "",
+        "accordion_heading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right",
+        "show_view_more": false
+      }
+    },
+    "customer_reviews": {
+      "type": "staggered-content--compare",
+      "blocks": {
+        "1574191811171": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/reviewers-lifestyle-on-bed.jpg?v=1539894099",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Still can't decide? Check out our verified customer reviews.",
+            "detail_description_text_color": "",
+            "detail_description": "",
+            "misc_text_color": "",
+            "detail_misc_text": "Over 15,000 5-star reviews",
+            "primary_button_text": "Read Reviews",
+            "primary_button_link": "https://www.bearmattress.com/pages/reviews",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1574191811171"
+      ],
+      "settings": {
+        "background-color": ""
+      }
+    }
+  },
+  "order": [
+    "compare_table",
+    "sleep_quiz",
+    "mattress_firmness_ratings",
+    "firmness_guide",
+    "icon_grid",
+    "award_grid",
+    "faq",
+    "customer_reviews"
+  ]
+}

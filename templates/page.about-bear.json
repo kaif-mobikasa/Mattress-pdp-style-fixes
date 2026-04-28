@@ -1,0 +1,411 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "why_bear_intro": {
+      "type": "why-bear-standard-content",
+      "settings": {
+        "toggle": true,
+        "background-color": "#1e3d54",
+        "background-repeat": "no-repeat",
+        "heading-text-color": "#ffffff",
+        "text-color": "#ffffff",
+        "section_header": "Why You Can Trust Bear",
+        "section_rich_text": "Our mission is simple: to improve the health, wellness, and overall quality of life for our customers. We are a small team of thinkers, doers, and creators. We strive to empower our customers through innovative sleep wellness products so they can thrive each day.",
+        "section_link": "",
+        "image_pos_toggle": false,
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small",
+        "highlighted_text": ""
+      }
+    },
+    "content_grid": {
+      "type": "why-bear-content-grid",
+      "blocks": {
+        "f0729c30-ad08-455a-bf19-a4bad3891787": {
+          "type": "griddata",
+          "settings": {
+            "grid_title": "McKenna Kelly",
+            "grid_description": "Gymnastics Coach",
+            "grid_image": "shopify://shop_images/Athlete-Kelley.png",
+            "grid_image_ipad": "shopify://shop_images/Athlete-Kelley.png",
+            "grid_image_mobile": "shopify://shop_images/Athlete-Kelley.png",
+            "grid_image_alt": "",
+            "grid_video": "https://www.youtube.com/watch?v=gXmy-Z5xjtY",
+            "grid_button_text": "Watch Video",
+            "grid_button_link": "https://www.youtube.com/watch?v=gXmy-Z5xjtY"
+          }
+        },
+        "griddata_Qrjpnk": {
+          "type": "griddata",
+          "settings": {
+            "grid_title": "Ben Gravy",
+            "grid_description": "Pro Surfer",
+            "grid_image": "shopify://shop_images/BenGravy-BearMattress-VanInstall-Vid.png",
+            "grid_image_ipad": "shopify://shop_images/BenGravy-BearMattress-VanInstall-Vid.png",
+            "grid_image_mobile": "shopify://shop_images/BenGravy-BearMattress-VanInstall-Vid.png",
+            "grid_image_alt": "",
+            "grid_video": "https://youtu.be/wIivLxvuqUE",
+            "grid_button_text": "Watch Video",
+            "grid_button_link": "https://youtu.be/wIivLxvuqUE"
+          }
+        },
+        "e5e51295-3d0b-408d-88be-e9e87ba2bbb8": {
+          "type": "griddata",
+          "disabled": true,
+          "settings": {
+            "grid_title": "Maggie Steffens",
+            "grid_description": "Water Polo Player & Team Captain",
+            "grid_image": "shopify://shop_images/Testimonal-Still-Steffans.jpg",
+            "grid_image_ipad": "shopify://shop_images/Testimonal-Still-Steffans.jpg",
+            "grid_image_mobile": "shopify://shop_images/Testimonal-Still-Steffans.jpg",
+            "grid_image_alt": "",
+            "grid_video": "https://www.youtube.com/watch?v=7p1SGEvGbrk",
+            "grid_button_text": "Watch Video",
+            "grid_button_link": "https://www.youtube.com/watch?v=7p1SGEvGbrk"
+          }
+        }
+      },
+      "block_order": [
+        "f0729c30-ad08-455a-bf19-a4bad3891787",
+        "griddata_Qrjpnk",
+        "e5e51295-3d0b-408d-88be-e9e87ba2bbb8"
+      ],
+      "custom_css": [],
+      "settings": {
+        "section_title": "Athlete Testimonial Videos",
+        "section_title_color": "#000000",
+        "section_background_color": "#ffffff",
+        "grid_color": "#f2efeb",
+        "grid_button_text_color": "#ffffff",
+        "grid_button_background_color": "#2e577c",
+        "grid_overlay_option": true,
+        "grid_bottom_button": "See More Video Testimonials",
+        "grid_bottom_link": "/pages/athletes",
+        "grid_bottom_color": "#2e577c",
+        "grid_bottom_background_color": "#ffffff"
+      }
+    },
+    "staggered_content_1": {
+      "type": "staggered-content--why-bear",
+      "blocks": {
+        "1588617529659": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Bottom-Family.jpg?v=1588617825",
+            "fallbackImageText": "CEO Scott Paladini and his family",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Family Foundation",
+            "detail_description_text_color": "",
+            "detail_description": "<p>Our family has been helping people sleep better for over 25 years. We’ve learned a few things in that time.</p>\n\n<p>We strive to make the highest quality products at a superior value.</p>\n\n<p>We deliver first-class customer service. Whether you call, text, chat, email, or reach out to us on social media, you’ll be in touch with a real person who is happy to help.</p>",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1588617529659"
+      ],
+      "settings": {
+        "background-color": "#f2f5f7",
+        "section_heading": "Built on experience, honesty & value.",
+        "section_description": "",
+        "section_heading_color": "",
+        "section_heading_alignment": "cs-text-center"
+      }
+    },
+    "icon_grid": {
+      "type": "why-bear-icon-grid",
+      "blocks": {
+        "1588618058655": {
+          "type": "text",
+          "settings": {
+            "desktop_toggle": false,
+            "mobile_toggle": false,
+            "circle_toggle": true,
+            "main_image": "shopify://shop_images/OS-Anna-Circle-headshot.jpg",
+            "message": "<h3>Anna</h3>\n<h4>8 Years at Bear</h4>\n<p>Anna's Pick: <a href=\"https://www.bearmattress.com/products/star-hybrid-mattress\">Star Hybrid</a></p>"
+          }
+        },
+        "1588618246162": {
+          "type": "text",
+          "settings": {
+            "desktop_toggle": false,
+            "mobile_toggle": false,
+            "circle_toggle": false,
+            "main_image": "shopify://shop_images/OS-Ariane-headshot.jpg",
+            "message": "<h3>Ariane</h3>\n<h4>5 Years at Bear</h4>\n<p>Ariane's Pick: <a href=\"https://www.bearmattress.com/products/chunky-knit-weighted-blanket\">Knit Weighted Blanket</a></p>"
+          }
+        },
+        "1588618342184": {
+          "type": "text",
+          "settings": {
+            "desktop_toggle": false,
+            "mobile_toggle": false,
+            "circle_toggle": false,
+            "main_image": "shopify://shop_images/OS-BrianG-headshot.jpg",
+            "message": "<h3>Brian</h3>\n<h4>4 Years at Bear</h4>\n<p>Brian's Pick: <a href=\"https://www.bearmattress.com/products/bear-hybrid\">Bear Hybrid</a></p>"
+          }
+        },
+        "1588618450774": {
+          "type": "text",
+          "settings": {
+            "desktop_toggle": false,
+            "mobile_toggle": false,
+            "circle_toggle": false,
+            "main_image": "shopify://shop_images/OS-Brenan-headshot.jpg",
+            "message": "<h3>Brenan</h3>\n<h4>2 Years at Bear</h4>\n<p>Brenan's Pick: <a href=\"https://www.bearmattress.com/products/bear-original-mattress\">Bear Original</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "1588618058655",
+        "1588618246162",
+        "1588618342184",
+        "1588618450774"
+      ],
+      "settings": {
+        "toggle": true,
+        "background-color": "",
+        "text-color": "",
+        "section_title": "Meet Our Customer Service Team",
+        "icon_width": "cs-large",
+        "grid_width": "cs-small",
+        "section_description": "Have a question? We’re here to help! <a href=\"https://www.bearmattress.com/pages/contact\">Contact us</a>. \nCall us at <a href=\"tel:+18443110035\">+1-844-311-0035</a> or email us at <a href=\"mailto:support@bearmattress.com\">support@bearmattress.com</a>."
+      }
+    },
+    "staggered_content_2": {
+      "type": "staggered-content--why-bear-2",
+      "blocks": {
+        "1588618673226": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Family-Runners.jpg?v=1588618726",
+            "fallbackImageText": "Two runners on the sidewalk",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Comfort to Soothe Those Sore Muscles",
+            "detail_description_text_color": "",
+            "detail_description": "Whether you go with our high-quality memory foam or a premium coiled mattress, you’re sure to get the <a href=\"https://www.bearmattress.com/blogs/news/sleep-is-important-and-it-s-your-key-to-recovery\" class=\"VWO-ab\">proper support, pressure relief</a>, and comfort just where you need it most.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "1588618771729": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Family-CoupleSleep.jpg?v=1588618830",
+            "fallbackImageText": "Two people sleeping on a Bear Hybrid",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Best in Class Cooling",
+            "detail_description_text_color": "",
+            "detail_description": "<a href=\"https://www.bearmattress.com/collections/mattresses\" class=\"VWO-ab\">Our mattresses</a> are made with high-performance cooling foams to create a heat-dissipating, temperature-regulating system, to give you a perfectly comfortable night’s sleep.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "SEE OUR MATTRESSES",
+            "primary_button_link": "/collections/mattresses",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "1588619003881": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Family-YogaMom.jpg?v=1588619096",
+            "fallbackImageText": "A mother and son doing yoga",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Certified Clean",
+            "detail_description_text_color": "",
+            "detail_description": "We care about you and your health, as well as the quality of the spaces you inhabit. That’s why we adhere to the strict standards set by two certifications: <a href=\"https://www.bearmattress.com/products/bear-hybrid\" class=\"VWO-ab\">GREENGUARD Gold and CertiPUR-US</a>.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "SHOP ELITE HYBRID",
+            "primary_button_link": "/products/elite-hybrid-mattress",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1588618673226",
+        "1588618771729",
+        "1588619003881"
+      ],
+      "settings": {
+        "background-color": "#f2f5f7",
+        "section_heading": "",
+        "section_description": "",
+        "section_heading_color": "",
+        "section_heading_alignment": "cs-text-left"
+      }
+    },
+    "yotpo_gallery": {
+      "type": "yotpo-why-bear-gallery-2",
+      "settings": {
+        "title": "Meet #teambear",
+        "subtitle": "Top Athletes trust their rest and recovery to Bear.",
+        "gallery_id": "5eaaf7f3a7ccdf001075b23b",
+        "button_text": "See all of team Bear",
+        "button_link": "/blogs/athletes"
+      }
+    },
+    "staggered_content_3": {
+      "type": "staggered-content--why-bear-3",
+      "blocks": {
+        "1588619590551": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/PD-0119-Mattress-Box-doorstep.jpg?v=1547755293",
+            "fallbackImageText": "Bear Mattress Box on doorstep",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Contact-Free Shipping",
+            "detail_description_text_color": "",
+            "detail_description": "<p>We are taking measures to prevent the spread of COVID-19, which is why we are using <a href=\"https://www.bearmattress.com/apps/help-center\">“Contact-Free” delivery</a>.</p>\n\n<a href=\"https://www.bearmattress.com/pages/shipping-information\">Read about Shipping</a>.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1588619590551"
+      ],
+      "settings": {
+        "background-color": "#f2f5f7",
+        "section_heading": "",
+        "section_description": "",
+        "section_heading_color": "",
+        "section_heading_alignment": "cs-text-left"
+      }
+    },
+    "collection": {
+      "type": "why-bear-collection-grid",
+      "blocks": {
+        "1588608267020": {
+          "type": "text",
+          "settings": {
+            "collection": "mattresses",
+            "button_text": "Shop Mattresses"
+          }
+        },
+        "1588608277866": {
+          "type": "text",
+          "settings": {
+            "collection": "bed-bases",
+            "button_text": "Shop Bed Bases"
+          }
+        },
+        "1588608311528": {
+          "type": "text",
+          "settings": {
+            "collection": "accessories",
+            "button_text": "Shop Accessories"
+          }
+        }
+      },
+      "block_order": [
+        "1588608267020",
+        "1588608277866",
+        "1588608311528"
+      ],
+      "settings": {
+        "grid_width_large": "large--one-third",
+        "grid_width_medium": "medium--one-half",
+        "grid_width_small": "small--one-whole"
+      }
+    },
+    "faq": {
+      "type": "faq-page-metaobject",
+      "blocks": {
+        "faq_entry_nDEWHC": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "brand-bear-vs-competition"
+          }
+        },
+        "faq_entry_etjzqq": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "brand-recovery-and-sleep-quality"
+          }
+        },
+        "faq_entry_y46Jxr": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "brand-customer-support-and-services"
+          }
+        },
+        "faq_entry_HpY7N7": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "brand-manufacturing-details"
+          }
+        },
+        "faq_entry_9YLfBg": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-how-long-bear-lasts"
+          }
+        }
+      },
+      "block_order": [
+        "faq_entry_nDEWHC",
+        "faq_entry_etjzqq",
+        "faq_entry_y46Jxr",
+        "faq_entry_HpY7N7",
+        "faq_entry_9YLfBg"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "subheading": "",
+        "accordion_heading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right",
+        "show_view_more": false
+      }
+    }
+  },
+  "order": [
+    "why_bear_intro",
+    "content_grid",
+    "staggered_content_1",
+    "icon_grid",
+    "staggered_content_2",
+    "yotpo_gallery",
+    "staggered_content_3",
+    "collection",
+    "faq"
+  ]
+}

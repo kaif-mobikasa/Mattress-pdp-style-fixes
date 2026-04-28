@@ -1,0 +1,129 @@
+<div class="support-banner">
+      <div class="support-banner__container">
+        <div class="support-banner__image-wrapper">
+            {% if section.settings.text_box_image != blank %}
+          <img 
+            class="support-banner__image"
+            src="{{ section.settings.text_box_image | img_url: '200x130' }}"
+            width="200"
+            height="130"
+            alt="{{ section.settings.image_sub_text }}"
+            loading="lazy"
+          >
+            {% endif %}
+          {% if section.settings.image_sub_text != blank %}
+          <div class="support-banner__sub-text"><a href="{{ section.settings.icon_title_url }}">{{ section.settings.image_sub_text }}</a></div>
+          {% endif %}
+        </div>
+        <div class="support-banner__content">
+        {% if section.settings.text_heading != blank %}
+          <h2>{{ section.settings.text_heading }}</h2>
+        {% endif %}
+        {% if section.settings.description != blank %}
+          <p>{{ section.settings.description }}</p>
+        {% endif %}
+        </div>
+      </div>
+    </div>
+
+
+    <style>
+    .support-banner {
+      background-color: {{ section.settings.background_color | color_to_hex }};
+      padding: 20px;
+    }
+    
+    .support-banner__container {
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 50px;
+      align-items: center;
+      max-width: 800px;
+      margin: 0 auto;
+      margin-bottom: 20px;
+    }
+    
+    .support-banner__image {
+      max-width: 150px;
+      width: 150px;
+      height: 100px;
+      object-fit: contain;
+    }
+    
+    .support-banner__content h2 {
+      font-size: 24px;
+      margin: 0 0 15px;
+    }
+    
+    .support-banner__content p {
+      margin: 0;
+      line-height: 1.5;
+      font-size: 1.2rem;
+    }
+    
+    .support-banner__image-wrapper {
+      text-align: center;
+    }
+    
+    .support-banner__sub-text {
+      display: block;
+    }
+    .support-banner__sub-text a{
+    text-decoration: underline;
+    font-family: "apercubold", sans-serif;
+    font-size: 20px;
+    }
+    
+    @media screen and (max-width: 768px) {
+      .support-banner__container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .support-banner__image {
+        margin: 0 auto;
+      }
+      .support-banner__container{
+        gap: 20px;
+      }
+    }
+    </style>
+
+    {% schema %}
+        {
+          "name": "Support Banner",
+          "settings": [
+            {
+              "type": "image_picker",
+              "id": "text_box_image",
+              "label": "Text Box Image"
+            },
+            {
+              "type": "text", 
+              "id": "image_sub_text",
+              "label": "Icon Title"
+            },
+            {
+            "type": "url",
+            "id":"icon_title_url",
+            "label": "Icon Text Url"
+            },
+            {
+              "type": "text",
+              "id": "text_heading",
+              "label": "Heading",
+            },
+            {
+              "type": "textarea",
+              "id": "description",
+              "label": "Description",
+            },
+            {
+              "type": "color",
+              "id": "background_color",
+              "label": "Background Color",
+            }
+          ]
+        }
+        {% endschema %}
+    

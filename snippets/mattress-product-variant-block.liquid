@@ -1,0 +1,350 @@
+{% assign slection_class = false %}
+{% if product.variants.size > 1 %}
+  {% assign slection_class = true %}
+
+  {% for option in product.options %}
+
+    {% if option contains 'Size' %}
+      <label for="cs-option-selection-{{ forloop.index0 }}">
+        Choose Mattress Size
+        <span class="size-guide-link">Product Specs</span>
+      </label>
+
+    {% elsif option contains 'Firmness' %}
+      <label for="cs-option-selection-{{ forloop.index0 }}">
+        Choose Comfort Level
+        <span class="firmness-guide-link">Firmness Guide</span>
+      </label>
+
+    {% elsif option contains 'Add' %}
+      <label for="cs-option-selection-{{ forloop.index0 }}">
+        Sleep hot?
+      </label>
+
+    {% else %}
+      <label for="cs-option-selection-{{ forloop.index0 }}" class="cellient-cover-label">
+        {% if product.handle == 'pro-hybrid-mattress' %}
+          Add Celliant Pillow Top Cover
+        {% else %}
+          Add Celliant Infused Cover
+        {% endif %}
+      </label>
+    {% endif %}
+
+    {% capture option_index %}option{{ forloop.index }}{% endcapture %}
+    {% assign option_values = product.variants | map: option_index | uniq %}
+
+    {% if option contains 'Add' %}
+
+      <!-- CHECKBOX UI -->
+      <label class="checkbox-label">
+        <div>
+        <span>Add Enhanced Cooling Upgrade </span><span class="cover-price-difference"></span>
+        <p>Helps regulate temperature and reduce heat buildup for a cooler, more consistent night’s sleep</p>
+        </div>
+        <input type="checkbox"
+               class="checkbox-toggle"
+               data-select-id="cs-option-selection-{{ forloop.index0 }}">
+      </label>
+
+      <!-- HIDDEN SELECT (IMPORTANT for Shopify) -->
+      <select id="cs-option-selection-{{ forloop.index0 }}"
+              class="single-option-selector single-option-{{ option | downcase }}"
+              name="cs-option-{{ option | downcase }}"
+              style="display:none;">
+        {% for choice in option_values %}
+          {% if choice == 'Yes' %}
+            <option value="{{ choice }}" class="celliant-option-default-yes">Yes</option>
+          {% elsif choice == 'No' %}
+            <option value="{{ choice }}" class="celliant-option-default-no">No</option>
+          {% else %}
+            <option value="{{ choice }}">{{ choice }}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+
+    {% elsif option contains 'Firmness' %}
+
+      <!-- BUTTON UI -->
+      <div class="firmness-buttons"
+           data-select-id="cs-option-selection-{{ forloop.index0 }}">
+        {% for choice in option_values %}
+          <button type="button"
+                  class="firmness-btn"
+                  data-value="{{ choice }}">
+            {{ choice }}
+          </button>
+        {% endfor %}
+      </div>
+
+      <!-- HIDDEN SELECT -->
+      <select id="cs-option-selection-{{ forloop.index0 }}"
+              class="single-option-selector single-option-{{ option | downcase }} firmness-select"
+              name="cs-option-{{ option | downcase }}"
+              style="display:none;">
+        {% for choice in option_values %}
+          <option value="{{ choice }}">{{ choice }}</option>
+        {% endfor %}
+      </select>
+
+    {% else %}
+
+      <!-- ORIGINAL DROPDOWN -->
+      {% comment %} <select id="cs-option-selection-{{ forloop.index0 }}"
+              class="single-option-selector single-option-{{ option | downcase }}"
+              name="cs-option-{{ option | downcase }}">
+        {% for choice in option_values %}
+          {% if choice == 'Yes' %}
+            <option value="{{ choice }}" class="celliant-option-default-yes">Yes</option>
+          {% elsif choice == 'No' %}
+            <option value="{{ choice }}" class="celliant-option-default-no">No</option>
+          {% else %}
+            <option value="{{ choice }}">{{ choice }}</option>
+          {% endif %}
+        {% endfor %}
+      </select> {% endcomment %}
+
+<select id="cs-option-selection-{{ forloop.index0 }}"
+        class="single-option-selector single-option-{{ option | downcase }}"
+        name="cs-option-{{ option | downcase }}">
+  
+  {% assign discount_percentage = settings.discount_percentage_1 | plus: 0 %}
+
+  {% for choice in option_values %}
+    {% assign matching_variants = product.variants | where: option_index, choice %}
+    
+    {% assign min_price = nil %}
+    {% assign max_price = nil %}
+    
+    {% for variant in matching_variants %}
+      {% assign price_dollars = variant.price | divided_by: 100.0 %}
+      
+      {% assign discount_multiplier = 100 | minus: discount_percentage %}
+      {% assign discounted_price = price_dollars | times: discount_multiplier | divided_by: 100 %}
+      {% assign discounted_price_rounded = discounted_price | round %}
+
+      {% if min_price == nil or discounted_price_rounded < min_price %}
+        {% assign min_price = discounted_price_rounded %}
+      {% endif %}
+      {% if max_price == nil or discounted_price_rounded > max_price %}
+        {% assign max_price = discounted_price_rounded %}
+      {% endif %}
+    {% endfor %}
+
+    {% if choice == 'Yes' %}
+      <option value="{{ choice }}" 
+              class="celliant-option-default-yes"
+              data-price-min="{{ min_price }}"
+              data-price-max="{{ max_price }}">Yes</option>
+    {% elsif choice == 'No' %}
+      <option value="{{ choice }}" 
+              class="celliant-option-default-no"
+              data-price-min="{{ min_price }}"
+              data-price-max="{{ max_price }}">No</option>
+    {% else %}
+      <option value="{{ choice }}" 
+              data-price-min="{{ min_price }}"
+              data-price-max="{{ max_price }}">{{ choice }}</option>
+    {% endif %}
+    
+  {% endfor %}
+</select>
+
+    {% endif %}
+
+  {% endfor %}
+{% endif %}
+<input id="variant-detail-id-title" type="hidden"
+    current-variant-id="{{ product.selected_or_first_available_variant.id }}"
+    current-variant-name="{{product.selected_or_first_available_variant.title}}" />
+
+<label for="dropdownMattressSize" {% if slection_class==true %}style="display: none;" {% endif %}>
+    {% if product.handle contains 'protector' or product.handle contains 'frame' or product.handle contains 'foundation'
+    or product.handle contains 'bedding' or product.handle contains 'adjustable' or product.handle contains 'pillow' or
+    product.handle contains 'bear-encasement' %}
+    <span style="flex:1;">Choose a Size</span>
+    {% elsif product.handle contains 'white-glove' %}
+    <span style="flex:1;">Choose Service</span>
+    {% elsif product.handle contains 'chevron-platform-bed' %}
+    <span style="flex:1;">Chose Size and Color</span>
+    {% elsif product.handle contains 'weighted' %}
+    <span style="flex:1;">Choose a Color</span>
+    {% elsif product.handle contains 'chevron-platform-bed' %}
+    <span style="flex:1;">Chose Mattress Size and Color</span>
+    {% else %}
+    <span style="flex:1;">Choose Mattress Size</span>
+    {% endif %}
+
+    {% if product.handle contains 'white-glove' %}
+    {% else %}
+    <span class="size-guide-link">Product Specs</span>
+    {% endif %}
+</label>
+
+{% assign cs_has_discount = false %}
+
+{% assign sale_products = settings.sale_products %}
+
+{% if sale_products contains product.handle %}
+{% assign cs_has_discount = false %}
+{% else %}
+{% assign cs_has_discount = true %}
+{% endif %}
+
+{% assign variant_position = 0 %}
+{% assign specific_variant = product.metafields.product.pdp_specific_variant %}
+
+{% if specific_variant %}
+{% assign variant_position = specific_variant %}
+{% endif %}
+
+<select data-selection="{{variant_position}}" id="dropdownMattressSize" class="product-dropdown__list" {% if
+    slection_class==true %}style="display: none;" {% endif %}>
+    {% for variant in product.variants %}
+
+    {% assign cs_price = variant.price | money_without_currency | replace: ',', '' | replace: '.00', '' | plus: 0 %}
+    {% assign cs_compare_price = variant.compare_at_price | money_without_currency | replace: ',', '' | replace: '.00',
+    '' | plus: 0 %}
+    {% assign elDiscount = cs_compare_price | minus: cs_price %}
+    {% assign elDiscountText = 'off' %}
+
+    {% if settings.percentage_enable == true and cs_has_discount == true %}
+
+    {% if cs_price >= settings.discount_min_value_1 %}
+
+    {% if cs_price >= settings.discount_min_value_1 and cs_price <= settings.discount_max_value_1 %} {% assign
+        discountValue=settings.discount_percentage_1 | plus: 0 %} {% elsif cs_price>= settings.discount_min_value_2 and
+        cs_price <= settings.discount_max_value_2 %} {% assign discountValue=settings.discount_percentage_2 | plus: 0 %}
+            {% elsif cs_price>= settings.discount_min_value_3 %}
+
+            {% assign discountValue = settings.discount_percentage_3 | plus: 0 %}
+            {% endif %}
+            {% endif %}
+
+            {% assign elDiscount = cs_price | times: discountValue | divided_by: 100 %}
+            {% comment %}
+            {% assign elDiscountText = 'off with code' %}
+            {% endcomment %}
+            {% assign cs_compare_price = cs_price %}
+            {% assign cs_price = cs_price | minus: elDiscount %}
+
+            {% endif %}
+
+            {% if settings.tier_enable == true and cs_has_discount == true %}
+
+            {% if cs_price >= settings.min_value_1 %}
+
+            {% if cs_price >= settings.min_value_1 and cs_price <= settings.max_value_1 %} {% assign
+                elDiscount=settings.coupon_amount_1 %} {% elsif cs_price>= settings.min_value_2 and cs_price <=
+                    settings.max_value_2 %} {% assign elDiscount=settings.coupon_amount_2 %} {% elsif cs_price>=
+                    settings.min_value_3 %}
+
+                    {% assign elDiscount = settings.coupon_amount_3 %}
+                    {% assign elDiscountText = 'off with code' %}
+                    {% endif %}
+
+                    {% assign cs_compare_price = cs_price %}
+                    {% assign cs_price = cs_price | minus: elDiscount %}
+                    {% endif %}
+                    {% endif %}
+
+                    {% assign haspillow = variant.metafields.variant.attached_product_2 %}
+                    {% assign hasinformation = '' %}
+                    {% assign hasthumbnail = variant.metafields.variant.thumbnail %}
+
+                    <option class="" value="{{ variant.id }}" data-variant="{{ variant.title }}"
+                        data-price="{{cs_price}}" data-information="{{hasinformation}}" data-attached="{{haspillow}}"
+                        data-thumbnail="{{hasthumbnail}}" data-old-price="{{cs_compare_price}}"
+                        data-discount-text="{% if elDiscount > 0 %} ${{elDiscount | ceil}} {{elDiscountText}}{% endif %}"
+                        {% if variant.available %}{% else %}disabled{% endif %}
+                        data-title="{{ variant.title | escape }}">{{ variant.title }}{% if variant.available %}{% else
+                        %} - SOLD OUT{% endif %}
+                    </option>
+                    {% endfor %}
+</select>
+
+
+<style>
+  label.checkbox-label {
+    border: 1.4px solid rgba(156, 164, 178, 1);
+    border-radius: 8px;
+    justify-content: space-between;
+    display: flex;
+    padding: 11px 16px;
+    gap: 50px;
+    margin-bottom: 1rem !important;
+    align-items: center;
+}
+label.checkbox-label.checked {
+    border: 1.4px solid rgba(34, 103, 150, 1);
+    background: rgba(255, 255, 255, 1);
+}
+.firmness-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+button.firmness-btn {
+    border: 1.4px solid rgba(156, 164, 178, 1);
+    padding: 10px 0;
+    border-radius: 8px;
+    font-weight: 500;
+    width: 100%;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0px 1px 3px 0px rgba(16, 24, 40, 0.1);
+}
+button.firmness-btn.active {
+    border: 1.4px solid rgba(34, 103, 150, 1);
+}
+.checkbox-toggle{
+    width: 26px;
+    height: 26px;
+    accent-color: rgba(34, 103, 150, 1);
+    border-radius: 8px;
+    cursor: pointer;
+}
+label.checkbox-label div p{
+    font-weight: normal;
+    font-size: 14px;
+    margin: 8px 0 0 0;
+    line-height: 1.6;
+}
+.product-varinat-container {
+    background: rgba(249, 250, 251, 1);
+    padding: 1rem 8px 0 8px !important;
+    margin-bottom: 1rem;
+}
+.product-description div.link-wrapper {
+    max-width: 480px;
+    font-size: 1rem;
+    margin: 0;
+}
+.product-box .product-tiles .product-varinat-container label {
+    margin: 0;
+    padding-bottom: 8px;
+}
+@media screen and (max-width: 767px) {
+label.checkbox-label{
+gap: 35px;
+}
+}
+  </style>
+
+  <script>
+ document.addEventListener('DOMContentLoaded', function () {
+  const checkboxes = document.querySelectorAll('.checkbox-toggle');
+
+  checkboxes.forEach(function (checkbox) {
+    checkbox.addEventListener('change', function () {
+      const label = checkbox.closest('.checkbox-label');
+
+      if (checkbox.checked) {
+        label.classList.add('checked');
+      } else {
+        label.classList.remove('checked');
+      }
+    });
+  });
+});
+  </script>

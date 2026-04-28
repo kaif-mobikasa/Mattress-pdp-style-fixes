@@ -1,0 +1,134 @@
+<div class="trust-points-section">
+  {% if section.settings.title != blank %}
+    <h2 class="trust-points-title">{{ section.settings.title }}</h2>
+  {% endif %}
+
+  <div class="trust-points-list">
+    {% for block in section.blocks limit: 4 %}
+      <div class="trust-point" {{ block.shopify_attributes }}>
+        {% if block.settings.trust_icon_image != blank %}
+          <img 
+            src="{{ block.settings.trust_icon_image | image_url }}" 
+            alt="" 
+            loading="lazy"
+            class="trust-point-icon"
+          >
+        {% endif %}
+
+        {% if block.settings.trust_icon_content != blank %}
+          <p class="trust-point-content">{{ block.settings.trust_icon_content }}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+    .trust-points-section {
+    padding: 48px 0;
+}
+h2.trust-points-title{
+    font-size: 2.25rem;
+    line-height: 2.25rem;
+    text-align: center;
+    text-transform: none;
+    margin: 0 auto;
+    margin-bottom: 24px;
+}
+.trust-points-list {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+}
+.trust-point {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+img.trust-point-icon {
+    width: 65px;
+    height: auto;
+}
+p.trust-point-content {
+    margin: 0;
+}
+@media (max-width: 767px){
+    .trust-points-section {
+    padding: 20px 16px;
+}
+.trust-points-list {
+    gap: 50px;
+    flex-wrap: wrap;
+}
+p.trust-point-content {
+    font-size: 14px;
+    line-height: 18px;
+}
+img.trust-point-icon {
+    width: 55px;
+    height: auto;
+}
+.trust-point{
+  width: calc(50% - 25px);
+}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Trust Points Section",
+  "tag": "section",
+  "class": "section trust-points",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Why Customers Trust Us"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Trust Point",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "trust_icon_image",
+          "label": "Icon Image"
+        },
+        {
+          "type": "textarea",
+          "id": "trust_icon_content",
+          "label": "Description",
+          "default": "Your trust point description goes here."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Trust Points Section",
+      "category": "Content",
+      "blocks": [
+        {
+          "type": "icon"
+        },
+        {
+          "type": "icon"
+        },
+        {
+          "type": "icon"
+        },
+        {
+          "type": "icon"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

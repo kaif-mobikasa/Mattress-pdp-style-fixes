@@ -1,0 +1,230 @@
+<footer class="site-footer-wrapper" role="contentinfo" data-section-id="{{ section.id }}" data-section-type="footer">
+
+  <div class="wrapper site-footer">
+    <div class="grid-uniform">
+
+      	<div class="grid__item cs-one-half">
+          <h3 class="block-title">{{section.settings.discount_title}}</h3>
+          <p>{{section.settings.discount_description}}</p>
+      	</div>
+
+      	<div class="grid__item cs-one-half">
+          {% include 'newsletter-form--mc' %}
+      	</div>
+    </div>
+
+    <div class="grid-uniform">
+
+      {% for block in section.blocks %}
+        {% case block.type %}
+
+          {% when 'menucolumn' %}
+            {% assign linklist_1 = linklists[block.settings.linklist_1] %}
+            {% assign linklist_2 = linklists[block.settings.linklist_2] %}
+            {% assign linklist_3 = linklists[block.settings.linklist_3] %}
+
+      		<div class="grid__item fifth_row">
+              {% if block.settings.title_link.size > 0 %}
+              	<h4 class="block-title"><a class="block-title-link" href="{{block.settings.title_link}}">{{ block.settings.title }}</a></h4>
+              {% else %}
+              	<h4 class="block-title">{{ block.settings.title }}</h4>
+              {% endif %}
+
+              {% if block.settings.heading_1.size > 0 %}
+              <h5 class="block-heading">{{ block.settings.heading_1 }}</h5>
+              {% endif %}
+
+			  {% if block.settings.linklist_1.size > 0 %}
+              <ul class="footer-quicklinks">
+                {% for link in linklist_1.links %}
+
+                  {% if link.url contains 'bearrvmattress' %}
+                  <li><a target="_blank" aria-label="{{ link.title }}, opens in new window" href="{{ link.url }}">{{ link.title }}</a></li>
+                  {% else %}
+                  <li><a {% if link.title == '3Z Brands ESG Report' %}target="_blank" aria-label="{{ link.title }}, opens in new window"{% endif %} href="{{ link.url }}">{{ link.title }}</a></li>
+                  {% endif %}
+                {% endfor %}
+                {% comment %}
+                  {% if forloop.index == 5 %}
+                    <li> <a onclick="Osano.cm.showDrawer('osano-cm-dom-info-dialog-open')">Do Not Sell or Share My Personal Information</a></li>
+                  {% endif %}
+                {% endcomment %}
+              </ul>
+              {% endif %}
+
+              {% if block.settings.heading_2.size > 0 %}
+              <h5 class="block-heading">{{ block.settings.heading_2 }}</h5>
+              {% endif %}
+
+			  {% if block.settings.linklist_2.size > 0 %}
+              <ul class="footer-quicklinks">
+                {% for link in linklist_2.links %}
+
+                  {% if link.url contains 'bearrvmattress' %}
+                  <li><a target="_blank" aria-label="{{ link.title }}, opens in new window" href="{{ link.url }}">{{ link.title }}</a></li>
+                  {% else %}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+              {% endif %}
+              
+              {% if block.settings.heading_3.size > 0 %}
+              <h5 class="block-heading">{{ block.settings.heading_3 }}</h5>
+              {% endif %}
+
+              {% if block.settings.linklist_3.size > 0 %}
+              <ul class="footer-quicklinks">
+                {% for link in linklist_3.links %}
+
+                  {% if link.url contains 'bearrvmattress' %}
+                  <li><a target="_blank" aria-label="{{ link.title }}, opens in new window" href="{{ link.url }}">{{ link.title }}</a></li>
+                  {% else %}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+              {% endif %}
+            </div>
+          {% endcase %}
+      {% endfor %}
+    </div>
+    
+    {% if section.settings.show_currency_switcher == true %}
+    <div class="grid-uniform" style="display: none;">
+        <div class="grid__item large--one-half currency-grid">
+            <h5 class="block-title">STORE CURRENCY</h5>
+            <hr class="hr--underline">
+          	<div class="currency-wrapper">
+
+                {% form 'currency' %}
+                <a class="currency-selector" href="#"><img src="" /> <span></span></a>
+
+              	<select class="currency-dropdown" id="currency-dropdown" name="currency">
+                  {% for block in section.blocks %}
+                        {% case block.type %}
+                            {% when 'currencyoption' %}
+                            <option data-href="{{block.settings.currency_option_link}}" data-image="{{block.settings.currency_option_image | img_url: 'master' }}" value="{{block.settings.currency_option_name}}">{{block.settings.currency_option_name}}</option>
+                        {% endcase %}
+                  {% endfor %}
+				</select>
+                {% endform %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="grid footer-secondary-wrapper">
+      <ul class="footer-secondary grid__item inline-list">
+          <li><a href="/">&copy; {{ 'now' | date: "%Y" }} Brooklyn Bedding, LLC</a></li>
+      </ul>
+      <ul class="footer-secondary grid__item inline-list">
+        {% for link in linklists[section.settings.footer_secondary_linklist].links %}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {% endfor %}
+        <li> <a onclick="Osano.cm.showDrawer('osano-cm-dom-info-dialog-open')">Do Not Sell or Share My Personal Information</a></li>
+      </ul>
+      {% if section.settings.footer_social_enable %}
+      <ul class="footer-social social-icons grid__item inline-list">
+        {% if settings.social_twitter_link != blank %}
+          <li>
+            <a class="icon-fallback-text" href="{{ settings.social_twitter_link }}" title="{{ shop.name }} on Twitter" target="_blank" aria-label="Twitter, social link, opens in new window">
+              <svg width="1200" height="1227" viewBox="0 0 1200 1227" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" fill="#2e577c"/>
+              </svg>
+              <span class="fallback-text">Twitter</span>
+            </a>
+          </li>
+        {% endif %}
+        {% if settings.social_facebook_link != blank %}
+          <li>
+            <a class="icon-fallback-text" href="{{ settings.social_facebook_link }}" title="{{ shop.name }} on Facebook" target="_blank" aria-label="Facebook, social link, opens in new window">
+              <span class="icon icon-facebook" aria-hidden="true"></span>
+              <span class="fallback-text">Facebook</span>
+            </a>
+          </li>
+        {% endif %}
+        {% if settings.social_instagram_link != blank %}
+          <li>
+            <a class="icon-fallback-text" href="{{ settings.social_instagram_link }}" title="{{ shop.name }} on Instagram" target="_blank" aria-label="Instagram, social link, opens in new window">
+              <span class="icon icon-instagram" aria-hidden="true"></span>
+              <span class="fallback-text">Instagram</span>
+            </a>
+          </li>
+        {% endif %}
+        {% if settings.social_pinterest_link != blank %}
+          <li>
+            <a class="icon-fallback-text" href="{{ settings.social_pinterest_link }}" title="{{ shop.name }} on Pinterest" target="_blank" aria-label="Pinterest, social link, opens in new window">
+              <span class="icon icon-pinterest" aria-hidden="true"></span>
+              <span class="fallback-text">Pinterest</span>
+            </a>
+          </li>
+        {% endif %}
+        {% if settings.social_tiktok_link != blank %}
+          <li>
+            <a class="icon-fallback-text" href="{{ settings.social_tiktok_link }}" title="{{ shop.name }} on Tiktok" target="_blank" aria-label="Tiktok, social link, opens in new window">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M544.5 273.9C500.5 274 457.5 260.3 421.7 234.7L421.7 413.4C421.7 446.5 411.6 478.8 392.7 506C373.8 533.2 347.1 554 316.1 565.6C285.1 577.2 251.3 579.1 219.2 570.9C187.1 562.7 158.3 545 136.5 520.1C114.7 495.2 101.2 464.1 97.5 431.2C93.8 398.3 100.4 365.1 116.1 336C131.8 306.9 156.1 283.3 185.7 268.3C215.3 253.3 248.6 247.8 281.4 252.3L281.4 342.2C266.4 337.5 250.3 337.6 235.4 342.6C220.5 347.6 207.5 357.2 198.4 369.9C189.3 382.6 184.4 398 184.5 413.8C184.6 429.6 189.7 444.8 199 457.5C208.3 470.2 221.4 479.6 236.4 484.4C251.4 489.2 267.5 489.2 282.4 484.3C297.3 479.4 310.4 469.9 319.6 457.2C328.8 444.5 333.8 429.1 333.8 413.4L333.8 64L421.8 64C421.7 71.4 422.4 78.9 423.7 86.2C426.8 102.5 433.1 118.1 442.4 131.9C451.7 145.7 463.7 157.5 477.6 166.5C497.5 179.6 520.8 186.6 544.6 186.6L544.6 274z" fill="#2e577c"/></svg>
+              <span class="fallback-text">Tiktok</span>
+            </a>
+          </li>
+        {% endif %}
+        {% if settings.social_google_link != blank %}
+          <li>
+            <a class="icon-fallback-text" href="{{ settings.social_google_link }}" title="{{ shop.name }} on Google Plus" target="_blank" aria-label="Google Plus, social link, opens in new window">
+              <span class="icon icon-google_plus" aria-hidden="true"></span>
+              <span class="fallback-text">Google Plus</span>
+            </a>
+          </li>
+        {% endif %}
+        {% if settings.social_youtube_link != blank %}
+          <li>
+            <a class="icon-fallback-text" href="{{ settings.social_youtube_link }}" title="{{ shop.name }} on Youtube" target="_blank" aria-label="Youtube, social link, opens in new window">
+              <span class="icon icon-youtube" aria-hidden="true"></span>
+              <span class="fallback-text">Youtube</span>
+            </a>
+          </li>
+        {% endif %}
+        {% if settings.social_vimeo_link != blank %}
+          <li>
+            <a class="icon-fallback-text" href="{{ settings.social_vimeo_link }}" title="{{ shop.name }} on Vimeo" target="_blank" aria-label="Vimeo, social link, opens in new window">
+              <span class="icon icon-vimeo" aria-hidden="true"></span>
+              <span class="fallback-text">Vimeo</span>
+            </a>
+          </li>
+        {% endif %}
+        {% if settings.social_tumblr_link != blank %}
+          <li>
+            <a class="icon-fallback-text" href="{{ settings.social_tumblr_link }}" title="{{ shop.name }} on Tumblr" target="_blank" aria-label="Tumblr, social link, opens in new window">
+              <span class="icon icon-tumblr" aria-hidden="true"></span>
+              <span class="fallback-text">Tumblr</span>
+            </a>
+          </li>
+        {% endif %}
+        {% if settings.social_fancy_link != blank %}
+          <li>
+            <a class="icon-fallback-text" href="{{ settings.social_fancy_link }}" title="{{ shop.name }} on Fancy" target="_blank" aria-label="Fancy, social link, opens in new window">
+              <span class="icon icon-fancy" aria-hidden="true"></span>
+              <span class="fallback-text">Fancy</span>
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+      {% endif %}
+      
+      {% if section.settings.footer_payment_enable %}
+        {% unless shop.enabled_payment_types == empty %}
+        <ul class="footer-payment payment-icons grid__item inline-list">
+          {% for type in shop.enabled_payment_types %}
+            <li>
+              <span class="icon-fallback-text">
+                <span class="icon icon-{{type}}" aria-hidden="true"></span>
+                <span class="fallback-text">{{type | replace: '_',' '}}</span>
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+        {% endunless %}
+      {% endif %}
+    </div>
+  </div>
+</footer>

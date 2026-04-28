@@ -1,0 +1,177 @@
+<section class="couple-product-features">
+  <div class="couple-features-container">
+    
+    <div class="couple-features-header">
+      <h2 class="couple-features-title">Elite Hybrid "Performance" Features</h2>
+      <p class="couple-features-subtitle">
+        Engineered for couples who demand the perfect balance of comfort, support, and responsiveness in their most intimate space.
+      </p>
+    </div>
+
+    <div class="couple-features-content">
+      <div class="couple-image-wrapper">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0661/5815/files/Lifestyle-wBedding-Couple-236.jpg?v=1723141334"
+          alt="Mattress construction layers"
+          class="couple-feature-image"
+        />
+      </div>
+
+      <div class="couple-features-grid">
+        <div class="couple-feature-card">
+          <div class="couple-feature-icon"><img src="https://cdn.shopify.com/s/files/1/0661/5815/files/Breathable-Icon.png?v=1763056896" alt="Responsive Bounce"></div>
+          <h3 class="couple-feature-title">Responsive Bounce</h3>
+          <p class="couple-feature-description">
+            Keeps up with you, never too firm or too soft.
+          </p>
+        </div>
+
+        <div class="couple-feature-card">
+          <div class="couple-feature-icon"><img src="https://cdn.shopify.com/s/files/1/0661/5815/files/Celliant-Temp.png?v=1758828488" alt="Cool Comfort"></div>
+          <h3 class="couple-feature-title">Cool Comfort</h3>
+          <p class="couple-feature-description">
+             Best Cooling Mattress for Sex
+          </p>
+        </div>
+
+        <div class="couple-feature-card">
+          <div class="couple-feature-icon"><img src="https://cdn.shopify.com/s/files/1/0661/5815/files/Support-Icon.png?v=1763056897" alt="Edge-to-Edge Support"></div>
+          <h3 class="couple-feature-title">Edge-to-Edge Support</h3>
+          <p class="couple-feature-description">
+            Full surface stability for every position.
+          </p>
+        </div>
+
+        <div class="couple-feature-card">
+          <div class="couple-feature-icon"><img src="https://cdn.shopify.com/s/files/1/0661/5815/files/Celliant-Comfort.png?v=1758828488" alt="Couple-Friendly"></div>
+          <h3 class="couple-feature-title">Couple-Friendly</h3>
+          <p class="couple-feature-description">
+            Motion isolation for uninterrupted intimacy and sleep.
+          </p>
+        </div>
+
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+
+<style>
+    .couple-features-container {
+    background: rgba(255, 250, 245, 1);
+    max-width: 1440px;
+    margin: auto;
+    padding: 80px;
+}
+.couple-features-header {
+    max-width: 768px;
+    margin: auto;
+    text-align: center;
+    padding: 0 45px;
+    margin-bottom: 50px;
+}
+.couple-features-content {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+}
+.couple-image-wrapper {
+    width: 50%;
+}
+.couple-image-wrapper img.couple-feature-image {
+    width: 100%;
+    height: 100%;
+}
+.couple-features-grid {
+    width: 50%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    height: 100%;
+}
+.couple-feature-card {
+    box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    width: calc(50% - 20px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 15px 20px;
+    background: #ffffff;
+}
+.couple-feature-icon {
+    font-size: 25px;
+}
+h3.couple-feature-title {
+    font-size: 20px;
+    margin: 0;
+}
+p.couple-feature-description {
+    margin: 0;
+}
+.couple-feature-icon img {
+    width: 36px;
+}
+p.couple-features-subtitle {
+    font-size: 18px;
+}
+@media only screen and (min-width: 1025px) and (max-width: 1224px)  {
+    .couple-features-grid {
+    flex-direction: column;
+    gap: 20px;
+}
+.couple-feature-card {
+    width: 100%;
+}
+}
+@media only screen and (max-width: 1024px) {
+.couple-features-container {
+    padding: 40px 20px;
+}
+.couple-features-header {
+    padding: 0;
+    margin-bottom: 20px;
+}
+.couple-features-content {
+    flex-direction: column-reverse;
+    gap: 50px;
+}
+.couple-features-grid {
+    width: 100%;
+    gap: 20px;
+    justify-content: center;
+}
+.couple-feature-card {
+    width: calc(50% - 20px);
+}
+.couple-image-wrapper {
+    width: 100%;
+}
+p.couple-features-subtitle{
+    font-size: 16px;
+}
+}
+@media only screen and (max-width: 768px) {
+.couple-feature-card {
+    width: calc(50% - 10px);
+}
+h3.couple-feature-title, p.couple-feature-description {
+    font-size: 14px;
+}
+}
+</style>
+{% schema %}
+{
+  "name": "Couple Featured Section",
+  "tag": "section",
+  "class": "couple-featured-section",
+  "presets": [
+    {
+      "name": "Couple Featured Section",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

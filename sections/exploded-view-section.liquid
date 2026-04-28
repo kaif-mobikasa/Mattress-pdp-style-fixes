@@ -1,0 +1,305 @@
+{% style %}
+  .exploded-view-section-{{ section.id }}{
+    padding-top: {{ section.settings.padding_top }}px;  
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media (max-width: 767px) {
+    .exploded-view-section-{{ section.id }}{
+      padding-top: {{ section.settings.m_padding_top }}px;
+      padding-bottom: {{ section.settings.m_padding_bottom }}px;
+    }
+  }
+{% endstyle %}
+{{- 'accordion.css' | asset_url | stylesheet_tag -}}
+{{- 'exploded-view-section.css' | asset_url | stylesheet_tag -}}
+{{- 'exploded-view-section.js' | asset_url | script_tag -}}
+
+{% liquid
+  assign pdp_data = product.metafields.custom.mattress_product_details.value
+  assign exploded = pdp_data.exploded_layers_section.value
+  assign display_type = exploded.display_type.value | downcase
+  assign exploded_image_desktop = exploded.desktop_layers_image
+  assign exploded_image_mobile = exploded.mobile_layers_image
+  assign layers = exploded.product_layers.value
+
+  assign section_header_color = exploded.section_header_color.value
+  assign body_header_color = exploded.body_header_color.value
+  assign body_text_color = exploded.body_text_color.value
+  assign interactive_ui_color = exploded.interactive_ui_color.value
+  assign desktop_background_color = exploded.desktop_background_color.value
+  assign desktop_background_image = exploded.desktop_background_image.value
+  assign mobile_background_color = exploded.mobile_background_color.value
+  assign mobile_background_image = exploded.mobile_background_image.value
+%}
+
+{% style %}
+  .exploded-view-section-{{ section.id }} {
+    background-color: {{ desktop_background_color }};
+    background-image: url({{ desktop_background_image | image_url }});
+    background-size: cover;
+    background-position: top center;
+    background-repeat: no-repeat;
+  }
+  {% if section_header_color != blank %}
+  .exploded-view-section-{{ section.id }} .text-display-sm,
+  .exploded-view-section-{{ section.id }} .text-display-md {
+    color: {{ section_header_color }};
+  }
+  {% endif %}
+  {% if body_header_color != blank %}
+  .exploded-view-section-{{ section.id }} .text-md-medium {
+    color: {{ body_header_color }};
+  }
+  .exploded-view-section-{{ section.id }} .Icon {
+    fill: {{ body_header_color }};
+  }
+  {% endif %}
+  {% if body_text_color != blank %}
+  .exploded-view-section-{{ section.id }} .text-md-light {
+    color: {{ body_text_color }};
+  }
+  {% endif %}
+  {% if interactive_ui_color != blank %}
+  .exploded-view-section-{{ section.id }} .interactive-ui {
+    color: {{ interactive_ui_color }};
+  }
+  .exploded-view-section-{{ section.id }} .accordion-header,
+  .exploded-view-section-{{ section.id }} .accordion-toggle {
+    color: {{ interactive_ui_color }};
+  }
+  .exploded-view-section-{{ section.id }} .Icon {
+    fill: {{ interactive_ui_color }};
+  }
+  {% endif %}
+  {% if desktop_background_color != blank %}
+  .exploded-view-section-{{ section.id }} .desktop-background {
+    background-color: {{ desktop_background_color }};
+  }
+  {% endif %}
+  {% if mobile_background_color != blank %}
+  .exploded-view-section-{{ section.id }} .mobile-background {
+    background-color: {{ mobile_background_color }};
+  }
+  {% endif %}
+  {% if desktop_background_image != blank %}
+  .exploded-view-section-{{ section.id }} .desktop-background-image {
+    background-image: url({{ desktop_background_image | image_url }});
+  }
+  {% endif %}
+  {% if mobile_background_image != blank %}
+  .exploded-view-section-{{ section.id }} .mobile-background-image {
+    background-image: url({{ mobile_background_image | image_url }});
+  }
+  {% endif %}
+  @media (max-width: 767px) {
+    .exploded-view-section-{{ section.id }} {
+      background-color: {{ mobile_background_color }};
+      background-image: url({{ mobile_background_image | image_url }});
+      background-size: contain;
+      background-position: top center;
+      background-repeat: no-repeat;
+    }
+  }
+{% endstyle %}
+
+{% if exploded != blank and layers != blank %}
+  <div class="exploded-view-section exploded-view-section-{{ section.id }}">
+    <div class="main-exploded-view-container active content-width">
+      <div class="mattress-layers container">
+        <!-- CENTER HEADING -->
+        <div class="exploded-view-wrapper text-center">
+          <div class="exploded-view">
+            {% if exploded.section_header != blank %}
+              <h2 class="text-display-sm text-display-md text-center m-0">{{ exploded.section_header }}</h2>
+            {% endif %}
+
+            {% if exploded.section_subheader != blank %}
+              <div class="subheading text-center text-md-light">
+                {{ exploded.section_subheader | metafield_tag }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- CONTENT GRID -->
+        <div class="exploded-view-content-grid grid-layout" data-display-type="{{ display_type }}">
+          {%- if display_type == 'accordion' -%}
+            <div class="mattress-accordion col-12 col-tablet-6 col-desktop-5">
+              <div class="accordion m-0">
+                {% for layer in layers %}
+                  {% render 'exploded-view-accordion-item', layer: layer, forloop: forloop %}
+                {% endfor %}
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- if display_type == 'slider' -%}
+            <div class="mattress-slider col-12 col-tablet-6 col-desktop-5">
+              <div class="slider m-0">
+                {% for layer in layers %}
+                  {% render 'exploded-view-accordion-item', layer: layer, forloop: forloop %}
+                {% endfor %}
+              </div>
+            </div>
+          {%- endif -%}
+
+          <!-- RIGHT: IMAGE -->
+          <div class="mattress-mattress_image col-12 col-tablet-6 col-desktop-7">
+            <div class="mattress-image-wrapper">
+              {% if exploded_image_desktop != blank %}
+                <img
+                  src="{{ exploded_image_desktop | image_url: width: 1000 }}"
+                  alt="{{ exploded.section_header | escape }}"
+                  loading="lazy"
+                  class="exploded-view-image-desktop hidden-on-mobile"
+                  width="{{ exploded_image_desktop.width }}"
+                  height="{{ exploded_image_desktop.height }}"
+                >
+                {% if exploded_image_mobile != blank %}
+                  <img
+                    src="{{ exploded_image_mobile | image_url: width: 500 }}"
+                    alt="{{ exploded.section_header | escape }}"
+                    loading="lazy"
+                    class="exploded-view-image-mobile hidden-on-desktop"
+                    width="{{ exploded_image_mobile.width }}"
+                    height="{{ exploded_image_mobile.height }}"
+                  >
+                {% endif %}
+              {% endif %}
+
+              <div class="layer-image-wrapper">
+                {% for layer in layers %}
+                  {% comment %} {{ layer | json }}== {% endcomment %}
+                  {%- assign indicator_vertical_position_mobile = layer.mobile_indicator_vertical_position | append: '%' -%}
+                  {%- assign indicator_horizontal_position_mobile = layer.mobile_indicator_horizontal_position | append: '%' -%}
+                  {%- assign indicator_vertical_position = layer.desktop_indicator_vertical_position | append: '%' -%}
+                  {%- assign indicator_horizontal_position = layer.desktop_indicator_horizontal_position | append: '%' -%}
+                  <div
+                    class="layer-image exploded-view layer-image-{{ forloop.index }} {% if forloop.first %}active{% endif %}"
+                    data-index="{{ forloop.index }}"
+                  >
+                    <span class="layer-label sm text-xs">{{ forloop.index }}</span>
+                    {% comment %}
+                      <img
+                      src="{{ layer.layer_image | image_url: width: 600 }}"
+                      alt="{{ layer.entry_label }}"
+                      loading="lazy">
+                    {% endcomment %}
+                  </div>
+                  <style>
+                     .layer-image-{{ forloop.index }} {
+                        top: {{ indicator_vertical_position_mobile }};
+                        left: {{ indicator_horizontal_position_mobile }};
+                      }
+
+                    @media (min-width: 768px) {
+                      .layer-image-{{ forloop.index }} {
+                        top: {{ indicator_vertical_position }};
+                        left: {{ indicator_horizontal_position }};
+                        transform: translate(-50%, -50%);
+                      }
+                    }
+                  </style>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var root = document.querySelector('.exploded-view-section-{{ section.id }}');
+    if (!root) return;
+
+    var tabs = root.querySelectorAll('[data-exploded-view-tab]');
+    var panels = root.querySelectorAll('[data-exploded-view-panel]');
+
+    if (!tabs.length || !panels.length) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var index = tab.getAttribute('data-exploded-view-tab');
+
+        tabs.forEach(function (t) {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+
+        panels.forEach(function (panel) {
+          if (panel.getAttribute('data-exploded-view-panel') === index) {
+            panel.classList.add('active');
+          } else {
+            panel.classList.remove('active');
+          }
+        });
+
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Mattress Exploded View",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "min": 20,
+      "max": 200,
+      "step": 10,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_padding_top",
+      "label": "Mobile Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_padding_bottom",
+      "label": "Mobile Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color"
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Mattress Exploded View"
+    }
+  ]
+}
+{% endschema %}

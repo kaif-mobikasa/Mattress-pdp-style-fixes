@@ -1,0 +1,326 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "buy-box": {
+      "type": "accessories-buy-box",
+      "settings": {
+        "background_color": "#db4d29",
+        "text_color": "#ffffff",
+        "gradient_color": "",
+        "discount_text": "50% OFF EXCLUSIVE OFFER"
+      }
+    },
+    "product_overview": {
+      "type": "product-overview",
+      "blocks": {
+        "grid_item_iCRDER": {
+          "type": "grid_item",
+          "settings": {
+            "icon": "shopify://shop_images/Truck_Light_b48b3be5-516c-48d4-810a-372290de5a50.png",
+            "icon_alt": "Side Sleeper",
+            "icon_svg": "",
+            "icon_size": "large",
+            "text": "Free Shipping"
+          }
+        },
+        "grid_item_XdLq8q": {
+          "type": "grid_item",
+          "settings": {
+            "icon": "shopify://shop_images/Leaf_Light.png",
+            "icon_alt": "",
+            "icon_svg": "",
+            "icon_size": "large",
+            "text": "Hypoallergenic"
+          }
+        },
+        "grid_item_xgd7Td": {
+          "type": "grid_item",
+          "settings": {
+            "icon": "shopify://shop_images/Snowflake_Light.png",
+            "icon_alt": "",
+            "icon_svg": "",
+            "icon_size": "large",
+            "text": "Always Cool Ice Fabric"
+          }
+        },
+        "grid_item_4XGfwR": {
+          "type": "grid_item",
+          "settings": {
+            "icon": "shopify://shop_images/Side_Sleeper.png",
+            "icon_alt": "Side Sleeper",
+            "icon_svg": "",
+            "icon_size": "large",
+            "text": "Comfortable in Every Sleep Position"
+          }
+        }
+      },
+      "block_order": [
+        "grid_item_iCRDER",
+        "grid_item_XdLq8q",
+        "grid_item_xgd7Td",
+        "grid_item_4XGfwR"
+      ],
+      "settings": {
+        "background_color": "",
+        "text_color": "",
+        "highlighted_text": ""
+      }
+    },
+    "pdp_pillow_features_pPmdcG": {
+      "type": "pdp-pillow-features",
+      "blocks": {
+        "text_Hi49p9": {
+          "type": "text",
+          "settings": {
+            "title": "Double Ice Fabric",
+            "description": "<p>Built with double Ice fabric cooling technology which is a cool-to-the-touch fabric that ensures no one sleeps too hot. </p>"
+          }
+        },
+        "text_eL6yPH": {
+          "type": "text",
+          "settings": {
+            "title": "Loft-X Foam",
+            "description": "<p>Not too firm, not too soft, our Loft-X Foam provides the perfect support for any sleeping position.</p>"
+          }
+        },
+        "text_89bTCf": {
+          "type": "text",
+          "settings": {
+            "title": "Comfortable Cushion",
+            "description": "<p>The perfect balance of comfort and support helps to provide a restful night’s sleep.</p>"
+          }
+        },
+        "text_Pi6qd8": {
+          "type": "text",
+          "settings": {
+            "title": "Hypoallergenic/Anti-Microbial",
+            "description": "<p>Made with hypoallergenic and anti-microbial to ensure you are sleeping on a safe surface. Helps stop dust mites, bacteria, and allergens.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_Hi49p9",
+        "text_eL6yPH",
+        "text_89bTCf",
+        "text_Pi6qd8"
+      ],
+      "settings": {
+        "toggle": true,
+        "numbered-list": false,
+        "title": "What Makes this Pair Special?",
+        "image": "shopify://shop_images/PillowPackStack.png"
+      }
+    },
+    "staggered-content": {
+      "type": "staggered-content",
+      "blocks": {
+        "staggered_content_d9yQUU": {
+          "type": "staggered_content",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/BearPillow_AngleHandPush_Retouch.jpg?v=1732127729",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Bear Pillow - Cooling Foam Pillow",
+            "detail_description_text_color": "",
+            "detail_description": "The Bear pillow is capped at both ends with mesh corner accent panels, that look nice and allow the pillow to maintain airflow to remain cool.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "staggered_content_jpQxpj": {
+          "type": "staggered_content",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/KidsPillow_Lifestyle_RolledUpPillow.jpg?v=1729800318",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Bear Kids Pillow - Grab & Go for All Ages",
+            "detail_description_text_color": "",
+            "detail_description": "The Kids Pillow is also an ideal travel buddy! Easily rollable with its own drawstring bag, this pillow is easy to carry with you. Pack your Mini Pillow with you for fun days at the park or pack it for the airport to keep you comfortable on your next adventure.",
+            "misc_text_color": "",
+            "detail_misc_text": "Just the right size for on-the-go comfort",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "staggered_content_d9yQUU",
+        "staggered_content_jpQxpj"
+      ],
+      "settings": {
+        "background-color": ""
+      }
+    },
+    "reviews": {
+      "type": "pdp-yotpo-reviews",
+      "disabled": true,
+      "settings": {}
+    },
+    "specs_accordion": {
+      "type": "pdp-specs-accordion",
+      "blocks": {
+        "measurementgrid_RfAmFc": {
+          "type": "measurementgrid",
+          "settings": {
+            "title_heading": "Measurements & Dimensions",
+            "title_subheading": "W x L x H",
+            "size_name_1": "Bear Pillow - Queen",
+            "block_dimension_1": "15\" x 27.75\" x 4.5\"",
+            "weight_dimension_1": "5 lbs.",
+            "size_name_2": "Bear Pillow - King",
+            "block_dimension_2": "15.75\" x 35.4\" x 5\"",
+            "weight_dimension_2": "7 lbs.",
+            "size_name_3": "Kids Pillow - One Size",
+            "block_dimension_3": "17.8” x 11.8” x 4.3”",
+            "weight_dimension_3": "1 lbs.",
+            "size_name_4": "",
+            "block_dimension_4": "",
+            "weight_dimension_4": "",
+            "size_name_5": "",
+            "block_dimension_5": "",
+            "weight_dimension_5": "",
+            "size_name_6": "",
+            "block_dimension_6": "",
+            "weight_dimension_6": "",
+            "size_name_7": "",
+            "block_dimension_7": "",
+            "weight_dimension_7": "",
+            "size_name_8": "",
+            "block_dimension_8": "",
+            "weight_dimension_8": ""
+          }
+        },
+        "detailtopic_Nxx8LE": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Materials & Care",
+            "certification_subhead": "",
+            "certification_content": "<p><strong>Cover:</strong> Double Ice fabric cover is two-sided.</p>\n<p><strong>Fill:</strong> LOFT-X hybrid foam offers the contouring support of memory foam but the resilience and bounce of latex. </p>\n\n<p><strong>Washing Instructions (cover only):</strong> Spot clean only. Do not machine wash. Do not tumble dry</p>\n\n<p><strong>WARNING:</strong> Choking Hazard Small Parts. Not safe for children under 3 years.</p>\n\n<p>Imported</p>"
+          }
+        },
+        "detailtopic_B7Hw6E": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Warranty",
+            "certification_subhead": "",
+            "certification_content": "<p>2-year limited warranty <a href=\"https://www.bearmattress.com/pages/bear-pillow-warranty\">Read More</a></p>"
+          }
+        },
+        "detailtopic_Y9GgCr": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Shipping Info",
+            "certification_subhead": "",
+            "certification_content": "<p>Fast, Free Shipping | Ships within 2-7 Days.</p>\n<p>NOTE: Additional fees may apply for shipping to Alaska or Hawaii.</p>"
+          }
+        },
+        "detailtopic_NMJAfb": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Return Policy",
+            "certification_subhead": "",
+            "certification_content": "<p>You have 30 nights to try the pillow. Your return time-frame begins based on the delivery confirmation date. <a href=\"https://www.bearmattress.com/pages/return-policy\">Read more about our return policy</a></p>\n\n<p>To start your return, simply access <a href=\"https://bearmattress.happyreturns.com/\">Bear's return portal</a> with your order number and zip code. Return shipping is at the customer’s expense. Absolutely no refunds or returns will be granted after 30 nights.</p>"
+          }
+        },
+        "detailtopic_Q3DtFD": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Where is this Made?",
+            "certification_subhead": "",
+            "certification_content": "<p>Both products included in this bundle are made in China.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "measurementgrid_RfAmFc",
+        "detailtopic_Nxx8LE",
+        "detailtopic_B7Hw6E",
+        "detailtopic_Y9GgCr",
+        "detailtopic_NMJAfb",
+        "detailtopic_Q3DtFD"
+      ],
+      "settings": {
+        "show_accordion": true,
+        "heading-text-color": "",
+        "text-color": "",
+        "accordion_heading_color": "",
+        "accordion_subheading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right"
+      }
+    },
+    "faq": {
+      "type": "pdp-faq",
+      "blocks": {
+        "faqsection_M6jLhp": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "What’s the difference between the Bear Pillow and the Bear Kids Pillow?",
+            "faq_content": "<p><strong>Size:</strong> The Bear Kids Pillow is 17.3” x 11.8” x 4.3” whereas the Bear Pillow comes in two sizes; Standard 15.75\" x 26\" x 5.5\", and King 15.75\" x 35.4\" x 5\".</p>\n\n<p><strong>Weight:</strong>The Kids Pillow is 1 lbs. whereas the Bear Pillow is 5 lbs. in the standard size and 7 lbs. in the King size.</p>\n\n<p><strong>Cover:</strong> The Bear Kids Pillow uses the same Cool-to-the-touch Double-Ice Fabric as the The Bear Pillow.</p>"
+          }
+        },
+        "faqsection_8zacdd": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Does the Bear Kids Pillow come with a pillowcase?",
+            "faq_content": "<p>It does not come with an additional case, however, it comes with a cover that is washable, so you could choose not to use an additional pillowcase.</p>"
+          }
+        },
+        "faqsection_UhCgda": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Will this pillow support my child’s head?",
+            "faq_content": "<p>Yes! Although scaled down to a smaller size, the Kids Pillow is supportive and retains its shape, sleep after sleep.</p>"
+          }
+        },
+        "faqsection_gFqmmW": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How do you clean the pillows?",
+            "faq_content": "<p><strong>Cover:</strong> Spot clean only, air dry. Do not machine wash. Do not tumble dry. Do not bleach or iron.</p>\n<p><strong>Fill:</strong> Hand wash in warm water with mild detergent (eg: dish soap), air dry.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faqsection_M6jLhp",
+        "faqsection_8zacdd",
+        "faqsection_UhCgda",
+        "faqsection_gFqmmW"
+      ],
+      "settings": {
+        "accordion_heading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right"
+      }
+    }
+  },
+  "order": [
+    "buy-box",
+    "product_overview",
+    "pdp_pillow_features_pPmdcG",
+    "staggered-content",
+    "reviews",
+    "specs_accordion",
+    "faq"
+  ]
+}

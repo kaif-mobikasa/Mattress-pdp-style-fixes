@@ -1,0 +1,456 @@
+
+{% if template.suffix contains 'accessories' %}
+{% assign product_data = product.metafields.custom.accessory_product_details.value %}
+{% elsif template.suffix contains 'bed-frame' %}
+{% assign product_data = product.metafields.custom.bed_frame_product_details.value %}
+{% elsif template.suffix contains 'mattress' %}
+{% assign product_data = product.metafields.custom.mattress_product_details.value %}
+{% endif %}
+
+{% render 'frequent-products' %}
+
+{% style %}
+  .accessory-product-description .metafield-rich_text_field p {
+    font-weight: 1;
+    text-align: left;
+    margin-bottom: 12px;
+  }
+{% endstyle %}
+
+<div class="cs-sticky-choose">
+  <div class="cs-sticky-price-wrapper">
+    Pay Now
+    <span class="cs-sticky-price-new"> <span class="currency">$</span><span class="cs-sticky-discount"></span> </span>
+    <span class="cs-sticky-price-old"> <span class="currency">$</span><span class="cs-sticky-total"></span> </span>
+  </div>
+
+  <div class="cs-sticky-price-variants">
+    <div class="cs-sticky-price-dropdown"></div>
+    <div class="cs-sticky-price-button">
+      <div class="product-buy">
+        <button type="button" class="btn shadow btn-green cs-btn-full cs-elite-buy__button">
+          Shop Now <span class="inline-loader"><i class="mdi mdi-loading mdi-spin"></i></span>
+        </button>
+        <button type="button" class="new-product-buy__button_add_on btn shadow btn-green cs-btn-full">
+          ADD TO CART <span class="inline-loader"><i class="mdi mdi-loading mdi-spin"></i></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="product">
+  <section class="product-slider">
+    {% render 'product-grid-item-images' %}
+  </section>
+
+  <section class="product-box">
+    <div class="product-box__wrap try-now-feature-wrapper">
+      <h1 class="f1">
+        <span class="f2">{{ product_data.pdp_product_title.value | default: product.title }}</span>
+      </h1>
+
+      {% unless product_data.hide_star_ratings %}
+      <div class="product-reviews">
+        <div
+          class="yotpo-widget-instance"
+          data-yotpo-instance-id="544319"
+          data-yotpo-product-id="{{product.id}}"
+          data-yotpo-cart-product-id="{{item.product.id}}"
+          data-yotpo-section-id="{{template.name}}"
+        ></div>
+      </div>
+      {% endunless %}
+
+      <div class="product-description">
+        <div class="product-description__wrap">
+          {% if product.available == true %}
+            {% if product.type == 'mattress'%}
+              <div id="bo-product-discount-code"> 
+                {% render 'mattress-promotion-discount-code', section: section, product: product %}
+              </div>
+            {% elsif product.type == 'special-deal' %}
+              <div id="bo-product-discount-code"> 
+                {% render 'json-template-promotion', section: section, product: product %}
+              </div>
+            {% else %}
+              <div id="bo-product-discount-code"> 
+                {% render 'global-promotion-discount-code', section: section, product: product %}
+              </div>
+            {% endif %}            
+
+            {% if product.metafields.product.sale_text.size > 0 %}
+              <div class="link-wrapper">
+                <a href="{{product.metafields.product.sale_link}}">{{ product.metafields.product.sale_text }}</a>
+              </div>
+            {% endif %}
+
+            {% if product.metafields.product.sale_text.size > 0 %}
+              <div class="link-wrapper">
+                <a href="{{product.metafields.product.sale_link}}">{{ product.metafields.product.sale_text }}</a>
+              </div>
+            {% endif %}
+          {% endif %}
+
+          {% if product_data.pdp_product_description.value != blank %}
+            <div class="accessory-product-description">{{ product_data.pdp_product_description | metafield_tag }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="price-block">
+        <span class="cs-price-loader">
+          <i class="mdi mdi-loading mdi-spin"></i>
+        </span>
+        <div class="price-block-inner cs-price-loading">
+          {% assign currencyISO = product.selected_or_first_available_variant.price
+            | money_with_currency
+            | slice: -3, 3
+          %}
+
+          {% assign variant_position = 0 %}
+          {% assign specific_variant = product.metafields.product.pdp_specific_variant %}
+
+          {% if specific_variant %}
+            {% assign variant_position = specific_variant %}
+          {% endif %}
+
+          {% assign cs_price = product.variants[variant_position].price
+            | money_without_currency
+            | replace: ',', ''
+            | replace: '.00', ''
+            | plus: 0
+          %}
+          {% assign cs_compare_price = product.variants[variant_position].compare_at_price
+            | money_without_currency
+            | replace: ',', ''
+            | replace: '.00', ''
+            | plus: 0
+          %}
+          {% assign elDiscount = cs_compare_price | minus: cs_price %}
+          {% assign elDiscountText = 'SAVE' %}
+
+          {% assign sale_products = settings.sale_products %}
+          {% assign cs_has_discount = false %}
+          {% unless sale_products contains product.handle %}
+            {% assign cs_has_discount = true %}
+          {% endunless %}
+
+          {% if settings.percentage_enable == true and cs_has_discount == true %}
+            {% if cs_price >= settings.discount_min_value_1 %}
+              {% if cs_price >= settings.discount_min_value_1 and cs_price <= settings.discount_max_value_1 %}
+                {% assign discountValue = settings.discount_percentage_1 | plus: 0 %}
+
+              {% elsif cs_price >= settings.discount_min_value_2 and cs_price <= settings.discount_max_value_2 %}
+                {% assign discountValue = settings.discount_percentage_2 | plus: 0 %}
+
+              {% elsif cs_price >= settings.discount_min_value_3 %}
+                {% assign discountValue = settings.discount_percentage_3 | plus: 0 %}
+              {% endif %}
+            {% endif %}
+
+            {% assign elDiscount = cs_price | times: discountValue | divided_by: 100 %}
+            {% assign elDiscountText = 'SAVE' %}
+
+            {% assign cs_compare_price = cs_price %}
+            {% assign cs_price = cs_price | minus: elDiscount %}
+          {% endif %}
+
+          {% if settings.tier_enable == true and cs_has_discount == true %}
+            {% if cs_price >= settings.min_value_1 %}
+              {% if cs_price >= settings.min_value_1 and cs_price <= settings.max_value_1 %}
+                {% assign elDiscount = settings.coupon_amount_1 %}
+
+              {% elsif cs_price >= settings.min_value_2 and cs_price <= settings.max_value_2 %}
+                {% assign elDiscount = settings.coupon_amount_2 %}
+
+              {% elsif cs_price >= settings.min_value_3 %}
+                {% assign elDiscount = settings.coupon_amount_3 %}
+                {% assign elDiscountText = 'SAVE' %}
+              {% endif %}
+
+              {% assign cs_compare_price = cs_price %}
+              {% assign cs_price = cs_price | minus: elDiscount %}
+            {% endif %}
+          {% endif %}
+
+          <div class="price-info">
+            <div class="price-head">Pay Now</div>
+
+            <div class="title-after-price">
+              <div class="discount-price">
+                <span class="currency-symbol">$</span>
+                <span id="discount-price">{{ cs_price }}</span>
+              </div>
+
+              <div class="total-price {% if cs_compare_price <= 0 %}_hide{% endif %}">
+                <span class="was hidden">WAS</span>
+                <span class="currency-symbol">$</span>
+                <span id="total-price">{{ cs_compare_price }}</span>
+                <span class="total-discount-text" data-uw-rm-sr="">
+                  ${{ elDiscount | ceil }}
+                  {{ elDiscountText -}}
+                </span>
+                <span class="total-discount-text-new" data-uw-rm-sr=""></span>
+              </div>
+            </div>
+            <a class="price-details-link" href="javascript:void(0)">Price Details</a>
+          </div>
+
+         
+            <div class="finance-info" style=" ">
+              <div class="price-head">As low as</div>
+
+              <div class="affirm-block">
+                <div class="product-finance">
+                  <div class="affirm-as-low-as" data-page-type="product" data-amount="{{ product.selected_or_first_available_variant.price }}" data-affirm-type="logo" data-learnmore-show="false">&nbsp;</div>
+                </div>
+              </div>
+            </div>
+         
+        </div>
+      </div>
+
+
+      <div class="product-tiles" data-tiles="{{ product.variants.size }}" data-count="{{ product.options.size }}">
+        {% assign slection_class = false %}
+        {% if product.variants.size > 1 %}
+          {% assign slection_class = true %}
+
+          {% for option in product.options %}
+            {% if option contains 'Size' %}
+              <label for="cs-option-selection-{{ forloop.index0 }}">
+                Choose a Size
+                {% comment %} <span class="size-guide-link">Product Specs</span> {% endcomment %}
+              </label>
+            {% else %}
+              <label for="cs-option-selection-{{forloop.index0}}">
+                Choose a {{ option | remove: "(height)" }}
+                {% comment %} <span class="firmness-guide-linkk"> View Details </span> {% endcomment %}
+              </label>
+            {% endif %}
+
+            <select
+              id="cs-option-selection-{{ forloop.index0 }}"
+              class="single-option-selector single-option-{{ option | downcase }}"
+              name="cs-option-{{ option | downcase }}"
+            >
+              {% capture option_index %}option{{ forloop.index }}{% endcapture %}
+              {% assign option_values = product.variants | map: option_index | uniq %}
+
+              {% for choice in option_values %}
+                <option value="{{ choice }}">{{ choice }}</option>
+              {% endfor %}
+            </select>
+          {% endfor %}
+        {% endif %}
+        <input
+          id="variant-detail-id-title"
+          type="hidden"
+          current-variant-id="{{ product.selected_or_first_available_variant.id }}"
+          current-variant-name="{{product.selected_or_first_available_variant.title}}"
+        >
+
+        <label
+          for="dropdownMattressSize"
+          {% if slection_class == true %}
+            style="display: none;"
+          {% endif %}
+        >
+          <span style="flex:1;">Choose A Size</span>
+          <span class="size-guide-link">Product Specs</span>
+        </label>
+
+        {% assign cs_has_discount = false %}
+
+        {% assign sale_products = settings.sale_products %}
+
+        {% if sale_products contains product.handle %}
+          {% assign cs_has_discount = false %}
+        {% else %}
+          {% assign cs_has_discount = true %}
+        {% endif %}
+
+        {% assign variant_position = 0 %}
+        {% assign specific_variant = product.metafields.product.pdp_specific_variant %}
+
+        {% if specific_variant %}
+          {% assign variant_position = specific_variant %}
+        {% endif %}
+
+        <select
+          data-selection="{{variant_position}}"
+          id="dropdownMattressSize"
+          class="product-dropdown__list"
+          {% if slection_class == true %}
+            style="display: none;"
+          {% endif %}
+        >
+          {% for variant in product.variants %}
+            {% assign cs_price = variant.price
+              | money_without_currency
+              | replace: ',', ''
+              | replace: '.00', ''
+              | plus: 0
+            %}
+            {% assign cs_compare_price = variant.compare_at_price
+              | money_without_currency
+              | replace: ',', ''
+              | replace: '.00', ''
+              | plus: 0
+            %}
+            {% assign elDiscount = cs_compare_price | minus: cs_price %}
+            {% assign elDiscountText = 'off' %}
+
+            {% if settings.percentage_enable == true and cs_has_discount == true %}
+              {% if cs_price >= settings.discount_min_value_1 %}
+                {% if cs_price >= settings.discount_min_value_1 and cs_price <= settings.discount_max_value_1 %}
+                  {% assign discountValue = settings.discount_percentage_1 | plus: 0 %}
+
+                {% elsif cs_price >= settings.discount_min_value_2 and cs_price <= settings.discount_max_value_2 %}
+                  {% assign discountValue = settings.discount_percentage_2 | plus: 0 %}
+
+                {% elsif cs_price >= settings.discount_min_value_3 %}
+                  {% assign discountValue = settings.discount_percentage_3 | plus: 0 %}
+                {% endif %}
+              {% endif %}
+
+              {% assign elDiscount = cs_price | times: discountValue | divided_by: 100 %}
+              {% comment %}
+                {% assign elDiscountText = 'off with code' %}
+              {% endcomment %}
+              {% assign cs_compare_price = cs_price %}
+              {% assign cs_price = cs_price | minus: elDiscount %}
+            {% endif %}
+
+            {% if settings.tier_enable == true and cs_has_discount == true %}
+              {% if cs_price >= settings.min_value_1 %}
+                {% if cs_price >= settings.min_value_1 and cs_price <= settings.max_value_1 %}
+                  {% assign elDiscount = settings.coupon_amount_1 %}
+
+                {% elsif cs_price >= settings.min_value_2 and cs_price <= settings.max_value_2 %}
+                  {% assign elDiscount = settings.coupon_amount_2 %}
+
+                {% elsif cs_price >= settings.min_value_3 %}
+                  {% assign elDiscount = settings.coupon_amount_3 %}
+                  {% assign elDiscountText = 'off with code' %}
+                {% endif %}
+
+                {% assign cs_compare_price = cs_price %}
+                {% assign cs_price = cs_price | minus: elDiscount %}
+              {% endif %}
+            {% endif %}
+
+            {% assign haspillow = variant.metafields.variant.attached_product_2 %}
+            {% assign hasinformation = '' %}
+            {% assign hasthumbnail = variant.metafields.variant.thumbnail %}
+
+            <option
+              class=""
+              value="{{ variant.id }}"
+              data-variant="{{ variant.title }}"
+              data-price="{{cs_price}}"
+              data-information="{{hasinformation}}"
+              data-attached="{{haspillow}}"
+              data-thumbnail="{{hasthumbnail}}"
+              data-old-price="{{cs_compare_price}}"
+              data-discount-text="{% if elDiscount > 0 %} ${{elDiscount | ceil}} {{elDiscountText}}{% endif %}"
+              {% if variant.available %}
+              {% else %}
+                disabled
+              {% endif %}
+              data-title="{{ variant.title | escape }}"
+            >
+              {{ variant.title -}}
+              {%- if variant.available %}{% else %} - SOLD OUT{% endif %}
+            </option>
+          {% endfor %}
+        </select>
+
+        {% render 'Bo-add-on-product' %}
+        {% comment %} {% render 'bonus-products' %} {% endcomment %}
+        <div class="frequent-products" style="display: none;">
+          <h3 class="switch_heading">Frequently bought with (Optional)</h3>
+          <div class="check-found hhhh"></div>
+        </div>
+
+        <label class="check-mattress-only">
+          <span>Mattress Only</span>
+          <input type="checkbox" class="check-mattress-only-checkbox mdi" name="mattress-only">
+          <div class="check-mattress-only-additional"></div>
+        </label>
+      </div>
+
+      <div id="extend-offer"></div>
+
+      {% if product.metafields.product.pdp_tooltip_line != blank %}
+        <p class="shipping-info">
+          <span class="shipping-line" data-content="{{product.metafields.product.pdp_tooltip_text}}">
+            {{- product.metafields.product.pdp_tooltip_line -}}
+          </span>
+        </p>
+      {% else %}
+        {% if settings.pdp_tooltip_line != blank %}
+          <p class="shipping-info">
+            <span
+              class="shipping-line"
+              data-title="{{settings.pdp_tooltip_title}}"
+              data-content="{{settings.pdp_tooltip_text}}"
+            >
+              {{- settings.pdp_tooltip_line -}}
+            </span>
+          </p>
+        {% endif %}
+      {% endif %}
+
+      {% comment %}
+      {% if product.metafields.product.information != blank %}
+        <div class="cs-product-information {{information_class}}">{{ product.metafields.product.information }}</div>
+      {% endif %}
+      {% endcomment %}
+    </div>
+  </section>
+</section>
+<script id="product-variants-data" type="application/json">
+  {{ product.variants | json }}
+</script>
+<script src="{{ 'variant-update.js' | asset_url }}" defer></script>
+<script type="text/javascript">
+   $(document).ready(function(){
+  var currencyCode = $("#in-context-paypal-metadata").attr("data-currency");
+     $(".discount-price .last").text(currencyCode);
+   });
+</script>
+
+{% schema %}
+{
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "text",
+      "id": "discount_text",
+      "label": "Discount text",
+      "info": "Use this block only for the JSON template."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Accessories Product Buy Box"
+    }
+  ]
+}
+{% endschema %}

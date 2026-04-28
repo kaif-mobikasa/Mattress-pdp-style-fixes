@@ -1,0 +1,270 @@
+{% assign upsell_mattress = product.metafields.custom.mattress_product_details.value %}
+{% assign upsell_data = upsell_mattress.buy_box_upsell_section.value %}
+{% assign target_product = upsell_data.upsell_product.value %}
+{% assign comparison_link = upsell_data.show_link_to_product_comparison_section %}
+{% assign words = target_product.title | split: ' ' %}
+{% assign last_word = words | last %}
+{% assign count = words.size | minus: 1 %}
+{% assign all_but_last = words | slice: 0, count | join: ' ' %}
+{% if target_product %}
+<div class="upsell-block-container">
+    <div class="upsell-block-heading">
+    <span>{{ upsell_data.upsell_section_label }}</span>
+    {% if comparison_link %}
+    <a href="#compareSection">Compare Features</a>
+    {% endif %}
+    </div>
+    <a class="target-product-link" href="{{ target_product.url }}">
+        <!-- Display all variants with name and price -->
+    <div class="variant-list" style="border: 1px solid black;">
+  {% for variant in product.variants %}
+
+    {% assign discount = settings.discount_percentage_1 | plus: 0 %}
+
+    {% assign discount_amount = variant.price | times: discount | divided_by: 100 %}
+    {% assign discounted_price = variant.price | minus: discount_amount %}
+
+    {% assign final_price = discounted_price | divided_by: 100.0 | ceil %}
+
+    <div class="variant-item" data-title="{{ variant.title }}"
+         data-price="{{ final_price }}">
+      <strong>{{ variant.title }}</strong>
+      <span>${{ final_price }}</span>
+    </div>
+
+  {% endfor %}
+</div>
+
+<div class="variant-list" style="border: 1px solid black;">
+  {% for variant in target_product.variants %}
+
+    {% assign discount = settings.discount_percentage_1 | plus: 0 %}
+
+    {% assign discount_amount = variant.price | times: discount | divided_by: 100 %}
+    {% assign discounted_price = variant.price | minus: discount_amount %}
+
+    {% assign final_price = discounted_price | divided_by: 100.0 | ceil %}
+
+    <div class="variant-item" data-title="{{ variant.title }}"
+         data-price="{{ final_price }}" data-variant-id="{{ variant.id }}">
+      <strong>{{ variant.title }}</strong>
+      <span>${{ final_price }}</span>
+    </div>
+
+  {% endfor %}
+</div>
+
+    <div class="upsell-block-content">
+        <div class="upsell-content-heading">
+        <span>{{ all_but_last }} <span style="color: rgba(59, 130, 255, 1);">{{ last_word }}</span></span> <span class="variant-price-diff"></span>
+            <div>{{ upsell_data.upsell_product_description | metafield_tag }}</div>
+        </div>
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="rgba(34, 103, 150, 1)" stroke-width="2.5" />
+            <path d="M9.5 12H14.5M14.5 12L12 9.5M14.5 12L12 14.5" stroke="rgba(34, 103, 150, 1)" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </div>
+    </a>
+    </div>
+    <script>
+  var currentVariants = {{ product.variants | json }};
+  var targetVariants = {{ target_product.variants | json }};
+</script>
+<style>
+    .upsell-block-container {
+        margin: 0 0 1rem 0;
+    }
+
+    .upsell-block-heading {
+        display: flex;
+        justify-content: space-between;
+        line-height: normal;
+    }
+
+    .upsell-block-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1.4px solid rgba(34, 103, 150, 1);
+        box-shadow: 0px 1px 3px 0px rgba(16, 24, 40, 0.1);
+        border-radius: 8px;
+        margin-top: 8px;
+        background: rgba(248, 250, 255, 1);
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .upsell-block-content span {
+    font-weight: bold;
+    letter-spacing: 5%;
+    text-transform: uppercase;
+    line-height: 24px;
+    color: rgba(29, 41, 57, 1);
+   }
+
+    .upsell-block-content p {
+        margin: 0;
+        line-height: normal;
+        margin-top: 8px;
+        text-align: left;
+    }
+
+    .upsell-block-content svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .upsell-block-content svg circle {
+        width: 24px;
+        height: 24px;
+    }
+
+    .upsell-block-heading a {
+        text-decoration: underline;
+    }
+    .variant-list{
+        display: none;
+    }
+    a.target-product-link {
+    text-decoration: none;
+}
+.upsell-content-heading ul {
+    margin: 0;
+    padding-left: 25px;
+}
+.upsell-content-heading li {
+    margin: 0;
+    list-style: disc;
+    color: rgba(71, 84, 103, 1);
+    font-size: 12px;
+    line-height: 18px;
+    text-align: left;
+}
+@media screen and (max-width: 767px) {
+.upsell-block-heading {
+    font-size: 14px;
+}
+}
+</style>
+
+
+{% comment %} <script>
+function updateVariantPriceDiffAndLink() {
+    var selected_option_1 = $('#cs-option-selection-0').val() || '';
+    var selected_option_2 = $('#cs-option-selection-1').val() || '';
+    var selected_option_3 = $('#cs-option-selection-2').val() || '';
+
+    var selected_title = [selected_option_1, selected_option_2, selected_option_3]
+        .filter(Boolean)
+        .join(' / ');
+
+    var currentPrice = null;
+    var targetPrice = null;
+    var targetVariantId = null;
+
+    $('.variant-list').eq(0).find('.variant-item').each(function() {
+        if ($(this).data('title') === selected_title) {
+            currentPrice = parseFloat($(this).data('price'));
+        }
+    });
+
+    $('.variant-list').eq(1).find('.variant-item').each(function() {
+        if ($(this).data('title') === selected_title) {
+            targetPrice = parseFloat($(this).data('price'));
+            targetVariantId = $(this).data('variant-id');
+        }
+    });
+
+    if (currentPrice !== null && targetPrice !== null) {
+        var diff = targetPrice - currentPrice;
+        if (diff > 0) {
+            $('.variant-price-diff').text('(+$' + diff.toLocaleString('en-US') + ')');
+        } else {
+            $('.variant-price-diff').text('');
+        }
+    } else {
+        $('.variant-price-diff').text('');
+    }
+
+    if (targetVariantId) {
+        $('a.target-product-link').attr('href', '{{ target_product.url }}?variant=' + targetVariantId);
+    }
+}
+$('.single-option-selector').on('change', function() {
+    updateVariantPriceDiffAndLink();
+});
+$(document).ready(function() {
+    updateVariantPriceDiffAndLink();
+});
+</script> {% endcomment %}
+
+<script>
+var currentVariantsMap = {};
+var targetVariantsMap = {};
+
+function buildVariantMaps() {
+    var $variantLists = $('.variant-list');
+
+    function buildMap($list) {
+        var map = {};
+
+        $list.find('.variant-item').each(function() {
+            var $item = $(this);
+            var title = $item.data('title');
+
+            map[title] = {
+                price: parseFloat($item.data('price')),
+                variantId: $item.data('variant-id')
+            };
+        });
+
+        return map;
+    }
+
+    currentVariantsMap = buildMap($variantLists.eq(0));
+    targetVariantsMap = buildMap($variantLists.eq(1));
+}
+
+function getSelectedTitle() {
+    return [
+        $('#cs-option-selection-0').val(),
+        $('#cs-option-selection-1').val(),
+        $('#cs-option-selection-2').val()
+    ].filter(Boolean).join(' / ');
+}
+
+function updateVariantPriceDiffAndLink() {
+    var selected_title = getSelectedTitle();
+
+    var current = currentVariantsMap[selected_title];
+    var target = targetVariantsMap[selected_title];
+
+    var $priceDiff = $('.variant-price-diff');
+    var $targetLink = $('a.target-product-link');
+
+    // Price difference
+    if (current && target) {
+        var diff = target.price - current.price;
+        $priceDiff.text(diff > 0 ? '(+$' + diff.toLocaleString('en-US') + ')' : '');
+    } else {
+        $priceDiff.text('');
+    }
+
+    // Update link
+    if (target && target.variantId) {
+        $targetLink.attr('href', '{{ target_product.url }}?variant=' + target.variantId);
+    }
+}
+
+// Events
+$('.single-option-selector').on('change', updateVariantPriceDiffAndLink);
+
+$(document).ready(function() {
+    buildVariantMaps(); // build once
+    updateVariantPriceDiffAndLink();
+});
+</script>
+
+
+{% endif %}

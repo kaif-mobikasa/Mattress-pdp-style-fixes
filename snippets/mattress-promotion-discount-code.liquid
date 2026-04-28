@@ -1,0 +1,5 @@
+{% if settings.promobar_mattress_text != blank %}
+<div style="{% if settings.promobar_mattress_text_color %}color: {{settings.promobar_mattress_text_color}};{% endif %}
+{% if settings.promobar_mattress_bg_color %}background-color: {{settings.promobar_mattress_bg_color}};{% endif %}"
+class="promo-txt promo-bg using-section-data">{{settings.promobar_mattress_text}}</div>
+{% endif %}

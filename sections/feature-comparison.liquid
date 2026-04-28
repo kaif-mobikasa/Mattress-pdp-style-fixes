@@ -1,0 +1,116 @@
+{% comment %}
+  Feature Comparison Section
+  ------------------------
+  This section displays a grid of product features with comparisons.
+  Each feature includes:
+  - Feature image
+  - Feature name and description
+  - Bullet points (optional)
+  - Flag text with badge (optional)
+  - Accent text (optional)
+  
+  Data is pulled from product metafields under:
+  - product.metafields.data.mattress_product_details.value.feature_comparison_section
+  
+  Section settings allow customization of:
+  - Top padding (0-100px)
+  - Bottom padding (0-100px)
+{% endcomment %}
+
+{%- liquid 
+  assign ss = section.settings
+  assign product_feature_comparison = product.metafields.custom.mattress_product_details.value.feature_comparison_section
+  assign product_feature_comparison_features = product_feature_comparison.value.features.value
+  assign section_header = product_feature_comparison.value.section_header
+  assign section_subheader = product_feature_comparison.value.section_subheader
+-%}
+{%- if product_feature_comparison != blank -%}
+{% style %}
+  .feature-comparison {
+    padding-top: {{ ss.section_padding_top }}px;
+    padding-bottom: {{ ss.section_padding_bottom }}px;
+  }
+{% endstyle %}
+{{ 'featured-comparison.css' | asset_url | stylesheet_tag }}
+{{ 'global-style.css' | asset_url | stylesheet_tag }}
+<div id="compareSection" class="feature-comparison section-padding">
+  <div class="section-wrapper">
+    <div class="feature-comparison__header">
+      <h2 class="feature-comparison__header-title">{{ section_header }}</h2>
+      <p class="feature-comparison__header-subheader">{{ section_subheader }}</p>
+    </div>
+    <div class="feature-comparison__grid">
+      {%- for feature_item in product_feature_comparison_features -%}
+        {%  unless feature_item == blank %}  
+        {%- assign feature_name = feature_item.feature_name -%}
+        {%- assign feature_description = feature_item.feature_description -%}
+        {%- assign feature_bullets = feature_item.bullets.value -%}
+        {%- assign feature_flag_text = feature_item.flag_text -%}
+        {%- assign feature_accent_text = feature_item.accent_text -%}
+        {%- assign feature_image = feature_item.image -%}
+      <article class="feature-comparison__feature">
+        <div class="feature-comparison__image">
+          {{ feature_image | image_url: width: 600 | image_tag:
+            loading: 'lazy',
+            alt: feature_name
+          }}
+        </div>
+        <div class="feature-comparison__content">
+          <h3 class="feature-comparison__title">{{ feature_name }}</h3>
+          <p class="feature-comparison__description">{{ feature_description }}</p>
+          {%- unless feature_bullets == blank -%}
+          <ul class="bullet_points feature-comparison__bullets">
+            {% for bullet in feature_bullets %}
+              {% render 'bullet-points', data: bullet, custom_class: 'feature-comparison__bullet' %}
+            {% endfor %}
+          </ul>
+          {%- endunless -%}
+          {% if feature_flag_text != blank %}
+            {% render 'badge-text', data: feature_flag_text, custom_class: 'feature-comparison__flag'  %}
+          {% endif %}                
+        </div>
+        {% if feature_accent_text != blank %}
+          {% render  'accent-text', data: feature_accent_text, custom_class: 'feature-comparison__accent' %}          
+        {% endif %}  
+      </article>
+    {% endunless %}
+      {%- endfor -%}
+    </div>     
+  </div>
+</div>
+    {%- endif -%}
+{% schema %}
+  {
+    "name": "Feature Comparison",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Section Content"
+      },
+      {
+        "type": "range",
+        "id": "section_padding_top",
+        "label": "Section Padding Top",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 40
+      },
+      {
+        "type": "range",
+        "id": "section_padding_bottom",
+        "label": "Section Padding Bottom",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 40
+      }
+    ],
+    "presets": [
+      {
+        "name": "Feature Comparison",
+        "category": "Custom Sections"
+      }
+    ]
+  }
+  {% endschema %}

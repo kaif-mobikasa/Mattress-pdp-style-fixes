@@ -1,0 +1,657 @@
+<!-- /templates/cart.liquid -->
+{% comment %}
+
+This is your /cart template. If you are using the Ajaxify Cart plugin,
+your form (with action="/cart") layout will be used in the drawer/modal.
+
+For info on test orders:
+- General http://docs.shopify.com/manual/your-store/orders/test-orders
+- Shopify Payments - http://docs.shopify.com/manual/more/shopify-payments/testing-shopify-payments
+
+{% endcomment %}
+
+{% if cart.item_count > 0 %}
+<div class="wrapper page-margin">
+
+ 
+{% assign hasTryNow = 0  %}
+
+ {% assign discountedPrice = 0 %}
+ {% assign ldsavings = 0 %}
+  <div id="cartWrapper">
+    <div class="addon-background"></div>
+    <div class="addon-loader"></div>
+
+    <form action="/cart" method="post" novalidate class="cart cartForm" id="cartDisForm">
+    <div class="cartForm_left_content">
+      <div class="cartForm_heading">
+        <button type="button" class="ajaxcart__close _close_ajax_new" title="Close"><i class="mdi mdi-close mdi-24px"></i></button>
+        <h3>{{ 'cart.general.title' | t }}</h3>
+      
+      </div>
+        <a class="price-details-link" href="javascript:void(0)">Price Details</a>
+      <div class="cart__body__wrapper">
+
+        <div class="cart__body">
+          <div class="cart__row medium-down--hide cart__header-labels">
+            <div class="grid--full">
+              <div class="grid__item large--one-half push--large--one-half">
+                <div class="grid--full">
+                  {% if settings.cart_quantity %}
+                  <div class="grid__item one-half medium-down--one-third text-center">
+                    {{ 'cart.label.quantity' | t }}
+                  </div>
+                  {% else %}
+                  <div class="grid__item two-thirds medium-down--two-thirds"></div>
+                  {% endif %}
+                  <div class="grid__item one-half medium-down--one-third text-right">
+                    {{ 'cart.label.price' | t }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {% comment %}
+          Loop through products in the cart
+          {% endcomment %}
+
+          {% assign has_closeout = false %}
+          {% assign total_compare_price_discount = 0 %}
+          {% assign show_wgd_block = false %}
+          {% comment %} Exclude this product from free-gift reconciliation (use product handle) {% endcomment %}
+          {% assign free_gift_exclude_handle = 'adjustable-bed-deal' %}
+         
+          {% for item in cart.items %}
+
+            {% if item.product.tags contains 'wgd-eligible' %}
+            {% assign show_wgd_block = true %}
+            {% endif %}
+
+              {% assign has_item_discount50 = false %}
+              {% if settings.matt_code != blank %}
+                {% for line_level_discount_allocation in item.line_level_discount_allocations %}
+                  {% if line_level_discount_allocation.discount_application.title == settings.matt_code %}
+                    {% assign has_item_discount50 = true %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+              {%  endif %}
+           
+              {% assign noVariant = false %}
+              {% assign has_combo = '' %}
+              {% assign has_celliant = '' %}
+              {% assign has_free = '' %}
+              {% assign property_size = item.properties | size %}
+
+              {% if property_size > 0 %}
+              {% for p in item.properties %}
+
+              {% unless p.last == blank %}
+              {% if p.first == 'Variant' %}
+              {% assign noVariant = true %}
+              {% endif %}
+
+              {% if p.first == '_combo' %}
+              {% assign has_combo = p.last %}
+              {% endif %}
+
+              {% if p.first == 'celliant' %}
+              {% assign has_celliant = p.last %}
+              {% endif %}
+
+              {% if p.first == '_FREE' %}
+              {% assign has_free = p.last %}
+              {% endif %}
+         
+              {% if p.first == 'CELLIANT' %}
+              {% assign has_free = p.last %}
+              {% endif %}
+
+              {% if p.first == '_Free Gift' %}
+              {% assign has_free = p.last %}
+              {% endif %}
+
+              {% endunless %}
+              {% endfor %}
+              {% endif %}
+
+              {% if
+                item.product_id == 6820507484265 or
+                item.product_id == 3653284495465 or
+                item.product_id == 28907569166 or
+                item.product_id == 6714393100393 or
+                item.product_id == 6626577481833 or
+                item.product_id == 4570306609257
+              %}
+              {% assign has_closeout = true %}
+              {% endif %}
+
+           <div data-id="{{ item.id }}"  data-line="{{forloop.index}}" class="cart__row itemLoop {% if has_free.size > 0 %}FreeItem{% endif %} ">
+                <div class="cart-product-img-container">
+                  <img class="cart-product-img lazyload" data-src="https://cdn.shopify.com/s/files/1/0661/5815/{{ item.image }}" alt="{{ item.title }}">  
+                </div>
+
+                <div class="grid--full cart__row--table-large">
+
+              <div class="grid__item large--one-half _cart_ajaxify_item_left_area">
+                <div class="grid--full cart__row--table-large _cart_ajaxify_item_img_area">
+
+                  <div class="grid__item two-thirds cart__item__title _cart_ajaxify_item_title">
+                    <a href="{{ item.url }}" class="h4--body">
+                      {{ item.product.title }}
+                    </a>
+
+                     <p class="variant-title"><small>{{ item.variant.title }}</small></p>
+
+                     {%- if item.selling_plan_allocation != null -%}
+
+                     <p class="product-option-try-now-msg">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+
+                     {% assign hasTryNow = hasTryNow | plus : 1 %}
+
+                   {%- endif -%}
+
+
+                    {% if settings.cart_vendor_enable %}
+                    <p>{{ item.vendor }}</p>
+                    {% endif %}
+                   
+                    {% assign property_size = item.properties | size %}
+                    {% if property_size > 0 %}
+                    {% for p in item.properties %}
+                    {% unless p.last == blank %}                
+                    {% if p.first == 'Variant' %}
+
+                    {% comment %}
+                    Check if there was an uploaded file associated
+                    {% endcomment %}
+                    {% if product.handle == "sleep-bundle" %}  
+                    {% if p.last contains '/uploads/' %}
+                    <a href="{{ p.last }}">{{ p.last | split: '/' | last }}</a>
+                    {% else %}
+                    <p><small>{{ p.last | replace:'--', '<br />' | replace:' Cloud Pillows ', ' '}}</small></p>
+                    {% endif %}
+                    {% endif %}
+                    {% endif %}
+                    {% if p.first == 'Included Items' %}
+                    <p class="free-gift-information"><small>{{ p.last }}</small></p>
+                    {% endif %}
+                    {% endunless %}
+                    {% endfor %}
+                    {% endif %}
+
+                  </div>
+                 
+                  <div class="grid__item one-third text-center _prod_item__qty {% if has_celliant.size > 0 %}has-celliant{% endif %} {% if has_combo.size > 0 %}has-combo{% endif %}" {% if has_combo.size > 0 %}data-combo="{{has_combo}}"{% endif %} {% if has_celliant.size > 0 %}data-celliant="{{has_celliant}}"{% endif %}>
+                    <span class="cart__mini-labels">{{ 'cart.label.quantity' | t }}</span>
+                    {% comment %}
+                    Added data-id for the ajax cart implementation only.
+                    {% endcomment %}
+                    <input type="number" name="updates[]" id="updates_{{ item.id }}" value="{{ item.quantity }}" min="0" data-id="{{ item.id }}" data-submit="true" class="ajaxcart--hide">
+                    {% unless item.product.tags contains 'FREE' %}
+                    <a href="#" class="cart__remove ajaxcart__remove" onclick="removeFromCart(event, {{ forloop.index }});" data-type="{{item.product.type}}" data-title="{{ item.product.title }}" data-variant="{{ item.variant.title }}" data-id="{{ item.id }}">
+                      <small>{{ 'cart.general.remove' | t }}</small>
+                    </a>
+                    {% endunless %}
+                  </div>
+
+                </div>
+              </div>
+                 
+              <div class="grid__item large--one-half _cart_ajaxify_total _cart_ajaxify_item_right_area">
+                <div class="grid--full cart__row--table-large _cart_ajaxify_item_right_area_content">
+                    {% if settings.cart_quantity %}
+
+                    <div class="grid__item one-half text-center _hidefromajaxify {% if has_celliant.size > 0 %}has-celliant{% endif %} {% if has_combo.size > 0 %}has-combo{% endif %}" {% if has_combo.size > 0 %}data-combo="{{has_combo}}"{% endif %} {% if has_celliant.size > 0 %}data-celliant="{{has_celliant}}"{% endif %}>
+                      <span class="cart__mini-labels">{{ 'cart.label.quantity' | t }}</span>
+                      {% comment %}
+                      Added data-id for the ajax cart implementation only.
+                      {% endcomment %}
+                      <input type="number" name="updates[]" id="updates_{{ item.id }}" value="{{ item.quantity }}" min="0" data-id="{{ item.id }}" data-submit="true" class="ajaxcart--hide">
+                      <a href="/cart/change?line={{ forloop.index }}&amp;quantity=0" class="cart__remove ajaxcart__remove" data-type="{{item.product.type}}" data-title="{{ item.product.title }}" data-variant="{{ item.variant.title }}" data-id="{{ item.id }}">
+                        <small>{{ 'cart.general.remove' | t }}</small>
+                      </a>
+                    </div>
+                    {% else %}
+                      <div class="grid__item two-thirds"></div>
+                    {% endif %}
+
+                  <div class="grid__item one-half text-right _cart_ajaxify_item_total_price">
+                    <span class="cart__mini-labels">{{ 'cart.label.price' | t }}</span>
+
+                    <span class="h5--body money">
+            
+              {%  if item.vendor == 'Extend' %}
+                <span class="price-new" >{{ cart.currency.symbol }}{{  item.final_price | money_without_currency | replace: ',', ''  }}</span>
+              {% else %}
+    
+                  {% if item.original_line_price != item.final_line_price %}  
+                          
+                          <span class="price-old">
+                          {{ cart.currency.symbol  }}{{ item.original_price  | money_without_currency | replace: ',', '' }}
+                          </span>
+                          <span  class="price-new">
+                            {% if item.final_price  == 0 %}
+                              FREE
+                            {% else %}
+                                {{ cart.currency.symbol  }}{{ item.final_price  | money_without_currency | replace: ',', ''   }}  
+                            {% endif %}
+                          </span>
+                  {% else %}
+                      {%- if  item.variant.compare_at_price > 0 -%}
+                          <span class="price-old">
+                            {{ cart.currency.symbol  }}{{ item.variant.compare_at_price  | money_without_currency | replace: ',', '' }}
+                          </span>
+                          <span  class="price-new">
+                          {% if item.final_price == 0 %}
+                          FREE
+                          {% else %}
+                            {{ cart.currency.symbol  }}{{ item.final_price  | money_without_currency | replace: ',', ''   }} 
+                          {% endif %}
+                          </span>
+                          {% assign old_price =  item.variant.compare_at_price  | money_without_currency | replace: ',', '' | plus : 0 %}
+                          {% assign new_price =  item.final_price  | money_without_currency | replace: ',', '' | plus : 0 %}
+                          {% assign compare_disc = old_price | minus :new_price %}
+                          {% assign total_compare_price_discount = total_compare_price_discount | plus : compare_disc  %}
+                          
+                      {% else %}
+                        <span class="price-new">
+                          {% if item.final_price == 0 %}
+                          FREE
+                          {% else %}
+                              {{ cart.currency.symbol  }}{{ item.final_price  | money_without_currency | replace: ',', ''   }}
+                          {% endif %}
+                        </span>
+                      {% endif %}
+                    
+                  {% endif %}
+                {% endif %}
+                 
+
+           
+                    </span>
+                  </div>
+                </div>
+
+                <div class="ajaxcart__errors hidden errors text-center" id="ajaxcart__item__{{item.id}}__errors">
+                  {{ 'cart.general.stockout' | t }}
+                </div>
+              </div>
+
+            </div>
+               
+           </div>
+
+           {%- comment -%}
+             Free gift cart reconciliation config
+             Used by assets/free-gift-cart-reconcile.js to auto-add gifts for existing carts
+           {%- endcomment -%}
+           {%- assign fg_handle = item.product.metafields.custom.free_gift -%}
+           {%- assign fg_product = all_products[fg_handle] -%}
+           {%- assign skip_fg = false -%}
+           {%- if free_gift_exclude_handle != blank and item.product.handle == free_gift_exclude_handle -%}
+             {%- assign skip_fg = true -%}
+           {%- endif -%}
+           {%- if skip_fg == false and settings.enable_free_gift and item.product.metafields.custom.display_free_gift and fg_product -%}
+             <div
+               class="js-free-gift-config"
+               data-line-key="{{ item.key }}"
+               data-main-variant-id="{{ item.variant_id }}"
+               data-main-variant-title="{{ item.variant.title | escape }}"
+               data-has-free-gift="{{ item.properties['_Has Free Gift'] }}"
+               data-free-gift-description="{{ settings.free_gift_description | strip_html | strip_newlines | escape }}"
+             >
+               {%- for fg_variant in fg_product.variants -%}
+                 <span
+                   class="js-free-gift-variant"
+                   data-variant-id="{{ fg_variant.id }}"
+                   data-variant-title="{{ fg_variant.title | escape }}"
+                   data-variant-available="{{ fg_variant.available }}"
+                 ></span>
+               {%- endfor -%}
+             </div>
+           {%- endif -%}
+
+          {% endfor %}
+        </div>
+
+        <div class="cart__row cart__footer">
+          <div class="grid">
+            {% comment %}
+            Optional, add a textarea for special notes
+            - Your theme settings can turn this on or off. Default is on.
+            - Make sure you have name="note" for the message to be submitted properly
+            {% endcomment %}
+            {% if settings.cart_notes_enable %}
+            <div class="grid__item large--one-half cart__instructions">
+              <label class="cart__instructions__label" for="CartSpecialInstructions">{{ 'cart.general.note' | t }}</label>
+              <textarea name="note" class="input-full" id="CartSpecialInstructions">{{ cart.note }}</textarea>
+            </div>
+            {% endif %}
+            {% if total_compare_price_discount > 0  %}
+               {% assign total_discount =  cart.total_discount | divided_by: 100.00  | plus : 0.00 | plus : total_compare_price_discount | round: 2  %}
+            {% else %}
+              {% assign total_discount =  cart.total_discount | divided_by: 100.00 | plus : 0.00 | round: 2  %}
+            {% endif %}
+
+            {% assign total_discount_pointer = total_discount | split : '.' %}
+            {% if total_discount_pointer[1].size == 1 %}
+            {% assign total_discount =  total_discount | append: '0' %}
+            {% endif %}
+            <div class="grid__item {% if settings.cart_notes_enable %} large--one-half text-right{% endif %}">
+              {% comment %} promo block code starts here {% endcomment %}
+              {% assign elPrice = cart.total_price | money_without_currency | replace: ',', '' | replace: '.00', '' | plus: 0 %}
+
+              {% if settings.percentage_enable == true %}
+
+                {% if elPrice >= settings.discount_min_value_1 %}
+
+                  {% if elPrice >= settings.discount_min_value_1 and elPrice <= settings.discount_max_value_1 %}
+
+                      {% assign discountValue = settings.discount_percentage_1 | plus: 0 %}
+                      {% assign discountCode = settings.discount_code_1 %}
+
+                  {% elsif elPrice >= settings.discount_min_value_2 and elPrice <= settings.discount_max_value_2 %}
+
+                      {% assign discountValue = settings.discount_percentage_2 | plus: 0 %}
+                      {% assign discountCode = settings.discount_code_2 %}
+
+                  {% elsif elPrice >= settings.discount_min_value_3 %}
+
+                      {% assign discountValue = settings.discount_percentage_3 | plus: 0 %}
+                      {% assign discountCode = settings.discount_code_3 %}
+                  {% endif %}
+                {% endif %}
+
+                {% assign discount_message = settings.percentage_discount_message %}
+                {% assign elDiscount = discountValue | append: '%' %}
+
+                {% assign discount_message = discount_message | replace: '#savedAmount#', elDiscount | replace: '#discountCode#', discountCode %}
+              {% endif %}
+
+              {% if settings.tier_enable == true %}
+
+                {% assign coupon_icon = settings.no_discount_icon %}
+                {% assign discount_message = settings.discount_message %}
+                {% assign no_discount_message = settings.no_discount_message %}
+
+                {% if elPrice >= settings.min_value_1 %}
+
+                  {% if elPrice >= settings.min_value_1 and elPrice <= settings.max_value_1 %}
+
+                    {% assign elDiscount = settings.coupon_amount_1 | prepend: '$' %}
+                    {% assign coupon_icon = settings.coupon_icon_1 %}
+                    {% assign discountCode = settings.coupon_1 %}
+
+                  {% elsif elPrice >= settings.min_value_2 and elPrice <= settings.max_value_2 %}
+
+                    {% assign elDiscount = settings.coupon_amount_2 | prepend: '$' %}
+                    {% assign coupon_icon = settings.coupon_icon_2 %}
+                    {% assign discountCode = settings.coupon_2 %}
+
+                  {% elsif elPrice >= settings.min_value_3 %}
+
+                    {% assign elDiscount = settings.coupon_amount_3 | prepend: '$' %}
+                    {% assign coupon_icon = settings.coupon_icon_3 %}
+                    {% assign discountCode = settings.coupon_3 %}
+                  {% endif %}
+
+                  {% assign discount_message = discount_message | replace: '#savedAmount#', elDiscount | replace: '#discountCode#', discountCode %}
+                  {% assign no_discount_message = '' %}
+                {% else %}
+                  {% assign discount_message = '' %}
+
+                  {% assign elDiscount = settings.coupon_amount_1 | prepend: '$' %}
+                  {% assign elDifference = settings.min_value_1 | minus: elPrice | prepend: '$' %}
+
+                  {% assign no_discount_message = no_discount_message | replace: '#discountDifference#', elDifference | replace: '#discountAmount#', elDiscount %}
+                {% endif %}
+              {% endif %}
+
+              <p class="cart__footer__text shipping-calclate">
+                {% if discount_message.size > 0 %}
+                <span class="help-text-styling">
+                  {% if coupon_icon.size > 0 %}
+                  <img src="{{ coupon_icon | img_url: '90x' }}" />
+                  {% endif %}
+
+                  {{discount_message}}
+                </span>
+                {% endif %}
+
+                {% if no_discount_message.size > 0 %}
+                <span class="help-text-styling">
+                  {% if coupon_icon.size > 0 %}
+                  <img src="{{ coupon_icon | img_url: '90x' }}" />
+                  {% endif %}
+
+                  {{no_discount_message}}
+                </span>
+                {% endif %}
+              </p>
+              {% comment %} promo block code ends here {% endcomment %}
+              <p class="cart__footer__text">
+                <span class="cart__subtotal-title uppercase">{{ 'cart.general.subtotal' | t }}</span>
+                <span class="h3--body cart__subtotal money colorGray">{{ cart.currency.symbol }} {{ cart.original_total_price  | money_without_currency | replace: ',', '' | plus: total_compare_price_discount | replace : '.0', '.00'  }}</span>
+                
+              </p>
+              <p class="cart__footer__text">
+                <span class="cart__subtotal-title uppercase">Discount Total</span>
+                <span class="h3--body cart_dec money colorGray">- {{ cart.currency.symbol }} {{ total_discount }}</span>
+              </p>
+              <p class="cart__footer__text shipping-calclate">
+                <span class="cart__shipping-title">Shipping</span>
+                <span class="h3--body cart__shipping money colorGray">Free</span>
+              </p>
+
+              <p class="cart__footer__text cart__footer__text-tax">
+                <span class="cart__tax-title">Tax</span>
+                <span class="cart__tax-value colorGray">Calculated at checkout</span>
+              </p>
+
+
+              {% if has_closeout == true %}
+              <p class="cart__footer__text shipping-calclate">
+                  <span class="closeout-text-styling">Discount codes and other offers cannot be combined or used with closeout items.</span>
+                </p>
+              {% endif %}
+
+              <p class="cart__footer__text _ajax_subtotal_text grandTotalP">
+                <span class="cart__grandtotal-title">Estimated Total</span>
+                <span class="h3--body cart__grandtotal money" id="total"> {{cart.total_price  | money  }}</span>
+              </p>
+              {% if  hasTryNow  > 0 %}
+
+              <p  class="cart__footer__text try-now-wrap">
+
+                  <span class="label">Amount Due Today</span>
+
+                  <span class="trynow-value"></span>
+
+              </p>
+
+             {% endif %}
+              <p class="cart__footer__text shipping_default_text"><em>{{ 'cart.general.shipping_at_checkout' | t }}</em></p>
+
+              <div class="product-finance">
+                <div class="affirm-as-low-as"
+                     style="{% if cart.currency.iso_code == 'CAD' %}display: none;{% endif %}"
+                     data-page-type="cart"
+                     data-amount="{{ cart.original_total_price }}"
+                     data-learnmore-show="false"
+                     data-affirm-color="blue"
+                     data-affirm-type="logo">
+                  &nbsp;
+                </div>
+              </div>
+              
+              <a href="/cart" class="btn btn-cart cs-btn-full shadow">VIEW YOUR CART</a>
+
+              <span class="cart-checkout">
+                <button type="submit" name="checkout" class="btn btn-green shadow cs-btn-full" value="Checkout"><i style="font-size: 25px;" class="mdi mdi-lock-outline"></i> Secure Checkout</button>
+                <span class="inline-loader"><i class="mdi mdi-loading mdi-spin"></i></span>
+              </span>
+              {% render 'additional-payment' %}
+                            {% if content_for_additional_checkout_buttons %}
+                              <div class="additional-checkout-buttons-desktop accelerated-checkout-test">
+                                <span class="dropdown-title">Buy Now with Express Checkout</span>
+                                <div class="additional-checkout-buttons additional-checkout-buttons-custom">
+                                  {{- content_for_additional_checkout_buttons -}}
+                                </div>
+                              </div>
+                              {% endif %}
+
+                              {% if content_for_additional_checkout_buttons %}
+                              <div class="additional-checkout-button-dropdown-custom-mobile accelerated-checkout-test">
+                                <div class="additional-checkout-button-dropdown" onclick="toggleCheckoutButtons()">
+                                  <span class="dropdown-title"><strong>Buy Now with Express Checkout</strong></span>
+                                  <div class="additional-checkout-image-container">
+                                  <div class="dropdown-icon">
+              <div class="shop-pay-button">
+              <img src="https://cdn.shopify.com/s/files/1/0661/5815/files/Shop_Pay_Logo_white.svg?v=1741209652">
+              </div>
+              <div class="paypal-button">
+                  <img src="https://cdn.shopify.com/s/files/1/0661/5815/files/paypal-logo.svg?v=1741209712">
+                  </div>
+             <div class="apple-pay-button">
+                <img src="https://cdn.shopify.com/s/files/1/0661/5815/files/apple.svg?v=1742926308">
+                </div>
+            </div>
+                                  <span class="additional-checkout-button-dropdown-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg></span>
+                                  </div>
+                                  </div>
+                                <div class="additional-checkout-buttons additional-checkout-buttons-custom additional-checkout-button-dropdown-custom"
+                                  style="display:none">
+                                  {{- content_for_additional_checkout_buttons -}}
+                                </div>
+                              </div>
+                              {% endif %}
+
+                              {% comment %} cart chat info code starts here {% endcomment %}
+                              <p class="cart-chat-info">
+                                <strong>Have questions?</strong><br />
+                                <a id="openchat" href="javascript:void(0);" onclick="zE('messenger', 'open');">
+                                    Chat available everyday 10am - 6pm EST.
+                                </a>
+                            </p>
+                             {% comment %} cart chat info code ends here {% endcomment %}
+
+                             {% comment %} wgd block code starts here {% endcomment %}
+                              {% if show_wgd_block %}
+                              <div class="wgd-cart-container">
+                                <img src="https://cdn.shopify.com/s/files/1/0661/5815/files/icons8-info-50.png?v=1693508854" alt="info icon">
+                                <p>In-Home Setup & Removal Available, Select at Checkout</p>
+                              </div>
+                              {% endif %}
+                             {% comment %} wgd block code ends here {% endcomment %}
+
+                             {% comment %} Price disclaimer code starts here {% endcomment %}
+                              {% if settings.price_disclaimer %}
+                              <div class="price-disclaimer"><p style="color:{{ settings.price_disclaimer_text_color }}">{{ settings.price_disclaimer }}</p></div>
+                              {% endif %}
+                             {% comment %} Price disclaimer code ends here {% endcomment %}
+            </div>
+          </div>
+        </div>
+      </div>
+     
+      
+     
+    </div>
+  </form>
+
+    {% if request.path == '/cart' %}
+      {% include 'cart-addon-items' %}
+    {% else %}
+   
+    {% endif %}
+  </div>
+</div>
+{% section 'brand-trust-point-icon-grid' %}
+{% section 'pdp-simple-grid' %}
+{% section 'trial-slideshow-reviews' %}
+{% section 'Tnp-faq-component' %}
+{% else %}
+{% comment %}
+The cart is empty
+{% endcomment %}
+
+<div class="empty-cart-container">
+  <div id="AjaxifyCart" class="ajaxcart__content two">
+    <form class="cart cartForm">
+      <div class="empty-cart-Heading">
+        <div class="cartForm_heading">
+          <button type="button" class="ajaxcart__close _close_ajax_new" title="Close"><i class="mdi mdi-close mdi-24px"></i></button>
+          <h3>{{ 'cart.general.title' | t }}</h3>
+        </div>
+      </div>
+
+      <div class="cartForm_left_content __empty_cart">
+        <div class="wrapper page-margin text-center __empty_cart__wrappercontainer">
+          <h3 class="h3">{{ 'cart.general.title' | t }}</h3>  
+          <div class="empty-cart-box">
+            <p>{{ 'cart.general.empty' | t }}</p>
+          </div>
+
+          <a href="/collections/mattresses" class="btn btn-green shadow cs-btn-full">{{ 'cart.general.continue_browsing_html' | t }}</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+<script>
+  // Get the product title element
+  var productTitleElement = document.querySelector('.cart__item__title a');
+
+  // Check if the product title contains the word "recycling"
+  if (productTitleElement && productTitleElement.textContent.toLowerCase().includes('recycling')) {
+    // If it contains "recycling," hide the price block
+    var oldPriceElement = document.querySelector('.price-old');
+    var newPriceElement = document.querySelector('.price-new');
+    if (oldPriceElement && newPriceElement) {
+      oldPriceElement.style.display = 'none';
+      newPriceElement.style.display = 'none';
+    }
+  }
+  $(".product-details-wrapper").on("click", ".close, .cs-tooltip-btn", function(){
+    $(".product-details-wrapper").fadeOut();
+});
+$(".price-details-link").click(function(){
+    $(".product-details-wrapper").fadeIn();
+});
+document.querySelector('.payment-buttons').addEventListener('click', function() {
+  document.querySelector('.cart-checkout button').click();
+});
+</script>
+{{ 'free-gift-cart-reconcile.js' | asset_url | script_tag }} 
+
+<style>
+  {% comment %} #your-shopping-cart .price-disclaimer {
+    display: none;
+} {% endcomment %}
+  .wgd-cart-container {
+    background: rgba(249, 250, 251, 1);
+    border: 1px solid rgba(208, 213, 221, 1);
+    border-radius: 8px;
+    margin-top: 15px;
+    padding: 16px 12px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.wgd-cart-container img {
+    width: 32px;
+    display: block;
+}
+.wgd-cart-container p {
+    margin: 0;
+    color: rgba(29, 41, 57, 1);
+    font-weight: 600;
+}
+.price-disclaimer p {
+    margin: 1rem 0 0 0;
+    font-size: 12px;
+}
+</style>

@@ -1,0 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "buy_box": {
+      "type": "accessories-pillows-buy-box",
+      "settings": {
+        "background_color": "#1e64dc",
+        "text_color": "#ffffff",
+        "discount_text": "30% OFF – CODE: SUMMER"
+      }
+    },
+    "accessory_specs": {
+      "type": "accessory-specs-section",
+      "custom_css": [
+        ".accordian-pdpd-container {margin: 0 auto;}",
+        ".accordian-title {padding: 0 0 0 2.5rem;}",
+        "@media (max-width: 767px) {.accordian-title {padding: 0; }}"
+      ],
+      "settings": {
+        "section_title": ""
+      }
+    },
+    "bullet_content": {
+      "type": "bullet-content-section",
+      "settings": {
+        "background-color": "",
+        "orientation": "row-reverse",
+        "text-color": "#000000"
+      }
+    },
+    "staggered_content": {
+      "type": "accessory-staggered-content",
+      "settings": {
+        "staggered_content_title": "",
+        "staggered_content_des": "",
+        "disabled": true
+      }
+    },
+    "review_section_HXPVmU": {
+      "type": "review-section",
+      "name": "Review Section",
+      "settings": {}
+    }
+  },
+  "order": [
+    "buy_box",
+    "accessory_specs",
+    "bullet_content",
+    "staggered_content",
+    "review_section_HXPVmU"
+  ]
+}

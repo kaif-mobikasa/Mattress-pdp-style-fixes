@@ -1,0 +1,115 @@
+{% unless section.settings.disabled %}
+  <section class="staggered-content-container">
+    <div class="staggered-content-title-description">
+      {% if section.settings.staggered_content_title != blank %}
+        <h2>{{ section.settings.staggered_content_title }}</h2>
+      {% endif %}
+      {% if section.settings.staggered_content_des != blank %}
+        <div>{{ section.settings.staggered_content_des }}</div>
+      {% endif %}
+    </div>
+    {% assign staggered_content = product.metafields.custom.staggered_content_pdp_image_and_text_.value %}
+    {% if staggered_content != blank %}
+      <div class="staggered-content-main-container">
+        <div class="staggered-content-container staggered_section__wrapper">
+          {% for product in staggered_content %}
+            <div class="staggered_block" {% cycle 'style="flex-direction: row"', 'style="flex-direction: row-reverse"' %}>
+              {% if product.image != blank %}
+                <div class="staggered_media">
+                  <img src="{{ product.image | img_url:"master" }}">
+                </div>
+              {% endif %}
+              <div class="staggered_text_content {% cycle 'positionRight', 'positionLeft' %}">
+                {% if product.title != blank %}
+                  <h2 class="staggered_block_heading">{{ product.title }}</h2>
+                {% endif %}
+                {% if product.description != blank %}
+                  <div class="staggered_block_detail_text">{{ product.description }}</div>
+                {% endif %}
+                {% if product.flag_text_optional_ != blank %}
+                  <p><i class="mdi mdi-check" style="color:#444;"></i>{{ product.flag_text_optional_ }}</p>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </section>
+{% endunless %}
+
+<style>
+  .staggered-content-title-description {
+    padding-bottom: 32px;
+  }
+  .staggered-content-title-description h2 {
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 32px;
+    text-align: center;
+    color: #1d2939;
+  }
+  .staggered-content-title-description div p {
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 26px;
+    text-align: center;
+    color: #1d2939;
+    width: 700px;
+    margin: auto;
+  }
+  .staggered-content-item {
+    display: flex;
+    padding: 2em 0;
+    align-items: center;
+    justify-content: center;
+  }
+  .staggered-content-container.staggered_section__wrapper {
+    padding-top: 0 !important;
+  }
+  @media (max-width: 767px) {
+    .staggered-content-title-description {
+      padding: 0 15px;
+      width: 100%;
+    }
+    .staggered-content-title-description div p {
+      width: 100%;
+    }
+    .staggered-content-title-description h2 {
+      font-size: 1.7rem;
+    }
+    .staggered-content-title-description div p {
+      font-size: 1.1em;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Staggered Content Image",
+  "class": "shopify-section--custom-html",
+  "settings": [
+    {
+      "type": "text",
+      "id": "staggered_content_title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "staggered_content_des",
+      "label": "Description"
+    },
+    {
+      "type": "checkbox",
+      "id": "disabled",
+      "label": "Display Section",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Staggered Content Image"
+    }
+  ]
+}
+{% endschema %}

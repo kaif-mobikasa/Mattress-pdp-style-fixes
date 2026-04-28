@@ -1,0 +1,62 @@
+{% if template.name == 'article' %}
+{% assign faq_data = article.metafields.custom.blog_faq_section.value %}
+{% endif %}
+
+{% unless faq_data == blank %}  
+  {% style %}
+    .accordion-section-content .metafield-rich_text_field ul{
+    list-style: inherit;
+    padding: revert;
+    }
+    .faq-subheader{
+      text-align: center;
+    }
+  {% endstyle %}
+
+
+<div class="container">
+  <div class="faq-section">
+    {% if faq_data.section_header != blank %}
+    <h2 class="pfeatures-title">{{ faq_data.section_header }}</h2>
+    {% endif %}
+    {% if faq_data.section_subheader != blank %}
+    <p class="faq-subheader">{{ faq_data.section_subheader }}</p>
+    {% endif %}
+
+    {% for entry in faq_data.entries.value %}
+      {% if  entry.question != blank %}
+      <div class="accordion {% if section.settings.data_view_type == 'list' %}static-has-type-list{% else %}static-has-type-accordion static-style-icon static-has-icon-{{settings.data_view_icon_position}}{% endif %}">
+        <div class="accordion-section">
+          {% if section.settings.data_view_type == 'list' %}
+            <span class="accordion-section-title" style="color: {{section.settings.accordion_heading_color}}">
+              {{- entry.question -}}
+            </span>
+          {% else %}
+            <a
+              class="accordion-section-title {% if section.settings.data_view_type == 'accordion' and forloop.index == 1 %}active{% endif %}"
+              style="color: {{section.settings.accordion_heading_color}}"
+              href="javascript:void()"
+              data-href="#accordion-{{forloop.index}}"
+            >
+              {{- entry.question -}}
+            </a>
+          {% endif %}
+
+          <div
+            id="accordion-{{forloop.index}}"
+            class="accordion-section-content {% if section.settings.data_view_type == 'accordion' and forloop.index == 1 %}open{% endif %}"
+          >
+            {{ entry.answer | metafield_tag }}
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    {% endfor %}
+
+    <div class="flex flex-align-items-center flex-justify-content-center">
+      <a class="btn-white btn shadow" href="/apps/help-center">View More FAQ</a>
+    </div>
+  </div>
+</div>
+{% endunless %}
+

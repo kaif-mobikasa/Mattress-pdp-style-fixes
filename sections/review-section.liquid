@@ -1,0 +1,37 @@
+{% if product.metafields.custom.display_reviews_widget == true %}
+<section id="review-section" class="ypreviews">
+  <div class="ypreviews-wrap">
+    {% if product.handle == 'elite-hybrid-mattress' %}
+      <h2 class="reviews_heading" id="reviews">Bear Elite Hybrid Reviews</h2>
+    {% elsif product.handle == 'star-hybrid-mattress' %}
+      <h2 class="reviews_heading" id="reviews">Star Hybrid Reviews</h2>
+      {% elsif product.handle == 'summit-platform-bed' %}
+        <h2 class="reviews_heading" id="reviews">Summit Platform Bed Reviews</h2>
+    {% elsif product.handle == 'pro-hybrid-mattress' %}
+      <h2 class="reviews_heading" id="reviews">Pro Hybrid Reviews</h2>
+    {% else %}
+      <h2 class="reviews_heading" id="reviews">Bear Original Reviews</h2>
+    {% endif %}
+    <div style="margin: 0 auto; padding: 1rem; text-align: center;">
+       {% if product.handle == 'pro-hybrid-mattress' %}
+         <p class="small-link dark" data-uw-rm-sr="">*Reflects previous Bear Original - Hybrid model.</p>
+        {% else %}
+          <p class="small-link dark" data-uw-rm-sr=""></p>
+        {% endif %}
+    </div>
+   <div class="yotpo-widget-instance" data-yotpo-instance-id="544318" data-yotpo-product-id="{{product.id}}" data-yotpo-name="{{ product.title | escape }}" data-yotpo-url="{{ shop.url }}{{ product.url }}" data-yotpo-image-url="{{ product.featured_image | product_img_url: "large" | prepend: "https:" | replace: '?', '%3F' | replace: '&','%26'}}" data-yotpo-price="{{ product.price | divided_by: 100.00 }}" data-yotpo-currency="{{ shop.currency }}" data-yotpo-description="{{ product.description | escape }}"></div>
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Review Section",
+    "settings": [],
+    "presets": [
+      {
+        "name": "Review Section"
+      }
+    ]
+  }
+{% endschema %}

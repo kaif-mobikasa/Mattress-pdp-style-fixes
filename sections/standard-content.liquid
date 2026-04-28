@@ -1,0 +1,258 @@
+{% comment %}
+  TODO: improve the class name reusability for better consistency accross pages.
+{% endcomment %}
+
+<style>
+  .standard-img-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .standard-img-wrapper-centered {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .standard-btn-wrapper {
+    width: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem auto;
+  }
+  .standard-content-section {
+    padding: 2rem 1rem;
+  }
+  #{{- section.id -}}.standard-content-section {
+    {% if section.settings.background_color != blank %}
+      background:{{ section.settings.background_color }}
+    {% endif %}
+  }
+  #{{- section.id -}}.standard-content-section .standard-content_header, #{{- section.id -}}.standard-content-section .standard-content_text {
+    {% if section.settings.text_color != blank %}
+      color: {{ section.settings.text_color }};
+    {% endif %}
+  }
+
+  #{{- section.id -}}.text-left, #{{- section.id -}}.text-right{
+    max-width: 1360px;
+    margin: auto;
+  }
+  .standard-content_header, .standard-content_text {
+    width: 100%;
+    text-align: center;
+  }
+  .standard-content_header {
+    max-width: 80%;
+  	font-size: 2.25rem;
+  	line-height: 3rem;
+    text-transform: none;
+    margin: 0 auto 1rem;
+  }
+  .standard-content_text {
+    max-width: 80%;
+    margin: 0 auto;
+  	font-weight: 400;
+  	font-size: 1.25rem;
+  	line-height: 1.75rem;
+    padding: 0 0 2rem;
+  }
+  @media screen and (max-width:48rem) {
+    .standard-content_header {
+      font-size: 1.6875rem;
+      line-height: 2rem;
+      max-width: 100%;
+    }
+    .standard-content_text {
+      font-size: 1rem;
+      line-height: 1.375rem;
+      font-family: inherit;
+      padding: 1rem 0 2rem;
+      max-width: 100%;
+    }
+    .standard-btn-wrapper {
+      width: 100%;
+    }
+  }
+  #{{- section.id -}}.text-center .standard-content_header, #{{- section.id -}}.text-center .standard-content_text {
+    text-align: center;
+  }
+  #{{- section.id -}}.text-center .standard-btn-wrapper {
+    justify-content: center;
+  }
+  #{{- section.id -}}.text-left .standard-content_header, #{{- section.id -}}.text-left .standard-content_text {
+    text-align: left;
+  }
+  #{{- section.id -}}.text-left .standard-btn-wrapper {
+    justify-content: flex-start;
+  }
+  #{{- section.id -}}.text-right .standard-content_header, #{{- section.id -}}.text-right .standard-content_text {
+    text-align: right;
+  }
+  #{{- section.id -}}.text-right .standard-btn-wrapper {
+    justify-content: flex-end;
+  }
+</style>
+
+<section id="{{- section.id -}}" class="standard-content-section {{ section.settings.text_alignment }}">
+  {% for block in section.blocks %}
+    {% case block.type %}
+      {% when "standard_heading" %}
+        <h1 class="standard-content_header">
+          {{- block.settings.heading_text -}}
+        </h1>
+      {% when "standard_text" %}
+        <div class="standard-content_text">
+          {{- block.settings.standard_text -}}
+        </div>
+      {% when "standard_img" %}
+        <div class="{%if section.settings.image_alignment == "center" %} standard-img-wrapper-centered {% else %} standard-img-wrapper {% endif %}">
+          {{ block.settings.img_src | image_url: width: 800 | image_tag: width: 100, height: 100, alt: block.settings.img_src.alt, loading: "lazy" }}
+        </div>
+      {% when "button" %}
+        <div class="standard-btn-wrapper">
+          <a href="{{- block.settings.cta_link -}}" class="btn shadow {{ block.settings.button_type }}">
+            {{- block.settings.cta_text -}}
+          </a>
+        </div>
+    {% endcase %}
+  {% endfor %}
+</section>
+
+{% schema %}
+{
+  "name": "Standard Content",
+  "settings": [
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#2a2a2a"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "text-left",
+          "label": "Left"
+        },
+        {
+          "value": "text-right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "image_alignment",
+      "label": "Image Alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "standard_heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading_text",
+          "label": "Heading"
+        }
+      ]
+    },
+    {
+      "type": "standard_text",
+      "name": "Text Content",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "standard_text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "CTA Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "CTA Text"
+        },
+        {
+          "type": "url",
+          "id": "cta_link",
+          "label": "CTA Link"
+        },
+        {
+          "type": "select",
+          "id": "button_type",
+          "label": "Button Style Type",
+          "options": [
+            {
+              "value": "btn-primary",
+              "label": "Primary"
+            },
+            {
+              "value": "btn-white",
+              "label": "Secondary"
+            },
+            {
+              "value": "btn-tertiary",
+              "label": "Tertiary"
+            },
+          ]
+        },
+      ]
+    },
+    {
+      "type": "standard_img",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "img_src",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Basic Standard Content",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

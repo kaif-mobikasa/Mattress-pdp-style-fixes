@@ -1,0 +1,10 @@
+{% assign discounted_product = product.handle %}
+{% for prod in collections.all.products %}
+{% if prod.handle == discounted_product %}
+{% if settings.promobar_global_text != blank %}
+<div style="{% if settings.promobar_global_text_color %}color: {{settings.promobar_global_text_color}};{% endif %}
+{% if settings.promobar_global_bg_color %}background-color: {{settings.promobar_global_bg_color}};{% endif %}"
+    class="promo-txt promo-bg using-section-data">{{settings.promobar_global_text}}</div>
+{% endif %}
+{% endif %}
+{% endfor %}

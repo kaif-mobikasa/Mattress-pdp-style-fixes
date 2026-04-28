@@ -1,0 +1,89 @@
+{% assign bullet_content_section = product.metafields.data.accessory_product_details.value.standard_bullet_section.value %}
+
+{% style %}
+  .bullet-decoration {
+    width: 8px;
+    background: #0c324C;
+  }
+
+  .product-detail__wrapper.stretch {
+    align-items: stretch;
+  }
+
+  .product-detail__wrapper.stretch:not(:last-child) {
+    margin-bottom: 32px;
+  }
+{% endstyle %}
+
+<div
+  class="product-detail"
+  data-section-id="{{ section.id }}"
+  data-section-type="product-detail"
+  style="background-color: {{section.settings.background-color}}; color: {{section.settings.text-color}};"
+>
+  <h1 class="product-detail__header">
+    {{- bullet_content_section.title -}}
+  </h1>
+  <div class="product-detail__wrap" style="flex-direction: {{ section.settings.orientation }}">
+    <div class="product-detail__img">
+      <img
+        class="product-detail__img-image lazyload"
+        alt="{{ bullet_content_section.image.alt }}"
+        data-src="{{ bullet_content_section.image | img_url: 'master' }}"
+      >
+    </div>
+
+    <div class="product-detail__list">
+      <div class="product-detail__list-wrapper">
+        {% for bullet in bullet_content_section.bullets.value %}
+          <div class="product-detail__wrapper stretch">
+            <div class="bullet-decoration"></div>
+            <div class="product-detail__wrapper-content">
+              <h2 class="product-detail__topic-header">{{ bullet.title }}</h2>
+              <p class="product-detail__text">{{ bullet.content }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Standard Bullet Content",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background-color",
+      "label": "Background Color"
+    },
+    {
+      "type": "select",
+      "id": "orientation",
+      "label": "Orientation",
+      "options": [
+        {
+          "value": "row-reverse",
+          "label": "List on Left"
+        },
+        {
+          "value": "row",
+          "label": "List on Right"
+        }
+      ],
+      "default": "row-reverse"
+    },
+    {
+      "type": "color",
+      "id": "text-color",
+      "label": "Text Color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Standard Bullet Content"
+    }
+  ]
+}
+{% endschema %}

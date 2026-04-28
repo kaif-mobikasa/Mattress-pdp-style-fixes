@@ -1,0 +1,12 @@
+<!-- Begin Talkable integration code -->
+<script async src="https://d2jjzw81hqbuqv.cloudfront.net/integration/clients/bear-mattress.min.js"></script>
+<script>
+  window._talkableq = window._talkableq || [];
+  window._talkableq.unshift(['init', { site_id: 'bear-mattress' }]);
+  window._talkableq.push(['authenticate_customer', {
+    email: "{{customer.email}}", 
+    first_name: "{{customer.first_name}}",
+    last_name: "{{customer.last_name}}"
+  }]);
+</script>
+<!-- End Talkable integration code -->

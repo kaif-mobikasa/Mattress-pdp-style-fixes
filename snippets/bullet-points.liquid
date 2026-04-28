@@ -1,0 +1,12 @@
+{% comment %}
+  Bullet Points Item Snippet
+  Renders a single bullet point item with customizable class and content
+  
+  Parameters:
+  - custom_class: Additional CSS classes to apply to the bullet point item
+  - data: The content/text to display in the bullet point
+  
+  Usage:
+  {% render 'bullet-points', custom_class: 'my-custom-class', data: 'Your bullet point text' %}
+{% endcomment %}
+<li class="bullet-points-item {{ custom_class }}">{{ data }}</li>

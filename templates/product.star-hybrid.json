@@ -1,0 +1,841 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "tnp_mattress_dimensions_4mygDF": {
+      "type": "Tnp-mattress-dimensions",
+      "settings": {}
+    },
+    "main": {
+      "type": "Product-BuyBox",
+      "blocks": {
+        "trynow_try_before_you_buy_trynow_cta_button_bzeAqq": {
+          "type": "shopify://apps/trynow-try-before-you-buy/blocks/trynow-cta-button/4c8ee11a-0e2d-4d12-800e-b312601aebc7",
+          "settings": {
+            "button_title": "Try Before You Buy",
+            "cta_button_custom_css": "",
+            "button_classes": "",
+            "button_margin": "0px 0px 5px 0px",
+            "description": "Try at home for [trial_period] days",
+            "description_font_size": 12,
+            "description_color": "#000000",
+            "view_collection_text": "View TryNow collection",
+            "collection": "",
+            "add_to_cart_container_selector": "",
+            "gated_toggle_font_size": 12,
+            "gated_toggle_size": 0.7,
+            "autoposition": false
+          }
+        }
+      },
+      "block_order": [
+        "trynow_try_before_you_buy_trynow_cta_button_bzeAqq"
+      ],
+      "custom_css": [],
+      "settings": {
+        "background_color": "#d44316",
+        "text_color": "#ffffff",
+        "discount_text": "35% OFF – CODE: EARLYLD",
+        "hide_add_on_desktop": false,
+        "hide_add_on_mobile": true
+      }
+    },
+    "tnp_pdp_icon_grid_UcD74J": {
+      "type": "Tnp-pdp-icon-grid",
+      "blocks": {
+        "text_XRc7Dg": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Icons_Final_Moon_Light_0d72ae61-b22f-463d-96aa-0ffe6dfec8d0.png",
+            "icon_alt": "Large Star",
+            "icon-svg": "",
+            "icon-size": "large",
+            "text": "120-Night Sleep Trial"
+          }
+        },
+        "text_tzU4eF": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Truck_Light_b48b3be5-516c-48d4-810a-372290de5a50.png",
+            "icon_alt": "Moving Truck",
+            "icon-svg": "",
+            "icon-size": "large",
+            "text": "Free Shipping & Free Returns"
+          }
+        },
+        "text_eRJ9hV": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Ribbon_Light_6a9103b4-c771-4797-a726-df1c097ebd16.png",
+            "icon_alt": "Award Ribbon",
+            "icon-svg": "",
+            "icon-size": "large",
+            "text": "Limited Lifetime Warranty"
+          }
+        },
+        "text_HBm3Nw": {
+          "type": "text",
+          "settings": {
+            "icon": "shopify://shop_images/Leaf_Light_b502211e-8eb4-4591-b761-67899e72b4a5.jpg",
+            "icon_alt": "Leaves",
+            "icon-svg": "",
+            "icon-size": "large",
+            "text": "GREENGUARD Gold Certified"
+          }
+        }
+      },
+      "block_order": [
+        "text_XRc7Dg",
+        "text_tzU4eF",
+        "text_eRJ9hV",
+        "text_HBm3Nw"
+      ],
+      "settings": {
+        "toggle": true,
+        "background-color": "",
+        "text-color": "",
+        "highlighted_text": "*Free shipping for contiguous US only."
+      }
+    },
+    "tnp_section_publications_PCxk6X": {
+      "type": "Tnp-section-publications",
+      "blocks": {
+        "text_djdwfH": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "Green-Icon-CertiPUR-US.png?v=1619028543",
+            "svg_main_width": "",
+            "svg_main_height": "",
+            "message": "CertiPUR-US Certified Foams",
+            "svg_main_alt": "CertiPUR-US Badge"
+          }
+        },
+        "text_HAFiyU": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "ArizonaFactoryPadding.png?v=1688760376",
+            "svg_main_width": "",
+            "svg_main_height": "",
+            "message": "Ships Directly from our U.S. Factory",
+            "svg_main_alt": "Ships Directly from our U.S. Factory"
+          }
+        },
+        "text_T6HGpr": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "Green-Icon-Greenguard_Gold.png?v=1619028542",
+            "svg_main_width": "",
+            "svg_main_height": "",
+            "message": "GREENGUARD Gold Certified",
+            "svg_main_alt": "GREENGUARD Gold Badge"
+          }
+        },
+        "text_pjUp4y": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "svg_main_image": "Green-Icon-Greenguard_Gold.png?v=1619028542",
+            "svg_main_width": "",
+            "svg_main_height": "",
+            "message": "GREENGUARD Gold Certified",
+            "svg_main_alt": "GREENGUARD Gold Badge"
+          }
+        },
+        "text_W9jRDY": {
+          "type": "text",
+          "settings": {
+            "svg_main_image": "Green-Icon-No-Fiberglass.png?v=1622655880",
+            "svg_main_width": "",
+            "svg_main_height": "",
+            "message": "Fiberglass-Free Fire Barrier",
+            "svg_main_alt": "Fiberglass Free"
+          }
+        }
+      },
+      "block_order": [
+        "text_djdwfH",
+        "text_HAFiyU",
+        "text_T6HGpr",
+        "text_pjUp4y",
+        "text_W9jRDY"
+      ],
+      "settings": {
+        "toggle": true,
+        "title": "Non-Toxic, Certified Clean and Assembled in America",
+        "text-color": "",
+        "background-color": ""
+      }
+    },
+    "tnp_simple_grid_2_FeCWbf": {
+      "type": "Tnp-simple-grid-2",
+      "blocks": {
+        "text_ppRKWr": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Sleepopolis-StarHybridPDP.png",
+            "title": "Best Cooling Hybrid Mattress 2023",
+            "description": "Sleepopolis"
+          }
+        },
+        "text_fLJbnH": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/StarHybrid-CNETPDP.png",
+            "title": "Best Value Pillow Top Mattress",
+            "description": "CNET"
+          }
+        },
+        "text_RKDU3M": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/MattressClarity-StarHybridPDP.png",
+            "title": "Best Hybrid Mattress for Back Pain 2023",
+            "description": "Mattress Clarity"
+          }
+        },
+        "text_T8D6NU": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/SleepFoundation-StarHybridPDP.png",
+            "title": "Best for Muscle Recovery",
+            "description": "Sleep Foundation"
+          }
+        }
+      },
+      "block_order": [
+        "text_ppRKWr",
+        "text_fLJbnH",
+        "text_RKDU3M",
+        "text_T8D6NU"
+      ],
+      "settings": {
+        "toggle": true,
+        "title": "What The Experts Are Saying",
+        "bottom_line": "",
+        "background-color": "rgba(0,0,0,0)",
+        "text-color": "#3c3c3f",
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small"
+      }
+    },
+    "tnp_pdp_imageblockcontent_6Mrbd9": {
+      "type": "Tnp-pdp-imageblockcontent",
+      "settings": {
+        "featured_bm_image": "shopify://shop_images/StarHybrid-FoamLayers-PDPFeatures-1991x1120.jpg",
+        "tab_image": "shopify://shop_images/StarHybrid-FoamLayers-PDPFeaturesTablet-2048x1026.jpg",
+        "mob_image": "shopify://shop_images/StarHybrid-FoamLayers-PDPFeaturesMobile-1913x1252.jpg",
+        "textarea_measurement_bm": "<ol>\n    <li>Moisture wicking, cool to the touch hand-quilted cover\n        <span class=\"caption\">\n            uses HydroCool® technology to create a cool and fast drying sleep surface.</span>\n        <br>\nAdd Celliant Infused Cover (optional) <span class=\"caption\"> with Sleep Recovery Technology™ to help regulate body temperature, promote faster recovery and improve overall well-being.</span>\n    </li>\n    <li>Gel Foam\n        <span class=\"caption\">\nlayer for cooling and pressure relief\n        </span>\n    </li>\n    <li>Responsive Comfort Foam\n        <span class=\"caption\">\n           adapts to all body types and sleep positions offering additional airflow and pressure relief\n        </span>\n    </li>\n    <li>Edge-to-edge individually encased coils\n        <span class=\"caption\">\n           reinforces the strength and integrity of your mattress for superior support\n        </span>\n    </li>\n\n   \n</ol>\n<h5><a class=\"btn btn-white shadow\" href=\"/pages/compare\">Compare Features</a></h5>",
+        "bottom_text": "Looking for a specific firmness? Check out our firmness guide.",
+        "bottom_link": "/pages/firmness-guide"
+      }
+    },
+    "star_comp_pdp_bear_hybrid_Ty6wa7": {
+      "type": "star-comp-pdp-bear-hybrid",
+      "settings": {
+        "titlehybrid": "Upgrade to Elite Hybrid",
+        "deschybrid": ""
+      }
+    },
+    "star_modal_schema_TGPNta": {
+      "type": "Star-modal-schema",
+      "settings": {}
+    },
+    "tnp_staggered_content_zn9khq": {
+      "type": "Tnp-staggered-content",
+      "blocks": {
+        "text_gx38cR": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Bear-Elite-Celliant-Closeup.jpg?v=1751308866",
+            "fallbackImageText": "celliant cover fabric with blue cooling waves and silver sparkle pattern",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Restorative Rest with Sleep Recovery Technology™",
+            "detail_description_text_color": "",
+            "detail_description": "Upgrade to our CELLIANT Infused Cover for advanced cooling and overnight recovery. Bio-responsive fibers transform body heat to infrared energy, offering passive support for active lifestyles. CELLIANT helps you:",
+            "misc_text_color": "",
+            "detail_misc_text": "Regulate temperature|Recover quicker from physical activity*|Fall asleep faster and stay asleep longer*",
+            "detail_disclaimer_text": "<p>*Source: CELLIANT Pilot Sleep Study Dr. Marcel Hungs & Dr. Annabel Wang, University of California - Irvine Medical Center, 2010. Results not achieved by all subjects in the study. Further studies are warranted before drawing conclusions as to CELLIANT® sleep benefits.</p>",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_3WCNBi": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/StarHybrid-FoamLayers-EnviroFootCutout-1925x1444.jpg?v=1706288887",
+            "fallbackImageText": "Good airflow through the foam and coils of the Star Hybrid",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Sleep Cool and Breezy",
+            "detail_description_text_color": "",
+            "detail_description": "Sleep easy with on cooling gel foam, layered with innerspring coils and Sleep Recovery Technology™ for a cool-to-the-touch sensation.",
+            "misc_text_color": "",
+            "detail_misc_text": "Stay cool throughout the night",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_bwayUG": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/StarHybrid-Lifestyle-ManEdgeFirmness-1980x1485.jpg?v=1678129827",
+            "fallbackImageText": "Man feeling the edge support of the Star Hybrid mattress",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Full Support from Edge to Edge",
+            "detail_description_text_color": "",
+            "detail_description": "Extra strong edge coils allow for enhanced edge support along the perimeter of the mattress.",
+            "misc_text_color": "",
+            "detail_misc_text": "Supportive edges reduce roll-off",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_JAJwFb": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/3x4_Star_Hybrid_Lifestyle_for_Homepage.jpg?v=1756151657",
+            "fallbackImageText": "Tufted mattress cover with GREENGUARD Gold badge",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "GREENGUARD Gold Certified",
+            "detail_description_text_color": "",
+            "detail_description": "The Star Hybrid mattress is <a href=\"https://www.bearmattress.com/blogs/news/what-do-greenguard-gold-and-certipur-us-mattress-certifications-mean\">GREENGUARD Gold Certified</a> by UL for low emissions. It is scientifically proven to meet some of the world’s most rigorous, third-party emissions standards for chemical exposure and pollutants, such as volatile organic compounds (VOCs), formaldehyde and phthalates.",
+            "misc_text_color": "",
+            "detail_misc_text": "Less harsh chemicals, for a cleaner sleep",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_gx38cR",
+        "text_3WCNBi",
+        "text_bwayUG",
+        "text_JAJwFb"
+      ],
+      "settings": {
+        "background-color": "",
+        "staggered_heading_tnp": "",
+        "staggered_firmness_section": false
+      }
+    },
+    "feature_comparison_VtAqy7": {
+      "type": "feature-comparison",
+      "name": "Feature Comparison",
+      "settings": {
+        "section_padding_top": 40,
+        "section_padding_bottom": 40
+      }
+    },
+    "tnp_yotpo_pdp_gallery_kmqACD": {
+      "type": "Tnp-yotpo-pdp-gallery",
+      "settings": {
+        "title": "Happy Hybrid Owners",
+        "text_color": "#000000",
+        "background_color": "#f7f7f7",
+        "description": "Checkout some honest customer reviews"
+      }
+    },
+    "review_section_URXY63": {
+      "type": "review-section",
+      "settings": {}
+    },
+    "tnp_staggered_content_fBDakw": {
+      "type": "Tnp-staggered-content",
+      "blocks": {
+        "text_89imid": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/HybridPDP_2x_564f12f6-8fc1-449e-be21-fb935e833e04.png?v=1645193601",
+            "fallbackImageText": "Rating 6.8 on a scale from 1 to 10",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Star Hybrid Firmness Rating",
+            "detail_description_text_color": "",
+            "detail_description": "We’ve done our research; over 80% of sleepers prefer a mattress that rates between 5 and 7.5. We rate the Star Hybrid 6.8 out of 10 (on a scale of 1 to 10, where 10 is the most firm). Most owners of the Star Hybrid are couples, and side or combination sleepers who prefer a medium-firm feeling.\n<br><br>\n<a href=\"#\">Read more about mattress firmness in our complete firmness guide.\n</a>",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "detail_disclaimer_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_89imid"
+      ],
+      "settings": {
+        "background-color": "",
+        "staggered_heading_tnp": "",
+        "staggered_firmness_section": false
+      }
+    },
+    "tnp_slideshows_review_bdE4Nm": {
+      "type": "Tnp-slideshows-review",
+      "blocks": {
+        "button_rC7Qpq": {
+          "type": "button",
+          "settings": {
+            "heading-text-color": "",
+            "section_rich_text": "<q>Overall, the set is fantastic. We look forward to bedtime every night knowing that we now can fall asleep quickly and wake up rested.</q>",
+            "section_source_text": "Edward V.",
+            "verified_soruce_toggle": true,
+            "section_image": "",
+            "section_star_icon": true,
+            "section_check_icon": false,
+            "section_link": "",
+            "show_cta_toggle": false,
+            "cta_text": "",
+            "button-background-color": "",
+            "button-text-color": "",
+            "button-border-color": "",
+            "use-shadow": false
+          }
+        },
+        "button_7YPCem": {
+          "type": "button",
+          "settings": {
+            "heading-text-color": "",
+            "section_rich_text": "<q>We wanted something right in between firm and soft and that's exactly what we got.</q>",
+            "section_source_text": "Sally G.",
+            "verified_soruce_toggle": true,
+            "section_image": "",
+            "section_star_icon": true,
+            "section_check_icon": false,
+            "section_link": "",
+            "show_cta_toggle": false,
+            "cta_text": "",
+            "button-background-color": "",
+            "button-text-color": "",
+            "button-border-color": "",
+            "use-shadow": false
+          }
+        },
+        "button_kDmGrd": {
+          "type": "button",
+          "settings": {
+            "heading-text-color": "",
+            "section_rich_text": "<q>He prefers firm and I prefer soft. This bed is the best of every world, both of our back pains have dissipated. We wake up happy and refreshed every morning.</q>",
+            "section_source_text": "Meghan B.",
+            "verified_soruce_toggle": true,
+            "section_image": "",
+            "section_star_icon": true,
+            "section_check_icon": false,
+            "section_link": "",
+            "show_cta_toggle": false,
+            "cta_text": "",
+            "button-background-color": "",
+            "button-text-color": "",
+            "button-border-color": "",
+            "use-shadow": false
+          }
+        }
+      },
+      "block_order": [
+        "button_rC7Qpq",
+        "button_7YPCem",
+        "button_kDmGrd"
+      ],
+      "settings": {
+        "toggle": true,
+        "background-color": "",
+        "background-repeat": "no-repeat",
+        "section_header": "See Why These Customers Love Bear"
+      }
+    },
+    "tnp_advantage_grid_VexTer": {
+      "type": "Tnp-advantage-grid",
+      "blocks": {
+        "text_wVRRgU": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Celliant_Light.jpg",
+            "main_image_alt": "Celliant",
+            "title": "Faster Recovery",
+            "text": "Woven with <a href=\"https://www.bearmattress.com/pages/technology\">Celliant's Infrared Yarn Technology</a>, the quilted, hand-tufted cover of the Star Hybrid harnesses your body's natural energy to promote recovery and overall well-being."
+          }
+        },
+        "text_4Qgjpg": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/TempReg_Light_54cd1a69-22e7-4b5e-8872-8acc01aedfba.jpg",
+            "main_image_alt": "Cool Thermometer",
+            "title": "Cooler Sleep",
+            "text": "Cooling gel foam combined with the increased airflow through the coils creates a heat-dissipating, temperature-regulating system that promotes better airflow distribution resulting in a cooler night's sleep."
+          }
+        },
+        "text_79DPB4": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Leaf_Light_b502211e-8eb4-4591-b761-67899e72b4a5.jpg",
+            "main_image_alt": "Leaves",
+            "title": "Environmentally-Friendly",
+            "text": "With <a href=\"https://www.bearmattress.com/blogs/news/what-do-greenguard-gold-and-certipur-us-mattress-certifications-mean\">Greenguard Gold and CertiPUR-US Certifications </a>the Star Hybrid mattress has met some of the world's most rigorous and comprehensive standards for low emissions of volatile organic compounds (VOCs) into indoor air."
+          }
+        }
+      },
+      "block_order": [
+        "text_wVRRgU",
+        "text_4Qgjpg",
+        "text_79DPB4"
+      ],
+      "settings": {
+        "background-color": "",
+        "text-color": "",
+        "header": "The Star Hybrid Advantage"
+      }
+    },
+    "tnp_pdp_accordion_PYrRBy": {
+      "type": "Tnp-pdp-accordion",
+      "blocks": {
+        "measurementgrid_GqLt7b": {
+          "type": "measurementgrid",
+          "settings": {
+            "title_heading": "Measurements & Dimensions",
+            "title_subheading": "<span class=\"fine-print dark\">W x L x H </span>",
+            "size_name_1": "Queen",
+            "block_dimension_1": "60\" x 80\" x 13\"",
+            "weight_dimension_1": "110 lbs.",
+            "size_name_2": "King",
+            "block_dimension_2": "76\" x 80\" x 13\"",
+            "weight_dimension_2": "140 lbs.",
+            "size_name_3": "Cal King",
+            "block_dimension_3": "72\" x 84\" x 13\"",
+            "weight_dimension_3": "140 lbs.",
+            "size_name_4": "Full",
+            "block_dimension_4": "54\" x 75\" x 13\"",
+            "weight_dimension_4": "80 lbs.",
+            "size_name_5": "Twin",
+            "block_dimension_5": "38\" x 75\" x 13\"",
+            "weight_dimension_5": "60 lbs.",
+            "size_name_6": "Twin XL",
+            "block_dimension_6": "38\" x 80\" x 13\"",
+            "weight_dimension_6": "60 lbs.",
+            "size_name_7": "Split King",
+            "block_dimension_7": "76\" x 80\" x 13\"",
+            "weight_dimension_7": "2 X 60 lbs.",
+            "size_name_8": "",
+            "block_dimension_8": "",
+            "weight_dimension_8": ""
+          }
+        },
+        "detailtopic_xmPhCp": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Materials & Certifications",
+            "certification_subhead": "",
+            "certification_content": "<p>The Star Hybrid mattress is <strong>GREENGUARD Gold Certified</strong>\n</p>\n<p>Simply put, <a href=\"https://www.ul.com/resources/ul-greenguard-certification-program\" target=\"_blank\">GREENGUARD Certification</a> ensures that a product has met some of the world's most rigorous and comprehensive standards for low emissions of volatile organic compounds (VOCs) into indoor air.</p>\n<p>The <a href=\"https://www.ul.com/resources/ul-greenguard-certification-program\" target=\"_blank\">GREENGUARD Gold Certifications</a> requirements comply with the State of California’s Department of Public Health Services Standard Practice for Specification Section 01350 (California Section 01350) for testing chemical emissions from building products used in schools and other environments. As such, GREENGUARD Gold Certified products can be used to earn valuable credits in the CHPS Best Practices Manual for K-12 schools, the US Green Building Council's LEED® Green Building Rating Systems, the Green Guide for Healthcare, the NAHB Green Building Guidelines, Green Globes, Regreen and many other building codes, standards and specifications.</p>\n<p>Star Hybrid's foams are <a href=\"http://certipur.us/about-the-seal/\" target=\"_blank\">CertiPUR-US® certified.</a> </p><ul>\n<li>Made without ozone depleters</li>\n<li>Made without Polybrominated Diphenyl Ethers (PBDE) flame retardants</li>\n<li>Made without mercury lead and other heavy metals</li>\n<li>Made without formaldehyde</li>\n<li>Made without phthalates regulated by the Consumer Product Safety Commission (CPSC)</li> \n<li>Contains low Volatile Organic Compound (VOC) emissions for indoor air quality (less than 0.5 parts per million)</li>\n</ul>\n\n<p>\n<a href=\"/pages/technology\" target=\"_blank\">Celliant® fibers</a> have been determined as a medical device and general wellness product by the FDA.*\n</p>\n<p class=\"fine-print dark\">*The FDA has determined that Celliant products are medical devices as defined in section 201(h) of the Federal Food, Drug and Cosmetic Act and are general wellness products. Celliant is a registered trademark of Hologenix LLC</p>"
+          }
+        },
+        "detailtopic_ReeKU8": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Warranty",
+            "certification_subhead": "",
+            "certification_content": "Limited Lifetime Warranty. <a href=\"/pages/warranty\" target=\"_blank\">Read More</a>"
+          }
+        },
+        "detailtopic_3e6KgT": {
+          "type": "detailtopic",
+          "disabled": true,
+          "settings": {
+            "certification_head": "Country of Origin",
+            "certification_subhead": "",
+            "certification_content": "Made in our Arizona factory, using US and international parts."
+          }
+        },
+        "detailtopic_jbFQCz": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Shipping Info",
+            "certification_subhead": "",
+            "certification_content": "<p>Fast, Free Shipping | Ships within 3-7 Days.</p>\n\n<p>Ships FREE via FedEx. Delivery times may vary depending on its final destination. The mattress is compressed, vacuum sealed and rolled into a box that is 45” x 20.5” x 20.5\". <strong>We recommend that two people set up the mattress.</strong></p>\n\n<p class=\"fine-print dark\">NOTE: Additional fees may apply for shipping to Alaska or Hawaii.</p>"
+          }
+        },
+        "detailtopic_jKB3BU": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Return Policy",
+            "certification_subhead": "",
+            "certification_content": "You have 120 nights from the time of delivery to request a return of your mattress. Returns are free of charge. <a href=\"https://www.bearmattress.com/pages/return-policy\">Read more.</a>"
+          }
+        },
+        "detailtopic_4ATqhg": {
+          "type": "detailtopic",
+          "settings": {
+            "certification_head": "Where is this Made?",
+            "certification_subhead": "",
+            "certification_content": "<p>Made in America using foreign and domestic components.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "measurementgrid_GqLt7b",
+        "detailtopic_xmPhCp",
+        "detailtopic_ReeKU8",
+        "detailtopic_3e6KgT",
+        "detailtopic_jbFQCz",
+        "detailtopic_jKB3BU",
+        "detailtopic_4ATqhg"
+      ],
+      "settings": {
+        "show_accordion": true,
+        "heading-text-color": "",
+        "text-color": "",
+        "accordion_heading_color": "",
+        "accordion_subheading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right"
+      }
+    },
+    "pdp_financing_blocks_YYD6FY": {
+      "type": "pdp-financing-blocks",
+      "blocks": {
+        "text_fVDWij": {
+          "type": "text",
+          "settings": {
+            "content_background_color": "",
+            "content_mobile_background_color": "",
+            "content_color": "",
+            "content_title": "",
+            "content_caption": "",
+            "content_image": "shopify://shop_images/woman-sleeping-on-stomach-iStock-959296204.jpg",
+            "content_image_alt": "Person sleeping on white Bear Hybrid in bedroom next to nightstand with piggy bank",
+            "content_image_link": "shopify://pages/financing",
+            "content_desc": "",
+            "content_cta_text": "",
+            "content_cta_link": "",
+            "content_cta_background_color": "",
+            "content_cta_color": "",
+            "content_cta_border_color": "",
+            "content_cta_use_shadow": false,
+            "content_additional": ""
+          }
+        },
+        "text_WkRgLm": {
+          "type": "text",
+          "settings": {
+            "content_background_color": "",
+            "content_mobile_background_color": "",
+            "content_color": "",
+            "content_title": "Rest Easy with Affordable Financing",
+            "content_caption": "",
+            "content_image": "shopify://shop_images/affirm-logo.png",
+            "content_image_alt": "Affirm logo",
+            "content_image_link": "",
+            "content_desc": "Qualify for easy monthly financing, and you can easily rest your head on the Bear mattress of your choice.",
+            "content_cta_text": "Prequalify Now",
+            "content_cta_link": "",
+            "content_cta_background_color": "#f4f8ff",
+            "content_cta_color": "#0c324c",
+            "content_cta_border_color": "",
+            "content_cta_use_shadow": false,
+            "content_additional": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_fVDWij",
+        "text_WkRgLm"
+      ],
+      "settings": {
+        "background_color": "#f4f8ff",
+        "content_main_mobile_background_color": ""
+      }
+    },
+    "tnp_standard_content_he3WdL": {
+      "type": "Tnp-standard-content",
+      "blocks": {
+        "button_mKnxfX": {
+          "type": "button",
+          "settings": {
+            "cta_link": "",
+            "cta_text": "Learn More",
+            "button-background-color": "",
+            "button-text-color": "",
+            "button-border-color": "",
+            "use-shadow": false
+          }
+        }
+      },
+      "block_order": [
+        "button_mKnxfX"
+      ],
+      "settings": {
+        "toggle": true,
+        "background-color": "",
+        "background-image": "shopify://shop_images/hexbackground_lightblue_6201d44a-d95a-4e15-a608-8cbec1f252ab.png",
+        "background-repeat": "no-repeat",
+        "heading-text-color": "",
+        "text-color": "",
+        "section_header": "Sleep Better with Bear & Celliant®",
+        "section_rich_text": "Select the Celliant Infused Cover for a comfort and recovery boost powered by infrared technology. Celliant fibers capture body heat, convert it into infrared energy, and reflect it back toward the body while you rest. This recycled energy promotes quality sleep, quicker recovery, and overall wellness by regulating temperature and enhancing cellular oxygenation.",
+        "section_link": "",
+        "image_pos_toggle": false,
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small",
+        "highlighted_text": ""
+      }
+    },
+    "tnp_life_style_grid_pyrrTq": {
+      "type": "Tnp-life-style-grid",
+      "blocks": {
+        "text_FhHyJW": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Icons_Final_Moon_Light_0d72ae61-b22f-463d-96aa-0ffe6dfec8d0.png",
+            "main_image_alt": "Night time",
+            "title": "120-Night Sleep Trial",
+            "text": "Try it for 120 nights in your own home. Not a good fit? We’ll pick it up with no hassle."
+          }
+        },
+        "text_jUQ64h": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Ribbon_Light_7e8e728e-d224-4c3f-a13d-2e6bb05d4759.png",
+            "main_image_alt": "Warranty ribbon",
+            "title": "Limited Lifetime Warranty",
+            "text": "We believe in our products and we back that up with an industry best, Limited Lifetime Warranty."
+          }
+        },
+        "text_ni9qq8": {
+          "type": "text",
+          "settings": {
+            "main_image": "shopify://shop_images/Truck_Light.png",
+            "main_image_alt": "Shipping truck",
+            "title": "Free Shipping & Returns",
+            "text": "Shipping and returns are always free. We always try to donate returned mattresses to charity."
+          }
+        }
+      },
+      "block_order": [
+        "text_FhHyJW",
+        "text_jUQ64h",
+        "text_ni9qq8"
+      ],
+      "settings": {
+        "background-color": "#ffffff",
+        "text-color": "",
+        "header": "Love it or Your Money Back",
+        "desktop_background_image": "shopify://shop_images/TLG-0119-Woman-Tablet-desktop_d91db8f5-9fc9-4cfd-acba-698610f78765.jpg",
+        "mobile_background_image": "shopify://shop_images/TLG-0119-Woman-Tablet-mobile_42e4ed33-2f2b-4670-900e-e5e144b12997.jpg",
+        "highlighted_text": ""
+      }
+    },
+    "tnp_faq_component_eKb4mP": {
+      "type": "Tnp-faq-component",
+      "blocks": {
+        "faqsection_iXQjBq": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "How would you rate the firmness of the Star Hybrid?",
+            "faq_content": "We designed the Star Hybrid with a nice plush, hand-tufted top, so you feel like you’re floating on a cloud, while your back and body benefit from a firm core support. Overall, it is rated as a medium-firm mattress, and on a scale of 1 to 10, with 10 being most firm, Bear Hybrid is categorized as a 6.8."
+          }
+        },
+        "faqsection_yk6Cd8": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "What is the difference between a Star Hybrid and other mattresses?",
+            "faq_content": "The Star Hybrid is a premium mattress combining both coils and foams to create a 13” sleep system that provides a luxury feel, like your favorite hotel bed, that helps you recover faster and sleep better. The Star Hybrid uses Celliant® technology woven into the cover, as well as high air-flow layers to help you sleep cool. The difference is the Star Hybrid uses Serene Gel Foam and has individually wrapped pocketed coils for edge-to-edge support and a hand-tufted quilted top to give you a cloud-like mattress feel."
+          }
+        },
+        "faqsection_Mr63pf": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "What type of sleeper will enjoy the Star Hybrid?",
+            "faq_content": "The best part of the Star Hybrid mattress is how universal the feel is. Whether you’re a back sleeper or combination sleeper, the Star Hybrid’s reviewers say it's both soft and supportive at the same time. How is that even possible you ask? We can explain, it has a cover quilted with foam, plus 2 more layers of foam. The foam layers are made with gel and copper, plus Celliant® fibers woven into the cover making it engineered to keep the bed cool. To finish off the bed is a thick supportive coil system at the base of the mattress. Even though it has soft foam layers up top, it still offers great support because of its strong coils system so you get benefits of a cushion surface without sacrificing support. We highly recommend the Star Hybrid for side sleepers, combination sleepers (side and back sleepers), and couples of various sizes and sleep positions. The foam layers will cushion your shoulders and hips and prevent painful pressure from building up overnight. It's supportive enough to support the midsection which can sometimes dip if the mattress is too soft. Finally, it's an excellent pick for sleepers who tend to sleep hot."
+          }
+        },
+        "faqsection_8CNzJW": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "Is the Star Hybrid made in the USA?",
+            "faq_content": "The Star Hybrid is made in the USA using foreign and domestic components. It is built with CertiPur-US Certified foams and is GREENGUARD Gold Certified, because your bedroom’s air quality is just as important as your sleep quality."
+          }
+        },
+        "faqsection_iWDDgV": {
+          "type": "faqsection",
+          "settings": {
+            "faq_heading": "",
+            "faq_content": ""
+          }
+        }
+      },
+      "block_order": [
+        "faqsection_iXQjBq",
+        "faqsection_yk6Cd8",
+        "faqsection_Mr63pf",
+        "faqsection_8CNzJW",
+        "faqsection_iWDDgV"
+      ],
+      "settings": {
+        "accordion_heading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "left"
+      }
+    },
+    "mattress_comp_pdp_UN983b": {
+      "type": "mattress-comp-pdp",
+      "name": "Mattress Comp Pdp Section",
+      "settings": {
+        "titlehybrid": "",
+        "deschybrid": ""
+      }
+    }
+  },
+  "order": [
+    "tnp_mattress_dimensions_4mygDF",
+    "main",
+    "tnp_pdp_icon_grid_UcD74J",
+    "tnp_section_publications_PCxk6X",
+    "tnp_simple_grid_2_FeCWbf",
+    "tnp_pdp_imageblockcontent_6Mrbd9",
+    "star_comp_pdp_bear_hybrid_Ty6wa7",
+    "star_modal_schema_TGPNta",
+    "tnp_staggered_content_zn9khq",
+    "feature_comparison_VtAqy7",
+    "tnp_yotpo_pdp_gallery_kmqACD",
+    "review_section_URXY63",
+    "tnp_staggered_content_fBDakw",
+    "tnp_slideshows_review_bdE4Nm",
+    "tnp_advantage_grid_VexTer",
+    "tnp_pdp_accordion_PYrRBy",
+    "pdp_financing_blocks_YYD6FY",
+    "tnp_standard_content_he3WdL",
+    "tnp_life_style_grid_pyrrTq",
+    "tnp_faq_component_eKb4mP",
+    "mattress_comp_pdp_UN983b"
+  ]
+}

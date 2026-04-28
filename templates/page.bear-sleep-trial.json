@@ -1,0 +1,356 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "sleep_trial_info": {
+      "type": "sleep-trial",
+      "blocks": {
+        "9096dca8-b4c1-4f02-8aac-952b05c8e4fe": {
+          "type": "text",
+          "settings": {
+            "topic_header": "No Gimmicks, No Fees, No Hassle",
+            "topic_header_color": "",
+            "topic_icon": "shopify://shop_images/Icon-Moon-64x64.png",
+            "detail_description": "We don't give you the run around. Try it for up to 120 nights, if you don't love it, we'll organize a pick-up and issue you a refund.",
+            "detail_description_text_color": ""
+          }
+        },
+        "c1dd1dc3-4e9f-4791-96d3-be357beb2e0b": {
+          "type": "text",
+          "settings": {
+            "topic_header": "Hibernation-Caliber Sleep",
+            "topic_header_color": "",
+            "topic_icon": "shopify://shop_images/Icon-MoneyBag-64x64.png",
+            "detail_description": "It's pretty simple: either you get the best sleep of your life or you can return with no hassle.",
+            "detail_description_text_color": ""
+          }
+        },
+        "d9e67f6e-7b72-4802-b6f1-dd11f99c4392": {
+          "type": "text",
+          "settings": {
+            "topic_header": "Friendly, In-House Customer Service",
+            "topic_header_color": "",
+            "topic_icon": "shopify://shop_images/Icon-Chat-500x500.png",
+            "detail_description": "Need help or have any questions? Our support team is available seven days a week for you.",
+            "detail_description_text_color": ""
+          }
+        },
+        "f0cc2a31-aec5-4c34-af75-eeee3bd07e4c": {
+          "type": "text",
+          "settings": {
+            "topic_header": "Limited Lifetime Warranty",
+            "topic_header_color": "",
+            "topic_icon": "shopify://shop_images/Icon-Ribbon-64x64.png",
+            "detail_description": "Sleep comfortably knowing your investment is backed for a lifetime with our industry best, Limited Lifetime Warranty.",
+            "detail_description_text_color": ""
+          }
+        },
+        "fc775c9d-c0ba-4491-a59d-cb3af344f984": {
+          "type": "button",
+          "settings": {
+            "cta_link": "shopify://pages/return-policy",
+            "cta_text": "Read Policy",
+            "button-background-color": "#0c324c",
+            "button-text-color": "#ffffff",
+            "button-border-color": "",
+            "use-shadow": true
+          }
+        }
+      },
+      "block_order": [
+        "9096dca8-b4c1-4f02-8aac-952b05c8e4fe",
+        "c1dd1dc3-4e9f-4791-96d3-be357beb2e0b",
+        "d9e67f6e-7b72-4802-b6f1-dd11f99c4392",
+        "f0cc2a31-aec5-4c34-af75-eeee3bd07e4c",
+        "fc775c9d-c0ba-4491-a59d-cb3af344f984"
+      ],
+      "settings": {
+        "background-color": "",
+        "detail_image": "shopify://shop_images/Couple-GreenguardGold_65acce57-d9b5-454e-becd-e3855b5fda60.jpg",
+        "section_header": "120-Night Sleep Trial <div>& Limited Lifetime Warranty</div>",
+        "text-color": ""
+      }
+    },
+    "review_slideshow": {
+      "type": "trial-slideshow-reviews",
+      "blocks": {
+        "229b78f0-9db7-4b13-977d-3117b6a1d71a": {
+          "type": "button",
+          "settings": {
+            "heading-text-color": "",
+            "section_rich_text": "Bear = Awesome Mattress – Very high quality, sleeps cool, excellent support, great customer service, great trial option...",
+            "section_source_text": "Bob S.",
+            "verified_soruce_toggle": true,
+            "section_image": "",
+            "section_star_icon": true,
+            "section_check_icon": false,
+            "section_link": "",
+            "show_cta_toggle": false,
+            "cta_text": "",
+            "button-background-color": "",
+            "button-text-color": "",
+            "button-border-color": "",
+            "use-shadow": false
+          }
+        },
+        "1547759530365": {
+          "type": "button",
+          "settings": {
+            "heading-text-color": "",
+            "section_rich_text": "<q>The Hybrid was a bit too firm for me, at first, but after 30 days, I've grown to really love it!</q>",
+            "section_source_text": "Winston D.",
+            "verified_soruce_toggle": true,
+            "section_image": "",
+            "section_star_icon": true,
+            "section_check_icon": false,
+            "section_link": "",
+            "show_cta_toggle": false,
+            "cta_text": "",
+            "button-background-color": "",
+            "button-text-color": "",
+            "button-border-color": "",
+            "use-shadow": false
+          }
+        },
+        "1547759623710": {
+          "type": "button",
+          "settings": {
+            "heading-text-color": "",
+            "section_rich_text": "<q>Week three is when I really started to like it.  Always woke up feeling rested and no back pains in  the morning.</q>",
+            "section_source_text": "Nate M.",
+            "verified_soruce_toggle": true,
+            "section_image": "",
+            "section_star_icon": true,
+            "section_check_icon": false,
+            "section_link": "",
+            "show_cta_toggle": false,
+            "cta_text": "",
+            "button-background-color": "",
+            "button-text-color": "",
+            "button-border-color": "",
+            "use-shadow": false
+          }
+        },
+        "1547759442610": {
+          "type": "button",
+          "settings": {
+            "heading-text-color": "",
+            "section_rich_text": "<q>Great bed. Soft at first and took some adjusting but we love it. The right amount of soft and firm and stays cool.</q>",
+            "section_source_text": "Thomas F.",
+            "verified_soruce_toggle": true,
+            "section_image": "",
+            "section_star_icon": true,
+            "section_check_icon": false,
+            "section_link": "",
+            "show_cta_toggle": false,
+            "cta_text": "",
+            "button-background-color": "",
+            "button-text-color": "",
+            "button-border-color": "",
+            "use-shadow": false
+          }
+        }
+      },
+      "block_order": [
+        "229b78f0-9db7-4b13-977d-3117b6a1d71a",
+        "1547759530365",
+        "1547759623710",
+        "1547759442610"
+      ],
+      "settings": {
+        "toggle": true,
+        "background-color": "#ffffff",
+        "background-repeat": "no-repeat",
+        "section_header": "What Customers <span class=\"line-wrapper\">are Saying</span>"
+      }
+    },
+    "trail_content": {
+      "type": "staggered-content--trial",
+      "blocks": {
+        "d0ff783a-0d64-4f9c-9b82-e2a606f67469": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/woman-bed-laptop_2x_2e09be37-d361-417d-8058-93254ea072fc.jpg?v=1627412650",
+            "fallbackImageText": "Woman smiling looking at computer in bed",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Shop with Confidence",
+            "detail_description_text_color": "",
+            "detail_description": "Bear believes in creating better products at a better value. We are so confident that you’ll love you Bear for years to come, we offer a 120-night trial and Limited Lifetime Warranty.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "a52a74a4-7a71-44f8-938e-7a987a527412": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/bedding-female-stretch-iStock-621832512.jpg?v=1614293184",
+            "fallbackImageText": "woman stretching in bed smiling",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Enjoy Your Mattress",
+            "detail_description_text_color": "",
+            "detail_description": "Don’t stress about deciding. Take your time. Get to know your bed. Our 120-Night trial gives you months to love your Bear mattress.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "4596ee6e-073d-46f4-9168-54c589b647f6": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/SC-smiling-woman-customer-service-id1289381226.jpg?v=1641012084",
+            "fallbackImageText": "woman smiling speaking to a customer on the phone",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Friendly, In-House Support",
+            "detail_description_text_color": "",
+            "detail_description": "We don’t give you the runaround. We don’t outsource our customer service. We don’t make it hard to get your money back. Email, chat, text or call our team for any help you need.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "a42a4fcf-3d10-464a-8336-0d5913471fa1": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Katherine-Steve-Adjustable-Bed-Smiling__1024x784_2x_4faeb7d8-ac97-4e41-a7bb-03c3e5d01b8e.jpg?v=1626978721",
+            "fallbackImageText": "man and woman sitting up on a mattress smiling at eachother",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "100% Refund",
+            "detail_description_text_color": "",
+            "detail_description": "You’ll get a 100% refund for your mattress; no hidden fees, no alternative agendas. We’ll even work on arranging the mattress pick-up. Just email our returns team within the 120 night trial.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "d0ff783a-0d64-4f9c-9b82-e2a606f67469",
+        "a52a74a4-7a71-44f8-938e-7a987a527412",
+        "4596ee6e-073d-46f4-9168-54c589b647f6",
+        "a42a4fcf-3d10-464a-8336-0d5913471fa1"
+      ],
+      "settings": {
+        "background-color": "",
+        "section_heading": "TAKE YOUR TIME",
+        "section_description": "",
+        "section_heading_color": "",
+        "section_heading_alignment": "cs-text-center"
+      }
+    },
+    "faq": {
+      "type": "faq-page-metaobject",
+      "blocks": {
+        "faq_entry_th3Dyh": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-bed-in-a-box"
+          }
+        },
+        "faq_entry_jVgPcR": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-setup-and-sleep"
+          }
+        },
+        "faq_entry_N7rfwA": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-unboxing-and-expansion"
+          }
+        },
+        "faq_entry_AUFxVg": {
+          "type": "faq_entry",
+          "settings": {
+            "select_metaobject_entries": "mattresses-break-in-period"
+          }
+        }
+      },
+      "block_order": [
+        "faq_entry_th3Dyh",
+        "faq_entry_jVgPcR",
+        "faq_entry_N7rfwA",
+        "faq_entry_AUFxVg"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "subheading": "",
+        "accordion_heading_color": "",
+        "data_view_type": "accordion",
+        "data_view_icon_position": "right",
+        "show_view_more": false
+      }
+    },
+    "returns": {
+      "type": "start-return-scc",
+      "blocks": {
+        "1547757167349": {
+          "type": "button",
+          "settings": {
+            "cta_link": "https://bearmattress.happyreturns.com/",
+            "cta_text": "Start Your Return",
+            "button-background-color": "#2e577c",
+            "button-text-color": "#ffffff",
+            "button-border-color": "",
+            "use-shadow": true
+          }
+        }
+      },
+      "block_order": [
+        "1547757167349"
+      ],
+      "settings": {
+        "toggle": true,
+        "background-color": "#f4f8ff",
+        "background-repeat": "no-repeat",
+        "heading-text-color": "",
+        "text-color": "",
+        "section_header": "Returning Accessories?",
+        "section_rich_text": "Returns are made easy with <a href=\"https://bearmattress.happyreturns.com/\" target=\"_blank\">Bear's return portal</a>. <br>Simply access the return portal using your order number and zip code. Select the products you want to return, and you will be guided through the process.",
+        "section_link": "",
+        "image_pos_toggle": false,
+        "padding-top": "pt--small",
+        "padding-bottom": "pb--small"
+      }
+    }
+  },
+  "order": [
+    "sleep_trial_info",
+    "review_slideshow",
+    "trail_content",
+    "faq",
+    "returns"
+  ]
+}

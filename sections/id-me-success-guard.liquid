@@ -1,0 +1,31 @@
+<style>
+  html {
+    visibility: hidden;
+  }
+</style>
+
+<script>
+(function () {
+  const verified = sessionStorage.getItem('idme_verified');
+
+  if (!verified) {
+    window.location.replace('/');
+  } else {
+    document.documentElement.style.visibility = 'visible';
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Id Me Page Guard",
+  "settings": [
+
+  ],
+  "presets": [
+{
+"name": "Id Me Page Guard"
+}
+]
+}
+{% endschema %}

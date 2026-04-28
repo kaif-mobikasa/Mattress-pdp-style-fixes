@@ -1,0 +1,323 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "text-color": "#0c324c",
+            "text-content": "Bear Wellness Contest"
+          }
+        },
+        "subheading": {
+          "type": "text",
+          "settings": {
+            "text-color": "#0c324c",
+            "text-content": "Enter the Bear Wellness Contest on Instagram for your chance to win a free vacation to your choice destination."
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "subheading"
+      ],
+      "settings": {
+        "toggle": true,
+        "desktop-image": "shopify://shop_images/Wellness-Contest-Hero.jpg",
+        "mobile-image": "shopify://shop_images/Contest-MobileHero.jpg",
+        "flex-align": "fa--left-center",
+        "text-align": "ta--left"
+      }
+    },
+    "content_grid_p7eACL": {
+      "type": "content-grid",
+      "blocks": {
+        "griddata_7eFkFt": {
+          "type": "griddata",
+          "settings": {
+            "grid_title": "",
+            "grid_description": "",
+            "grid_image": "shopify://shop_images/Contest-Copy1.png",
+            "grid_image_ipad": "shopify://shop_images/Contest-Copy1.png",
+            "grid_image_mobile": "shopify://shop_images/Contest-Copy1.png",
+            "grid_image_alt": "",
+            "grid_video": "",
+            "grid_button_text": "",
+            "grid_button_link": ""
+          }
+        },
+        "griddata_bjwBpU": {
+          "type": "griddata",
+          "settings": {
+            "grid_title": "",
+            "grid_description": "",
+            "grid_image": "shopify://shop_images/Contest-Copy2.png",
+            "grid_image_ipad": "shopify://shop_images/Contest-Copy2.png",
+            "grid_image_mobile": "shopify://shop_images/Contest-Copy2.png",
+            "grid_image_alt": "",
+            "grid_video": "",
+            "grid_button_text": "",
+            "grid_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "griddata_7eFkFt",
+        "griddata_bjwBpU"
+      ],
+      "custom_css": [
+        ".cs-content-grid-item img {object-fit: contain;}",
+        ".cs-content-grid-item-inner {background-color: #ffffff;}",
+        ".content-grid-wrapper {padding: 2rem 0 4rem;}",
+        ".grid--one-half .cs-content-grid-item {margin: 0;}",
+        ".disclaimer-text {text-align: center;}"
+      ],
+      "name": "Content Grid",
+      "settings": {
+        "section_title": "",
+        "section_title_color": "#000000",
+        "section_background_color": "#ffffff",
+        "grid_color": "#ffffff",
+        "grid_button_text_color": "#000000",
+        "grid_button_text_color_hover": "#ffffff",
+        "grid_button_background_color": "#ffffff",
+        "grid_overlay_option": false,
+        "show_disclaimer": false,
+        "disclaimer_text": ""
+      }
+    },
+    "content_cards": {
+      "type": "grid-collection",
+      "blocks": {
+        "content_item_HeEqwp": {
+          "type": "content_item",
+          "settings": {
+            "item_heading": "",
+            "item_body": "<p>1. Follow us at @bearmattress on Instagram.</p>",
+            "is_icon": false
+          }
+        },
+        "content_item_3axM6M": {
+          "type": "content_item",
+          "settings": {
+            "item_heading": "",
+            "item_body": "<p>2. Film yourself doing your favorite recovery or wellness routine on your Bear Mattress or nearby with the mattress clearly in view.</p>",
+            "is_icon": false
+          }
+        },
+        "content_item_tz4FTE": {
+          "type": "content_item",
+          "settings": {
+            "item_heading": "",
+            "item_body": "<p>3. Post your video on Instagram! Tag @BearMattress and include the hashtag #BearWellnessContest in your caption.</p>",
+            "is_icon": false
+          }
+        }
+      },
+      "block_order": [
+        "content_item_HeEqwp",
+        "content_item_3axM6M",
+        "content_item_tz4FTE"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".our-mattresses-collection-component .collection {padding: 2rem 0;}"
+      ],
+      "settings": {
+        "grid_background_option": false,
+        "grid_background_color": "#19314b",
+        "grid_styling_option": false,
+        "section_heading": "How to Enter",
+        "large_heading": false,
+        "section_subheading": "",
+        "section_disclaimer": "<p>NOTE: Your Instagram account must be set to “public” at the time of entry for us to view your submission.</p>",
+        "global_text_color": "#000000",
+        "product_title_position": "before",
+        "product_title_alignment": "text-left",
+        "item_text_alignemnt": "text-center",
+        "product_linkable": false,
+        "product_description_alignment": "text-left",
+        "price_option": false,
+        "price_option_alignment": "text-left",
+        "discount_price_option": false,
+        "discount_price_display": "block",
+        "shop_button_option": false,
+        "shop_button_display": "block"
+      }
+    },
+    "section_staggered_content_aqXpAB": {
+      "type": "section-staggered-content",
+      "blocks": {
+        "text_Yj4Dwt": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Contest-Hendrix.jpg?v=1762188459",
+            "fallbackImageText": "Hendrix Lappiere on his Bear Mattress with his Dog",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Good Lighting",
+            "detail_description_text_color": "",
+            "detail_description": "Film in a bright space so your routine and Bear Mattress look their best.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_4nF6Eh": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/CelliantLandingPage-SocialProof.jpg?v=1758830956",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row",
+            "topic_header_color": "",
+            "topic_header": "Show Personality",
+            "detail_description_text_color": "",
+            "detail_description": "Add your own energy, humor, or style to make the video memorable.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        },
+        "text_NxCfd3": {
+          "type": "text",
+          "settings": {
+            "media": "image",
+            "media_link": "https://cdn.shopify.com/s/files/1/0661/5815/files/Contest-Ben.jpg?v=1762188459",
+            "fallbackImageText": "",
+            "poster_img": "",
+            "orientation": "row-reverse",
+            "topic_header_color": "",
+            "topic_header": "Highlight the Mattress",
+            "detail_description_text_color": "",
+            "detail_description": "Be sure to mention your Bear Mattress and keep it prominently visible throughout the video.",
+            "misc_text_color": "",
+            "detail_misc_text": "",
+            "primary_button_text": "",
+            "primary_button_link": "",
+            "secondary_button_text": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_Yj4Dwt",
+        "text_4nF6Eh",
+        "text_NxCfd3"
+      ],
+      "name": "Staggered Content Section",
+      "settings": {
+        "background-color": ""
+      }
+    },
+    "truemed_intro": {
+      "type": "standard-content",
+      "blocks": {
+        "heading": {
+          "type": "standard_heading",
+          "settings": {
+            "heading_text": "Complete Judging Criteria"
+          }
+        },
+        "subheading": {
+          "type": "standard_text",
+          "settings": {
+            "standard_text": "<p>Creativity (0–10 points): Demonstrates a unique or imaginative approach to showcasing a wellness or recovery routine; incorporates fun, surprising, or engaging elements that make the entry stand out.<br/><br/>Originality (0–10 points): Reflects the participant’s own authentic routine or perspective rather than copying existing content; shows fresh ideas or personal twists that differentiate the entry from others.<br/><br/>Relevance (0–10 points): Clearly features the Bear Mattress as part of the recovery or wellness routine; aligns with the theme of wellness, recovery, and healthy living; includes required elements: video format, tag @BearMattress, and hashtag #BearWellnessContest<br/><br/>Engagement & Presentation (0–10 points): Video is clear, easy to follow, and visually appealing; captures attention and encourages viewers to engage (like, comment, share).</p><p><a href=\"https://cdn.shopify.com/s/files/1/0661/5815/files/Bear_Mattress_Wellness_Challenge_Giveaway.pdf?v=1762353423\" target=\"_blank\">Click here</a> to read the complete Bear Wellness Contest official rules.<br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "subheading"
+      ],
+      "settings": {
+        "text_color": "#2a2a2a",
+        "background_color": "",
+        "text_alignment": "text-left"
+      }
+    },
+    "featured_products": {
+      "type": "grid-collection",
+      "blocks": {
+        "elite_mattress": {
+          "type": "product_item",
+          "settings": {
+            "item_product": "elite-hybrid-mattress",
+            "item_description": ""
+          }
+        },
+        "star_mattress": {
+          "type": "product_item",
+          "settings": {
+            "item_product": "adjustable-flex-bed",
+            "item_description": "Fully customizable positioning to allow for a range of comfortable sleeping positions"
+          }
+        },
+        "bear_pillow": {
+          "type": "product_item",
+          "settings": {
+            "item_product": "cooling-gel-grid-pillow",
+            "item_description": "Cool-to-the-touch cover, soothing gel grid, and curve-hugging memory foam core"
+          }
+        }
+      },
+      "block_order": [
+        "elite_mattress",
+        "star_mattress",
+        "bear_pillow"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".our-mattresses-collection-component .collection {padding: 1rem 0 4rem;}"
+      ],
+      "settings": {
+        "grid_background_option": false,
+        "grid_background_color": "#e5e5e5",
+        "grid_styling_option": false,
+        "section_heading": "Popular Eligible Products",
+        "large_heading": false,
+        "section_subheading": "",
+        "section_disclaimer": "",
+        "global_text_color": "#000000",
+        "product_title_position": "after",
+        "product_title_alignment": "text-left",
+        "item_text_alignemnt": "text-center",
+        "product_linkable": true,
+        "product_description_alignment": "text-left",
+        "price_option": true,
+        "price_option_alignment": "text-left",
+        "discount_price_option": true,
+        "discount_price_display": "inline",
+        "shop_button_option": true,
+        "shop_button_display": "block"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "content_grid_p7eACL",
+    "content_cards",
+    "section_staggered_content_aqXpAB",
+    "truemed_intro",
+    "featured_products"
+  ]
+}
